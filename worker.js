@@ -257,10 +257,10 @@ export default {
           typeof item.content === "string" &&
           item.content.trim()
         )
-        .slice(-15)
+        .slice(-8)
         .map(item => ({
           role: item.role,
-          content: item.content.slice(0, 6000)
+          content: item.content.slice(0, 3000)
         }));
 
       const lastMessage = validHistory[validHistory.length - 1];
@@ -323,7 +323,7 @@ export default {
 
       const stream = await env.AI.run(MODEL, {
         messages,
-        max_tokens: 2048,
+        max_tokens: 1200,
         stream: true
       });
 
