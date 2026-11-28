@@ -102,7 +102,7 @@ generateBtn.addEventListener("click", async () => {
     const client = await Client.connect("Lightricks/LTX-2-3");
     let imageRef = null;
     if (mode === "image" && selectedFile) {
-      setStatus("Uploading your image securely to the generation provider…", 8);
+      setStatus("Uploading your image to the generation provider…", 8);
       imageRef = handle_file(selectedFile);
     }
     const ratio = $("ratio").value, high = $("highRes").checked;
