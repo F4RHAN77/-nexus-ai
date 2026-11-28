@@ -3,38 +3,158 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0a0714">
+<meta name="theme-color" content="#080a12">
 <title>Video Studio · NEXUS AI</title>
 <style>
-:root{color-scheme:dark;--bg:#0a0714;--panel:#120b24;--line:rgba(168,139,250,.2);--text:#f2effd;--muted:#a49bbb;--purple:#a78bfa;--cyan:#22d3ee}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,rgba(139,92,246,.18),transparent 48%),var(--bg);color:var(--text);font:15px Inter,system-ui,sans-serif}
-header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid var(--line);background:#0a0714dd;position:sticky;top:0;z-index:5;backdrop-filter:blur(18px)}
-.brand{font-weight:850;letter-spacing:1px}.brand span{color:var(--cyan)}a{color:inherit;text-decoration:none}.back{border:1px solid var(--line);border-radius:10px;padding:9px 13px;color:#ddd4ff;background:#120b24}
-main{max-width:1200px;margin:0 auto;padding:30px 20px 50px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:1.5px;font-weight:800}.heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:8px 0 22px}.heading h1{font-size:clamp(28px,5vw,42px);margin:0;letter-spacing:-1.3px}.heading p{color:var(--muted);max-width:550px;line-height:1.6;margin:9px 0 0}
-.status{font-size:11px;border:1px solid rgba(34,211,238,.25);color:#7ce9f3;border-radius:99px;padding:8px 11px;white-space:nowrap}
-.notice{border:1px solid rgba(167,139,250,.22);background:linear-gradient(110deg,rgba(139,92,246,.11),rgba(34,211,238,.05));padding:14px 16px;border-radius:13px;color:#cfc8e9;line-height:1.6;margin:18px 0}
-.notice strong{color:#fff}.workspace{border:1px solid var(--line);background:#100a1e;border-radius:17px;overflow:hidden;box-shadow:0 20px 70px #0006}
-.workspace-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line);color:#d9d0f5;font-size:13px}
-.open{background:linear-gradient(110deg,#8b5cf6,#5b6ee8);border:0;border-radius:9px;color:white;padding:9px 12px;font-weight:700}
-iframe{display:block;width:100%;height:850px;border:0;background:#0e0e0e}
-.footer{color:#8f87a8;font-size:12px;line-height:1.7;margin:16px 2px}.footer a{color:#a99aff;text-decoration:underline}
-@media(max-width:650px){header{padding:0 13px;height:60px}main{padding:22px 12px 35px}.heading{align-items:start;flex-direction:column}.status{white-space:normal}.workspace-head{align-items:start}iframe{height:760px}}
+:root{color-scheme:dark;--bg:#080a12;--panel:#111629;--panel2:#151c32;--line:rgba(164,180,255,.15);--text:#f5f6ff;--muted:#929bb7;--purple:#9b6bff;--cyan:#27d9e8;--green:#55dfb1}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 55% -10%,rgba(91,74,190,.23),transparent 45%),var(--bg);color:var(--text);font:15px Inter,system-ui,sans-serif}button,input,textarea,select{font:inherit}a{color:inherit;text-decoration:none}
+header{height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-bottom:1px solid var(--line);background:#080a12e8;position:sticky;top:0;z-index:5;backdrop-filter:blur(18px)}.brand{font-weight:850;letter-spacing:1px}.brand span{color:var(--cyan)}.back{border:1px solid var(--line);border-radius:10px;padding:9px 12px;color:#ddd4ff;background:#12172a;font-size:12px}
+main{max-width:1120px;margin:auto;padding:30px 18px 55px}.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:1.6px;font-weight:850}.heading{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:8px 0 23px}.heading h1{font-size:clamp(29px,5vw,42px);margin:0;letter-spacing:-1.4px}.heading p{color:var(--muted);max-width:580px;line-height:1.65;margin:9px 0 0}.pill{font-size:11px;border:1px solid #27d9e83d;color:#8cecf3;border-radius:99px;padding:8px 11px;white-space:nowrap}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.92fr);gap:16px}.panel{background:linear-gradient(145deg,#12182b,#0e1424);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:0 18px 50px #0003}.panel h2{font-size:15px;margin:0 0 16px}.field{margin-bottom:15px}.field label,.field-head{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px;color:#dce2ff;font-weight:700;margin-bottom:8px}.hint{font-size:10px;color:#8490b1;font-weight:400}.mode{display:flex;gap:8px;margin-bottom:16px}.mode button{flex:1;border:1px solid var(--line);background:#0b1020;color:#aeb8d5;padding:11px;border-radius:10px;font-size:12px;font-weight:750}.mode button.active{background:linear-gradient(110deg,#673bc1,#3157bc);border-color:#8e7cff;color:#fff}
+textarea,select,input[type=number]{width:100%;background:#090e1b;border:1px solid #303958;border-radius:11px;color:#f5f6ff;padding:12px;outline:none}textarea{min-height:125px;resize:vertical;line-height:1.6}textarea:focus,select:focus{border-color:#8975f4;box-shadow:0 0 0 3px #8b5cf61a}
+.upload{border:1px dashed #58648b;border-radius:12px;background:#0b1020;padding:14px;text-align:center;color:#aab5d2;font-size:12px}.upload input{width:100%;margin-top:10px;color:#9ca8c7;font-size:11px}.upload img{display:none;max-width:100%;max-height:180px;object-fit:contain;border-radius:9px;margin:12px auto 0}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.check{display:flex;align-items:center;gap:8px;color:#c3cbe3;font-size:12px}.check input{accent-color:#9474ff;width:16px;height:16px}.generate{width:100%;border:0;border-radius:12px;padding:14px;background:linear-gradient(110deg,#8b5cf6,#4f72e8 60%,#1cabbc);color:white;font-weight:850;box-shadow:0 8px 25px #5b63d333}.generate:disabled{opacity:.55;cursor:wait}.status{margin-top:13px;min-height:22px;color:#aeb8d5;font-size:12px;line-height:1.5}.bar{height:6px;background:#252d46;border-radius:99px;overflow:hidden;margin-top:8px}.bar span{display:block;width:0;height:100%;background:linear-gradient(90deg,#9b6bff,#27d9e8);transition:width .3s}
+.output{display:flex;flex-direction:column;min-height:490px}.video-stage{flex:1;display:grid;place-items:center;min-height:330px;border:1px solid var(--line);border-radius:13px;background:radial-gradient(ellipse,#18203a,#090e19);overflow:hidden}.video-stage video{display:none;width:100%;max-height:520px;background:#000}.placeholder{text-align:center;padding:25px;color:#7885a6}.placeholder .symbol{font-size:38px;margin-bottom:12px}.placeholder p{font-size:12px;line-height:1.6;max-width:260px;margin:auto}.output-actions{display:flex;gap:9px;margin-top:13px}.output-actions a,.output-actions button{flex:1;text-align:center;border:1px solid var(--line);background:#19213a;color:#e5eaff;border-radius:10px;padding:11px;font-size:12px;font-weight:750}.output-actions a[aria-disabled=true]{opacity:.4;pointer-events:none}
+.note{color:#7f8ba9;font-size:10px;line-height:1.7;margin:15px 2px}.note a{color:#b7a7ff;text-decoration:underline}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.heading{align-items:start;flex-direction:column}.pill{white-space:normal}.output{min-height:420px}.video-stage{min-height:300px}}
+@media(max-width:480px){header{padding:0 12px}.back{font-size:11px;padding:8px 9px}main{padding:22px 11px 40px}.panel{padding:14px}.grid2{gap:8px}}
 </style>
 </head>
 <body>
 <header><div class="brand">NEXUS <span>VIDEO</span> AI</div><a class="back" href="./index.html">← Back to NEXUS AI</a></header>
 <main>
-  <div class="eyebrow">CREATIVE WORKSPACE</div>
-  <div class="heading">
-    <div><h1>Video Studio</h1><p>Create short AI video clips from a text prompt or an image. The generator below is hosted by Lightricks on Hugging Face.</p></div>
-    <div class="status">● Free shared GPU · Queue may apply</div>
+  <div class="eyebrow">NEXUS CREATIVE LAB</div>
+  <div class="heading"><div><h1>Video Studio</h1><p>Generate cinematic video directly inside NEXUS AI. Write a prompt for text-to-video, or upload an image to animate it.</p></div><div class="pill">● LTX-2.3 · Hugging Face Space</div></div>
+  <div class="layout">
+    <section class="panel">
+      <h2>⚡ Create a video</h2>
+      <div class="mode"><button type="button" id="textMode" class="active">Text to Video</button><button type="button" id="imageMode">Image to Video</button></div>
+      <div class="field" id="imageField" hidden><label for="imageInput">Starting image <span class="hint">PNG / JPG / WebP</span></label><div class="upload">Choose an image to animate<input id="imageInput" type="file" accept="image/png,image/jpeg,image/webp"><img id="imagePreview" alt="Selected image preview"></div></div>
+      <div class="field"><label for="prompt">Describe your video</label><textarea id="prompt" maxlength="1800" placeholder="A cinematic shot of a futuristic city at golden hour, flying vehicles moving between skyscrapers, realistic lighting, smooth camera movement..."></textarea><div class="hint" style="text-align:right;margin-top:5px"><span id="count">0</span>/1800</div></div>
+      <div class="grid2">
+        <div class="field"><label for="duration">Duration</label><select id="duration"><option value="2">2 seconds</option><option value="3" selected>3 seconds</option><option value="4">4 seconds</option><option value="5">5 seconds</option><option value="6">6 seconds</option><option value="8">8 seconds</option><option value="10">10 seconds</option></select></div>
+        <div class="field"><label for="ratio">Aspect ratio</label><select id="ratio"><option value="16:9">Landscape 16:9</option><option value="9:16">Portrait 9:16</option><option value="1:1">Square 1:1</option></select></div>
+      </div>
+      <div class="field" style="display:flex;gap:18px;flex-wrap:wrap"><label class="check"><input id="highRes" type="checkbox" checked> High resolution</label><label class="check"><input id="enhance" type="checkbox"> Enhance prompt</label></div>
+      <button class="generate" id="generateBtn" type="button">✨ Generate Video</button>
+      <div class="status" id="status" role="status" aria-live="polite">Ready. Generation uses the public LTX-2.3 Space and may enter a shared queue.</div>
+      <div class="bar"><span id="progress"></span></div>
+    </section>
+    <section class="panel output">
+      <h2>🎬 Your result</h2>
+      <div class="video-stage"><div class="placeholder" id="placeholder"><div class="symbol">▶</div><p>Your generated video will appear here. It may take several minutes depending on shared GPU availability.</p></div><video id="resultVideo" controls playsinline></video></div>
+      <div class="output-actions"><a id="download" href="#" aria-disabled="true" download="nexus-ai-video.mp4">⬇ Download video</a><button id="openProvider" type="button">Provider ↗</button></div>
+    </section>
   </div>
-  <div class="notice"><strong>How to use:</strong> In the generator, choose text-to-video for a prompt-only clip, or image-to-video to upload a starting image and describe its motion. Select the available duration and aspect ratio, then start generation.</div>
-  <section class="workspace">
-    <div class="workspace-head"><span> LTX Video · Text to Video + Image to Video</span><a class="open" href="https://huggingface.co/spaces/Lightricks/LTX-2-3" target="_blank" rel="noopener noreferrer">Open generator ↗</a></div>
-    <iframe title="Lightricks LTX video generator" src="https://lightricks-ltx-2-3.hf.space/?__theme=dark" loading="lazy" allow="clipboard-write; fullscreen"></iframe>
-  </section>
-  <p class="footer">Free access depends on the provider's shared GPU capacity and current limits. Generation can be queued, paused, or temporarily unavailable. NEXUS AI does not store your uploaded image or generated video in its own database through this embedded tool; the provider's own terms and privacy rules apply. <a href="https://huggingface.co/spaces/Lightricks/LTX-2-3" target="_blank" rel="noopener noreferrer">Provider details</a>.</p>
+  <p class="note">Powered by <a href="https://huggingface.co/spaces/Lightricks/LTX-2-3" target="_blank" rel="noopener noreferrer">Lightricks LTX-2.3</a> through the official Gradio API. The Space currently runs a shared ZeroGPU workload; queue delays, temporary outages and usage limits can apply. Uploaded images are sent to the provider for generation. NEXUS does not store your generated files in a permanent video library yet.</p>
 </main>
+<script type="module">
+import { Client, handle_file } from "https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js";
+
+const $ = id => document.getElementById(id);
+const textMode = $("textMode"), imageMode = $("imageMode"), imageField = $("imageField");
+const imageInput = $("imageInput"), imagePreview = $("imagePreview"), prompt = $("prompt");
+const generateBtn = $("generateBtn"), statusBox = $("status"), progress = $("progress");
+const resultVideo = $("resultVideo"), placeholder = $("placeholder"), download = $("download");
+let mode = "text", selectedFile = null, currentObjectUrl = null, busy = false;
+
+function setMode(next) {
+  mode = next;
+  textMode.classList.toggle("active", mode === "text");
+  imageMode.classList.toggle("active", mode === "image");
+  imageField.hidden = mode !== "image";
+  prompt.placeholder = mode === "image"
+    ? "Describe how the uploaded image should move. Example: Slow cinematic camera push-in, fabric and hair moving gently in the wind..."
+    : "A cinematic shot of a futuristic city at golden hour, flying vehicles moving between skyscrapers...";
+}
+textMode.addEventListener("click", () => setMode("text"));
+imageMode.addEventListener("click", () => setMode("image"));
+prompt.addEventListener("input", () => $("count").textContent = prompt.value.length);
+imageInput.addEventListener("change", () => {
+  selectedFile = imageInput.files?.[0] || null;
+  if (imagePreview.dataset.url) URL.revokeObjectURL(imagePreview.dataset.url);
+  if (!selectedFile) { imagePreview.style.display = "none"; return; }
+  const url = URL.createObjectURL(selectedFile);
+  imagePreview.src = url; imagePreview.dataset.url = url; imagePreview.style.display = "block";
+});
+$("openProvider").addEventListener("click", () => window.open("https://huggingface.co/spaces/Lightricks/LTX-2-3", "_blank", "noopener"));
+
+function setStatus(message, percent) {
+  statusBox.textContent = message;
+  if (Number.isFinite(percent)) progress.style.width = Math.max(0, Math.min(100, percent)) + "%";
+}
+function getVideoUrl(file) {
+  if (typeof file === "string") return file;
+  return file?.url || file?.path || file?.video?.url || null;
+}
+
+generateBtn.addEventListener("click", async () => {
+  if (busy) return;
+  const text = prompt.value.trim();
+  if (!text) { setStatus("Please enter a video prompt."); prompt.focus(); return; }
+  if (mode === "image" && !selectedFile) { setStatus("Image-to-video mode ke liye pehle image upload karein."); return; }
+  if (selectedFile && selectedFile.size > 12 * 1024 * 1024) { setStatus("Image 12 MB se chhoti honi chahiye."); return; }
+  busy = true; generateBtn.disabled = true; generateBtn.textContent = "Connecting…";
+  download.setAttribute("aria-disabled", "true");
+  resultVideo.pause(); resultVideo.removeAttribute("src"); resultVideo.load();
+  resultVideo.style.display = "none"; placeholder.style.display = "block";
+  setStatus("Connecting to LTX-2.3…", 3);
+  try {
+    const client = await Client.connect("Lightricks/LTX-2-3");
+    let imageRef = null;
+    if (mode === "image" && selectedFile) {
+      setStatus("Uploading your image securely to the generation provider…", 8);
+      imageRef = handle_file(selectedFile);
+    }
+    const ratio = $("ratio").value, high = $("highRes").checked;
+    const dimensions = {
+      "16:9": high ? [1024,1536] : [512,768],
+      "9:16": high ? [1536,1024] : [768,512],
+      "1:1": high ? [1024,1024] : [768,768]
+    };
+    // LTX Space input order: image, prompt, duration, enhance, seed, randomize, height, width.
+    const [height,width] = dimensions[ratio];
+    const payload = [imageRef, text, Number($("duration").value), $("enhance").checked, 42, true, height, width];
+    generateBtn.textContent = "Generating…";
+    setStatus("Request submitted. Waiting for shared GPU…", 12);
+    const job = client.submit("/generate_video", payload);
+    let completed = false;
+    for await (const message of job) {
+      if (message.type === "status") {
+        const s = message;
+        if (s.stage === "pending") {
+          const place = Number.isFinite(s.position) ? " Queue position: " + (s.position + 1) + "." : "";
+          setStatus("Waiting in provider queue…" + place, 18);
+        } else if (s.stage === "generating") {
+          const p = s.progress_data?.find(x => Number.isFinite(x.progress))?.progress;
+          setStatus(s.message || "Generating video on shared GPU…", Number.isFinite(p) ? 20 + p * 75 : 45);
+        } else if (s.stage === "error") {
+          throw new Error(s.message || "The provider reported a generation error.");
+        }
+      }
+      if (message.type === "data") {
+        const output = message.data?.[0];
+        const videoUrl = getVideoUrl(output);
+        if (!videoUrl) throw new Error("Generation finished but the provider did not return a video file.");
+        resultVideo.src = videoUrl;
+        resultVideo.style.display = "block";
+        placeholder.style.display = "none";
+        download.href = videoUrl;
+        download.setAttribute("aria-disabled", "false");
+        download.setAttribute("target", "_blank");
+        completed = true;
+        setStatus("Video generated successfully. Use Download video to save it.", 100);
+      }
+    }
+    if (!completed) setStatus("The job ended without a video. Please try again later.", 0);
+  } catch (error) {
+    console.error("NEXUS Video Studio:", error);
+    const msg = String(error?.message || error);
+    if (/fetch|network|connect/i.test(msg)) setStatus("Could not connect to the provider. Open Provider to check whether the Space is awake, then retry.", 0);
+    else setStatus("Generation failed: " + msg.slice(0, 260), 0);
+  } finally {
+    busy = false; generateBtn.disabled = false; generateBtn.textContent = "✨ Generate Video";
+  }
+});
+</script>
 </body>
 </html>
