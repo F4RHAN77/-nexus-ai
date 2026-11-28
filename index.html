@@ -1591,11 +1591,7 @@ async function sendMessage() {
   if (!chat.messages.length) chat.title = messageText.slice(0,35);
 
   const videoRequest = !artifactRequest && detectVideoRequest(messageText, attachment);
-  const userMessage = {
-    role:"user",
-    content:artifactRequest ? value : messageText,
-    ...(videoRequest && attachment?.dataUrl ? {attachment:{name:attachment.name,dataUrl:attachment.dataUrl}} : {})
-  };
+  const userMessage = {role:"user",content:artifactRequest ? value : messageText};
   chat.messages.push(userMessage);
   chat.updatedAt = Date.now();
   input.value = ""; input.style.height = "auto";
