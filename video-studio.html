@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0714">
+<title>Video Studio · NEXUS AI</title>
+<style>
+:root{color-scheme:dark;--bg:#0a0714;--panel:#120b24;--line:rgba(168,139,250,.2);--text:#f2effd;--muted:#a49bbb;--purple:#a78bfa;--cyan:#22d3ee}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,rgba(139,92,246,.18),transparent 48%),var(--bg);color:var(--text);font:15px Inter,system-ui,sans-serif}
+header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid var(--line);background:#0a0714dd;position:sticky;top:0;z-index:5;backdrop-filter:blur(18px)}
+.brand{font-weight:850;letter-spacing:1px}.brand span{color:var(--cyan)}a{color:inherit;text-decoration:none}.back{border:1px solid var(--line);border-radius:10px;padding:9px 13px;color:#ddd4ff;background:#120b24}
+main{max-width:1200px;margin:0 auto;padding:30px 20px 50px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:1.5px;font-weight:800}.heading{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:8px 0 22px}.heading h1{font-size:clamp(28px,5vw,42px);margin:0;letter-spacing:-1.3px}.heading p{color:var(--muted);max-width:550px;line-height:1.6;margin:9px 0 0}
+.status{font-size:11px;border:1px solid rgba(34,211,238,.25);color:#7ce9f3;border-radius:99px;padding:8px 11px;white-space:nowrap}
+.notice{border:1px solid rgba(167,139,250,.22);background:linear-gradient(110deg,rgba(139,92,246,.11),rgba(34,211,238,.05));padding:14px 16px;border-radius:13px;color:#cfc8e9;line-height:1.6;margin:18px 0}
+.notice strong{color:#fff}.workspace{border:1px solid var(--line);background:#100a1e;border-radius:17px;overflow:hidden;box-shadow:0 20px 70px #0006}
+.workspace-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line);color:#d9d0f5;font-size:13px}
+.open{background:linear-gradient(110deg,#8b5cf6,#5b6ee8);border:0;border-radius:9px;color:white;padding:9px 12px;font-weight:700}
+iframe{display:block;width:100%;height:850px;border:0;background:#0e0e0e}
+.footer{color:#8f87a8;font-size:12px;line-height:1.7;margin:16px 2px}.footer a{color:#a99aff;text-decoration:underline}
+@media(max-width:650px){header{padding:0 13px;height:60px}main{padding:22px 12px 35px}.heading{align-items:start;flex-direction:column}.status{white-space:normal}.workspace-head{align-items:start}iframe{height:760px}}
+</style>
+</head>
+<body>
+<header><div class="brand">NEXUS <span>VIDEO</span> AI</div><a class="back" href="./index.html">← Back to NEXUS AI</a></header>
+<main>
+  <div class="eyebrow">CREATIVE WORKSPACE</div>
+  <div class="heading">
+    <div><h1>Video Studio</h1><p>Create short AI video clips from a text prompt or an image. The generator below is hosted by Lightricks on Hugging Face.</p></div>
+    <div class="status">● Free shared GPU · Queue may apply</div>
+  </div>
+  <div class="notice"><strong>How to use:</strong> In the generator, choose text-to-video for a prompt-only clip, or image-to-video to upload a starting image and describe its motion. Select the available duration and aspect ratio, then start generation.</div>
+  <section class="workspace">
+    <div class="workspace-head"><span> LTX Video · Text to Video + Image to Video</span><a class="open" href="https://huggingface.co/spaces/Lightricks/LTX-2-3" target="_blank" rel="noopener noreferrer">Open generator ↗</a></div>
+    <iframe title="Lightricks LTX video generator" src="https://lightricks-ltx-2-3.hf.space/?__theme=dark" loading="lazy" allow="clipboard-write; fullscreen"></iframe>
+  </section>
+  <p class="footer">Free access depends on the provider's shared GPU capacity and current limits. Generation can be queued, paused, or temporarily unavailable. NEXUS AI does not store your uploaded image or generated video in its own database through this embedded tool; the provider's own terms and privacy rules apply. <a href="https://huggingface.co/spaces/Lightricks/LTX-2-3" target="_blank" rel="noopener noreferrer">Provider details</a>.</p>
+</main>
+</body>
+</html>
