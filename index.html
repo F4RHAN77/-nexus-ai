@@ -505,7 +505,7 @@ function getNexusSupabaseClient(){
 }
 // Lazy proxy: the login UI and Show Password handlers can initialize even
 // when the Supabase CDN is temporarily unavailable.
-const supabaseClient = { get auth(){ return getNexusSupabaseClient().auth; } };
+const supabaseClient = { get auth(){ return getNexusSupabaseClient().auth; }, from(...args){ return getNexusSupabaseClient().from(...args); } };
 let authMode = "choice";
 const authChoice = document.getElementById("authChoice");
 const authFieldIds = ["authNameField","authEmail","authPassword","passwordToggle","passwordHint","authSubmit","authToggle","forgotPasswordBtn"];
@@ -680,7 +680,7 @@ async function sendRecoveryEmail(method){
     if(wait>0) startRecoveryCooldown(wait);
     else{
       authError.style.color="#ff9b9b";
-      authError.textContent=error.message||"Could not send recovery email.";
+      authError.textContent="Recovery email nahi bhej paaye. Email check karke dobara try karein.";
     }
   }finally{
     if(!recoveryCooldownTimer) buttons.forEach(b=>b.disabled=false);
@@ -704,7 +704,7 @@ document.getElementById("resendRecoveryOtpBtn").addEventListener("click",async()
     if(wait>0) startRecoveryCooldown(wait);
     else{
       authError.style.color="#ff9b9b";
-      authError.textContent=error.message||"Could not resend recovery email.";
+      authError.textContent="Email dobara nahi bhej paaye. Thodi der baad try karein.";
     }
   }finally{
     if(!recoveryCooldownTimer) button.disabled=false;
@@ -725,7 +725,7 @@ document.getElementById("verifyRecoveryOtpBtn").addEventListener("click",async()
     showPasswordRecovery();
   }catch(error){
     authError.style.color="#ff9b9b";
-    authError.textContent=error.message||"OTP verification failed.";
+    authError.textContent="Code verify nahi hua. Code check karke dobara try karein.";
   }finally{button.disabled=false;}
 });
 document.getElementById("authToggle").addEventListener("click",()=>{
@@ -804,7 +804,7 @@ authForm.addEventListener("submit",async e=>{
       const {error}=await supabaseClient.auth.signInWithPassword({email,password});
       if(error) throw error;
     }
-  } catch(err){authError.style.color="#ff9b9b";authError.textContent=err.message||"Authentication failed.";}
+  } catch(err){console.error("Sign-in error:",err);authError.style.color="#ff9b9b";authError.textContent="Sign in nahi ho paaya. Details check karke dobara try karein.";}
   finally{button.disabled=false;}
 });
 document.getElementById("verifyOtpBtn").addEventListener("click",async()=>{
@@ -825,7 +825,7 @@ document.getElementById("verifyOtpBtn").addEventListener("click",async()=>{
     document.getElementById("authToggle").textContent="Create account";
     document.getElementById("authSubtitle").textContent="Your email is verified. Sign in to continue.";
     pendingVerificationEmail="";
-  }catch(err){authError.style.color="#ff9b9b";authError.textContent=err.message||"Code verification failed.";}
+  }catch(err){console.error("Code verification error:",err);authError.style.color="#ff9b9b";authError.textContent="Code verify nahi hua. Dobara try karein.";}
   finally{verify.disabled=false;}
 });
 document.getElementById("resendOtpBtn").addEventListener("click",async()=>{
@@ -836,7 +836,7 @@ document.getElementById("resendOtpBtn").addEventListener("click",async()=>{
     if(error) throw error;
     authError.style.color="#48e0b0";
     authError.textContent="A new verification code has been sent.";
-  }catch(err){authError.style.color="#ff9b9b";authError.textContent=err.message||"Could not resend code.";}
+  }catch(err){console.error("Resend code error:",err);authError.style.color="#ff9b9b";authError.textContent="Code resend nahi hua. Thodi der baad try karein.";}
   finally{resend.disabled=false;}
 });
 document.getElementById("logoutBtn").addEventListener("click",async()=>{
@@ -941,7 +941,7 @@ async function loadChats(){
     }
   } catch(error) {
     console.error("Supabase chat loading error:",error);
-    alert("Chat History load nahi hui: " + (error.message || "Unknown database error"));
+    alert("Chat history abhi load nahi ho paayi. Please dobara try karein.");
   }
 }
 
@@ -953,7 +953,7 @@ async function createChat(){
     .select("id,user_id,title,messages,created_at,updated_at").single();
   if(error){
     console.error("Create chat error:",error);
-    alert("New Chat save nahi hua: " + error.message);
+    alert("Naya chat abhi save nahi ho paaya. Dobara try karein.");
     return null;
   }
   const chat = mapDatabaseChat(data);
@@ -1020,7 +1020,7 @@ async function deleteChat(id,event) {
   const {error} = await supabaseClient.from("chats").delete().eq("id",id).eq("user_id",activeUserId);
   if(error){
     console.error("Delete chat error:",error);
-    alert("Chat delete nahi hui: " + error.message);
+    alert("Chat delete nahi ho paayi. Dobara try karein.");
     return;
   }
   chats = chats.filter(c => c.id !== id);
@@ -1483,7 +1483,7 @@ async function exportArtifactPPT(markdown, title, visuals) {
       slide.addText("NEXUS AI",{x:0.7,y:7.05,w:4,h:0.2,fontSize:8,color:"7280A5"});
     }
     const safeName=(String(title || parsed.title).replace(/[^a-z0-9-_]+/gi,"-").replace(/^-|-$/g,"") || "NEXUS-AI")+".pptx"; await pptx.writeFile({fileName:safeName});
-  } catch(error) { console.error("NEXUS AI PPT export error:",error); alert("PPT banate waqt error aaya. Dobara try karein. Details console mein available hain."); }
+  } catch(error) { console.error("NEXUS AI PPT export error:",error); alert("PPT abhi nahi ban paayi. Dobara try karein."); }
 }
 async function sendMessage() {
   const value = input.value.trim();
@@ -1609,7 +1609,7 @@ async function sendMessage() {
     }
   } catch(error) {
     console.error("NEXUS AI error:",error);
-    liveReply.content = "Sorry, NEXUS AI se connection nahi ho paya.\n\nError: "+(error.message || "Unknown error")+"\n\nInternet connection aur Cloudflare Worker check karein.";
+    liveReply.content = "Abhi main jawab nahi de paaya. Thodi der baad dobara try karein. Aapka message yahin hai.";
   }
 
   chat.updatedAt = Date.now();
@@ -1678,7 +1678,7 @@ async function handleImageSelection(event,scanOnly=false){
     if(scanOnly && !input.value.trim()) input.value="Scan this page and transcribe the handwritten or printed text accurately.";
     updateAttachmentPreview();
     input.focus();
-  }catch(error){alert(error.message||"Image processing failed.");}
+  }catch(error){console.error("Image processing error:",error);alert("Photo abhi open nahi ho paayi. Doosri photo try karein.");}
 }
 document.getElementById("galleryInput").addEventListener("change",e=>handleImageSelection(e,false));
 document.getElementById("cameraInput").addEventListener("change",e=>handleImageSelection(e,false));
@@ -1703,7 +1703,7 @@ async function startLiveTextScan(){
     await video.play();
   }catch(error){
     stopLiveScan();
-    alert("Camera permission is needed for text scanning. "+(error.message||""));
+    alert("Camera start nahi ho paaya. Permission allow karke dobara try karein.");
   }
 }
 function stopLiveScan(){
@@ -1755,7 +1755,7 @@ async function handleDocumentSelection(event){
       "Please analyze this document ("+file.name+"):\n\n"+extracted.slice(0,24000);
     input.dispatchEvent(new Event("input"));
     input.focus();
-  }catch(error){alert("Document could not be read: "+(error.message||"Unknown error"));}
+  }catch(error){console.error("Document read error:",error);alert("File read nahi ho paayi. Doosri file try karein.");}
 }
 document.getElementById("documentInput").addEventListener("change",handleDocumentSelection);
 
@@ -1876,7 +1876,7 @@ function toggleVoiceInput(){
   };
   voiceRecognition.onerror = event => {
     console.warn("Voice input:",event.error);
-    if(event.error === "not-allowed") alert("Microphone permission was denied. Allow microphone access in browser settings.");
+    if(event.error === "not-allowed") alert("Microphone permission allow karein, phir dobara try karein.");
   };
   voiceRecognition.onend = () => {
     voiceIsListening = false;
