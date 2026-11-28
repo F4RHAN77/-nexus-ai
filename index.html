@@ -413,7 +413,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:999;m
     </div>
 
     <button class="new-chat" onclick="newChat()">＋ New Chat</button>
-    <a class="new-chat" href="./video-studio.html" style="display:block;text-decoration:none;margin-top:0">🎬 Video Studio <span style="float:right;color:#22d3ee;font-size:10px">NEW</span></a>
+    
 
     <div class="search-wrap"><span>⌕</span><input id="chatSearch" type="search" placeholder="Search conversations..." oninput="renderChatList()"></div>
     <div class="section-label">YOUR CONVERSATIONS</div>
@@ -478,7 +478,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:999;m
       <div class="composer">
         <button class="attachment-btn" id="attachmentBtn" type="button" title="Add photo, scan or document" aria-label="Add attachment" onclick="toggleFileMenu()">＋</button>
         <textarea id="messageInput"
-          placeholder="Message NEXUS AI..."
+          placeholder="Message NEXUS AI... (e.g. make a video of a flying car)"
           rows="1"></textarea>
         <button class="voice-btn" id="voiceBtn" type="button" title="Voice input" aria-label="Start voice input" onclick="toggleVoiceInput()">🎙</button>
         <button class="send-btn" id="sendBtn" onclick="sendMessage()">➤</button>
@@ -1213,7 +1213,22 @@ function addMessageToDOM(msg) {
     ? renderMarkdown(msg.content || "")
     : escapeHTML(msg.content || "").replace(/\\n/g,"<br>");
 
-  if (msg.role === "user" && msg.attachment?.dataUrl) {
+  if (msg.role === "assistant" && msg.videoUrl) {
+    const video = document.createElement("video");
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = "metadata";
+    video.src = msg.videoUrl;
+    video.style.cssText = "display:block;width:min(100%,560px);max-height:420px;border-radius:14px;background:#050713;margin-top:12px";
+    const download = document.createElement("a");
+    download.href = msg.videoUrl;
+    download.target = "_blank";
+    download.rel = "noopener";
+    download.download = "nexus-ai-video.mp4";
+    download.textContent = "⬇ Download video";
+    download.style.cssText = "display:inline-block;margin-top:10px;padding:8px 12px;border:1px solid var(--line);border-radius:9px;color:#dce2ff;background:#202943;font-size:11px;text-decoration:none";
+    content.append(name,text,video,download);
+  } else if (msg.role === "user" && msg.attachment?.dataUrl) {
     const preview = document.createElement("img");
     preview.className = "message-attachment";
     preview.src = msg.attachment.dataUrl;
@@ -1486,6 +1501,51 @@ async function exportArtifactPPT(markdown, title, visuals) {
     const safeName=(String(title || parsed.title).replace(/[^a-z0-9-_]+/gi,"-").replace(/^-|-$/g,"") || "NEXUS-AI")+".pptx"; await pptx.writeFile({fileName:safeName});
   } catch(error) { console.error("NEXUS AI PPT export error:",error); alert("PPT abhi nahi ban paayi. Dobara try karein."); }
 }
+function detectVideoRequest(text, attachment) {
+  const value = String(text || "").toLowerCase();
+  if (attachment?.dataUrl && /\b(animate|bring to life|make .* move|turn .* into (a )?video|image to video|photo to video|video banao|video bana|generate .* video)\b/.test(value)) return true;
+  return /\b(make|create|generate|build|bana|banao|banado|tayyar)\b/.test(value) &&
+    /\b(video|clip|cinematic scene)\b/.test(value);
+}
+
+async function generateNexusVideo(promptText, attachment, onStatus) {
+  const { Client, handle_file } = await import("https://cdn.jsdelivr.net/npm/@gradio/client/dist/index.min.js");
+  onStatus("Connecting to the LTX video generator…");
+  const client = await Client.connect("Lightricks/LTX-2-3");
+  let imageInput = null;
+  if (attachment?.dataUrl) {
+    onStatus("Sending your image to the video generator…");
+    const blob = await (await fetch(attachment.dataUrl)).blob();
+    const file = new File([blob], attachment.name || "nexus-image.jpg", {type: blob.type || "image/jpeg"});
+    imageInput = handle_file(file);
+  }
+  const job = client.submit("/generate_video", [
+    imageInput,
+    promptText,
+    3,
+    false,
+    42,
+    true,
+    1024,
+    1536
+  ]);
+  let videoUrl = null;
+  for await (const message of job) {
+    if (message.type === "status") {
+      if (message.stage === "pending") onStatus("Waiting for free shared GPU queue…");
+      else if (message.stage === "generating") onStatus(message.message || "Generating your video…");
+      else if (message.stage === "error") throw new Error(message.message || "Video generation failed.");
+    }
+    if (message.type === "data") {
+      const file = message.data?.[0];
+      videoUrl = typeof file === "string" ? file : (file?.url || file?.path || null);
+      if (!videoUrl) throw new Error("Generator finished but did not return a video file.");
+    }
+  }
+  if (!videoUrl) throw new Error("No video was returned. Please try again.");
+  return videoUrl;
+}
+
 async function sendMessage() {
   const value = input.value.trim();
   const attachment = pendingAttachment;
@@ -1530,7 +1590,12 @@ async function sendMessage() {
   attachmentBtn.disabled = true;
   if (!chat.messages.length) chat.title = messageText.slice(0,35);
 
-  const userMessage = {role:"user",content:artifactRequest ? value : messageText};
+  const videoRequest = !artifactRequest && detectVideoRequest(messageText, attachment);
+  const userMessage = {
+    role:"user",
+    content:artifactRequest ? value : messageText,
+    ...(videoRequest && attachment?.dataUrl ? {attachment:{name:attachment.name,dataUrl:attachment.dataUrl}} : {})
+  };
   chat.messages.push(userMessage);
   chat.updatedAt = Date.now();
   input.value = ""; input.style.height = "auto";
@@ -1541,6 +1606,29 @@ async function sendMessage() {
   const liveReply = {role:"assistant",content:""};
   chat.messages.push(liveReply);
   renderMessages();
+
+  if (videoRequest) {
+    try {
+      liveReply.content = "🎬 Your video request is in progress…";
+      renderMessages();
+      const videoUrl = await generateNexusVideo(messageText, attachment, status => {
+        liveReply.content = "🎬 " + status;
+        const node = messagesEl.querySelector(".message.assistant:last-child .message-text");
+        if (node) node.textContent = liveReply.content;
+        scrollToBottom();
+      });
+      liveReply.content = "Your video is ready!";
+      liveReply.videoUrl = videoUrl;
+    } catch(error) {
+      console.error("NEXUS video generation error:",error);
+      liveReply.content = "I couldn't generate the video right now. " + String(error?.message || error).slice(0,220) + " You can try again when the free GPU is available.";
+    }
+    chat.updatedAt = Date.now();
+    try { await saveChat(chat); } catch(error) { console.error("Video chat save error:",error); }
+    renderChatList(); renderMessages();
+    isSending = false; sendBtn.disabled = false; attachmentBtn.disabled = false; input.focus();
+    return;
+  }
 
   try {
     const history = chat.messages.slice(-16,-1).map(msg => ({role:msg.role,content:msg.content || ""}));
