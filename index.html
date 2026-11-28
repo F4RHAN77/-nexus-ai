@@ -19,6 +19,9 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>if(window.pdfjsLib)window.pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";</script>
 <script src="https://cdn.jsdelivr.net/gh/gitbrent/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 
@@ -215,6 +218,94 @@ button,input,textarea{font:inherit}button{cursor:pointer}
  .attachment-btn,.voice-btn{width:35px;height:38px}
  .send-btn{width:39px;height:39px}
 }
+
+
+/* ================================================================
+   Terminal / cyber-noir theme pass — neon-on-black, animated
+   ================================================================ */
+:root{
+  --bg:#0a0714;--sidebar:#0a0714;--panel:#0f0a1f;--panel2:#120b24;
+  --line:rgba(168,139,250,.16);--text:#f2effd;--muted:#9a93b8;
+  --neon:#a78bfa;--neon2:#22d3ee;--neon-dim:#7c5cff;--danger:#ff4d6d;
+}
+body{background:
+  radial-gradient(ellipse at 50% -10%,rgba(139,92,246,.10),transparent 45%),
+  radial-gradient(ellipse at 100% 100%,rgba(34,211,238,.07),transparent 45%),
+  var(--bg)!important}
+/* faint drifting CRT scanlines — ambient only, never blocks input */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:999;mix-blend-mode:overlay;opacity:.35;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.015) 0 1px,transparent 1px 3px);
+  animation:scanDrift 9s linear infinite}
+@keyframes scanDrift{0%{background-position:0 0}100%{background-position:0 48px}}
+
+.brand-name,.top-title,.welcome h1,.auth-card h1{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Consolas,monospace!important}
+.brand-name{letter-spacing:1.4px}
+
+.logo,.welcome-logo{background:#0d0820!important;border:1px solid var(--neon);box-shadow:0 0 18px rgba(139,92,246,.4),inset 0 0 14px rgba(139,92,246,.1)!important;color:var(--neon)!important;animation:bootFlicker 1.1s ease-out 1}
+@keyframes bootFlicker{0%{opacity:0;filter:blur(2px)}12%{opacity:1;filter:blur(0)}18%{opacity:.3}24%{opacity:1}100%{opacity:1}}
+
+.online,.top-status{color:#55dfb1!important;text-shadow:0 0 8px rgba(85,223,177,.55);animation:pulseGlow 2.4s ease-in-out infinite}
+@keyframes pulseGlow{0%,100%{opacity:1}50%{opacity:.55}}
+
+.new-chat{border-color:rgba(139,92,246,.35);background:linear-gradient(110deg,rgba(139,92,246,.14),rgba(34,211,238,.07));box-shadow:none;border-radius:10px}
+.new-chat:hover{border-color:var(--neon);background:linear-gradient(110deg,rgba(139,92,246,.22),rgba(34,211,238,.12));box-shadow:0 0 16px rgba(139,92,246,.22)}
+#chatSearch:focus{border-color:var(--neon)}
+.chat-item:hover,.chat-item.active{background:linear-gradient(100deg,rgba(139,92,246,.14),rgba(34,211,238,.05));border-color:rgba(139,92,246,.22)}
+.menu-btn,.header-icon-btn{background:#0f0a1f;border-color:rgba(139,92,246,.18)}
+.menu-btn:hover,.header-icon-btn:hover{border-color:var(--neon);background:#140d2c}
+.header-menu{background:#0f0a1f;border-color:rgba(139,92,246,.18)}
+.header-menu-item:hover{background:rgba(139,92,246,.08)}
+.header-menu-user{border-bottom-color:rgba(139,92,246,.15)}
+.user-chip .user-avatar,.header-menu-user .user-avatar{background:#0d0820;border:1px solid var(--neon);color:var(--neon)}
+.small-btn:hover{border-color:var(--neon)}
+.topbar{border-bottom-color:rgba(139,92,246,.14)!important}
+
+.eyebrow{border-color:rgba(139,92,246,.35);background:rgba(139,92,246,.08);color:var(--neon)}
+.gradient-text{background-image:linear-gradient(100deg,#c4a5ff 0%,#8b7bff 45%,#38e0e8 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+
+.suggestion{border-color:rgba(139,92,246,.16);border-radius:10px}
+.suggestion:after{background:radial-gradient(circle,rgba(139,92,246,.18),transparent 70%)}
+.suggestion:hover{border-color:rgba(139,92,246,.5);box-shadow:0 13px 30px #0007,0 0 18px rgba(139,92,246,.14)}
+
+.avatar{background:#0d0820;border:1px solid var(--neon2);color:var(--neon2);box-shadow:none}
+.message.user .avatar{background:#0d0820;border-color:var(--neon);color:var(--neon)}
+.message.user .message-content{background:rgba(139,92,246,.09)!important;border:1px solid rgba(139,92,246,.2)!important;border-radius:4px 12px 12px 12px!important}
+
+.typing{font-family:"JetBrains Mono",monospace;color:var(--neon)}
+.typing:after{content:"▍";margin-left:4px;animation:blink 1s step-end infinite}
+@keyframes blink{50%{opacity:0}}
+
+.copy-btn:hover,.copy-code:hover{border-color:var(--neon);color:var(--neon)}
+.inline-code{background:#0f0a1f;color:var(--neon2)}
+.code-block{border-color:rgba(139,92,246,.2)}
+.code-head{border-bottom-color:rgba(139,92,246,.18)}
+
+.composer{border-radius:12px!important;border-color:rgba(139,92,246,.22)!important;background:#120b24!important;box-shadow:0 12px 40px #0007!important}
+.composer:focus-within{border-color:var(--neon)!important;box-shadow:0 0 0 3px rgba(139,92,246,.14),0 12px 40px #0007!important}
+.send-btn{background:linear-gradient(135deg,#a78bfa,#8b5cf6 55%,#22d3ee)!important;color:#fff!important;border-radius:13px!important;box-shadow:0 0 16px rgba(139,92,246,.4)!important}
+.send-btn:hover{box-shadow:0 0 22px rgba(139,92,246,.6)!important;filter:brightness(1.1)!important}
+.attachment-btn:hover,.voice-btn:hover{border-color:var(--neon)}
+.voice-btn.listening{background:linear-gradient(135deg,#8b5cf6,#22d3ee);box-shadow:0 0 0 4px rgba(139,92,246,.18)}
+
+.file-menu{background:#0f0a1f;border-color:rgba(139,92,246,.18)}
+.file-menu button:hover{background:rgba(139,92,246,.08)}
+
+.auth-screen{background:radial-gradient(ellipse at 50% 0%,rgba(139,92,246,.16) 0%,#0a0714 58%)}
+.auth-card{border-color:rgba(139,92,246,.22)!important;border-radius:16px;background:#0d0820}
+.auth-card input{border-color:rgba(139,92,246,.22)!important;background:#0a0714}
+.auth-card input:focus{border-color:var(--neon);outline:none}
+#chooseSignup{background:linear-gradient(110deg,#8b5cf6,#6d28d9)!important;color:#fff!important}
+#chooseLogin{background:#0d0820!important;border:1px solid rgba(139,92,246,.4)!important;color:var(--neon)!important}
+.auth-actions button,.auth-logout{background:linear-gradient(110deg,#8b5cf6,#6d28d9)!important;color:#fff!important;border-color:rgba(139,92,246,.4)!important}
+.auth-actions .alt{background:#120b24!important;border-color:rgba(139,92,246,.25)!important;color:var(--text)!important}
+#backToAuthChoice,#forgotPasswordBtn,#backToLoginBtn{color:var(--neon2)!important}
+.password-toggle:hover{border-color:var(--neon)}
+
+.scan-actions button{background:linear-gradient(110deg,#8b5cf6,#6d28d9)}
+.scan-card{border-color:rgba(139,92,246,.2)}
+
+::selection{background:rgba(139,92,246,.3);color:#fff}
+.chat-list::-webkit-scrollbar-thumb,.messages::-webkit-scrollbar-thumb{background:rgba(139,92,246,.25)}
 
 </style>
 </head>
@@ -906,8 +997,7 @@ function makeId() {
 // Chat records are stored in Supabase; Row Level Security scopes them to the signed-in user.
 
 function getCurrentChat() {
-  return chats.find(c => c.id === currentChatId);
-}
+  return chats.find(c => c.id === currentChatId);}
 
 async function newChat() {
   pendingArtifactRequest = null;
@@ -1855,6 +1945,51 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
   });
 }
 
+</script>
+<script>
+/* Cosmetic boot-sequence effect only — purely additive, touches no app state. */
+(function(){
+  function typeOut(el,speed){
+    if(!el) return;
+    var full=el.textContent;
+    if(!full||!full.trim()) return;
+    el.textContent="";
+    el.style.borderRight="2px solid #00ff9d";
+    el.style.paddingRight="2px";
+    var i=0;
+    var iv=setInterval(function(){
+      i++;
+      el.textContent=full.slice(0,i);
+      if(i>=full.length){
+        clearInterval(iv);
+        setTimeout(function(){ if(el) el.style.borderRight="none"; },650);
+      }
+    },speed);
+  }
+  function boot(){
+    try{
+      if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      typeOut(document.querySelector(".auth-card h1"),38);
+      var app=document.getElementById("nexusApp");
+      if(app){
+        var fired=false;
+        var reveal=function(){
+          if(fired) return;
+          if(getComputedStyle(app).visibility!=="hidden"){
+            fired=true;
+            typeOut(document.querySelector(".brand-name"),55);
+            obs.disconnect();
+          }
+        };
+        var obs=new MutationObserver(reveal);
+        obs.observe(app,{attributes:true,attributeFilter:["style"]});
+        reveal();
+      }
+    }catch(e){}
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",boot);
+  else boot();
+})();
 </script>
 </body>
 </html>
