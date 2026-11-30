@@ -977,7 +977,11 @@ async function saveChat(chat){
 }
 supabaseClient.auth.onAuthStateChange((event,session)=>{
   if(event==="PASSWORD_RECOVERY"){showPasswordRecovery();return;}
-  applyAuthSession(session);
+  // Supabase emits auth events while its auth lock is held. Defer follow-up
+  // auth/database requests so getUser() in loadChats() cannot contend with it.
+  setTimeout(()=>{
+    applyAuthSession(session).catch(error=>console.error("Auth session handling error:",error));
+  },0);
 });
 supabaseClient.auth.getSession().then(({data})=>applyAuthSession(data.session));
 
