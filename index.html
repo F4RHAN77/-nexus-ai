@@ -425,7 +425,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:999;m
     </div>
   </aside>
 
-  <div class="overlay" id="overlay" onclick="toggleSidebar()"></div>
+  <div class="overlay" id="overlay" onclick="closeSidebar()"></div>
 
   <main class="main">
     <header class="topbar">
@@ -1882,8 +1882,15 @@ async function fetchWithRetry(url,options) {
 }
 
 function toggleSidebar() {
-  document.getElementById("sidebar").classList.toggle("open");
-  document.getElementById("overlay").classList.toggle("show");
+  const sidebar=document.getElementById("sidebar");
+  const overlay=document.getElementById("overlay");
+  const isOpen=sidebar.classList.toggle("open");
+  overlay.classList.toggle("show",isOpen);
+}
+
+function closeSidebar() {
+  document.getElementById("sidebar").classList.remove("open");
+  document.getElementById("overlay").classList.remove("show");
 }
 
 function closeHeaderMenu(){
@@ -1909,17 +1916,13 @@ document.addEventListener("click",event=>{
 
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") {
-    document.getElementById("sidebar").classList.remove("open");
-    document.getElementById("overlay").classList.remove("show");
+    closeSidebar();
     closeHeaderMenu();
   }
 });
 
 function closeSidebarOnMobile() {
-  if (window.innerWidth <= 700) {
-    document.getElementById("sidebar").classList.remove("open");
-    document.getElementById("overlay").classList.remove("show");
-  }
+  if (window.innerWidth <= 700) closeSidebar();
 }
 
 input.addEventListener("input",() => {
