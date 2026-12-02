@@ -57,3 +57,11 @@ Last audited: 2026-11-28
 - GitHub commits: `2abf3df4f494a423011d4dcae8755b1a60dd51e3` (password rule) and `7a75e4531e2643c97ec925238bdd351df1677e35` (cache version).
 - Not done in this update: the locally prepared thinking/typing/scroll UI changes were not present in the GitHub files available for inspection, so they were not reconstructed or overwritten. The Worker timeout/authentication improvements described in the handoff were also not verified in the current `worker.js` and were not deployed.
 - Cloudflare Worker deployment and live end-to-end tests (signup, OTP, recovery, two-account chat isolation, AI chat, image search, and video generation) remain pending.
+
+
+## Additional implementation — 2026-12-02
+- Worker now asks for concise, direct answers by default and allows more output room for detected PDF/PowerPoint creation requests.
+- Worker Supabase user validation fetch now has a 5-second abort timeout.
+- Worker AI invocation now has a 15-second response-start timeout and returns a friendly 504 message when that timeout is reached.
+- Frontend thinking indicator now uses animated dots; streaming assistant text uses a blinking cursor, and the dots are replaced when the first response text arrives.
+- These are source-code commits only. Worker deployment, browser regression tests, and end-to-end verification remain pending. The scroll-preservation / “New reply” behavior and the complete local UI polish described in the earlier handoff have not yet been implemented.
