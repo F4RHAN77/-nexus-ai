@@ -49,3 +49,11 @@ Last audited: 2026-11-28
 - Never put a Supabase service-role key, Cloudflare API token, database password, or SMTP password in this repository or in frontend code.
 - A publishable Supabase key is intended for frontend use; table access must remain protected by RLS.
 - This document records verified checks and remaining manual tests; it does not claim the entire app is production-ready.
+
+
+## Update — 2026-12-02
+- Updated the frontend password validator to require a minimum of 8 characters only; removed uppercase, lowercase, number, and symbol requirements from the validator and the signup helper text.
+- Bumped the service-worker app-shell cache from `nexus-ai-shell-v19` to `nexus-ai-shell-v20` so clients can refresh the updated frontend assets.
+- GitHub commits: `2abf3df4f494a423011d4dcae8755b1a60dd51e3` (password rule) and `7a75e4531e2643c97ec925238bdd351df1677e35` (cache version).
+- Not done in this update: the locally prepared thinking/typing/scroll UI changes were not present in the GitHub files available for inspection, so they were not reconstructed or overwritten. The Worker timeout/authentication improvements described in the handoff were also not verified in the current `worker.js` and were not deployed.
+- Cloudflare Worker deployment and live end-to-end tests (signup, OTP, recovery, two-account chat isolation, AI chat, image search, and video generation) remain pending.
