@@ -2056,13 +2056,14 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
   let nexusUpdateReloading = false;
   window.addEventListener("load", async () => {
     try {
-      const hadController = !!navigator.serviceWorker.controller;
+      let hadController = !!navigator.serviceWorker.controller;
       const registration = await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
       console.log("NEXUS AI offline shell ready:", registration.scope);
       await registration.update().catch(() => {});
       window.addEventListener("online", () => registration.update().catch(() => {}));
       navigator.serviceWorker.addEventListener("controllerchange", () => {
-        if (!hadController || nexusUpdateReloading) return;
+        if (!hadController) { hadController = true; return; }
+        if (nexusUpdateReloading) return;
         nexusUpdateReloading = true;
         try {
           const composer = document.getElementById("messageInput");
