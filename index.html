@@ -2055,22 +2055,31 @@ updateNexusInstallButton();
 if ("serviceWorker" in navigator && location.protocol === "https:") {
   let nexusUpdateReloading = false;
   window.addEventListener("load", async () => {
+    let hadController = !!navigator.serviceWorker.controller;
+    const handleControllerChange = () => {
+      if (!hadController) { hadController = true; return; }
+      if (nexusUpdateReloading) return;
+      nexusUpdateReloading = true;
+      try {
+        const composer = document.getElementById("messageInput");
+        if (composer && composer.value) sessionStorage.setItem("nexus_update_draft", composer.value);
+      } catch (error) {}
+      window.location.reload();
+    };
+
+    // Listen before registration/update so a fast activation cannot be missed.
+    navigator.serviceWorker.addEventListener("controllerchange", handleControllerChange);
     try {
-      let hadController = !!navigator.serviceWorker.controller;
       const registration = await navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" });
       console.log("NEXUS AI offline shell ready:", registration.scope);
-      await registration.update().catch(() => {});
-      window.addEventListener("online", () => registration.update().catch(() => {}));
-      navigator.serviceWorker.addEventListener("controllerchange", () => {
-        if (!hadController) { hadController = true; return; }
-        if (nexusUpdateReloading) return;
-        nexusUpdateReloading = true;
-        try {
-          const composer = document.getElementById("messageInput");
-          if (composer && composer.value) sessionStorage.setItem("nexus_update_draft", composer.value);
-        } catch (error) {}
-        window.location.reload();
+
+      const checkForUpdate = () => registration.update().catch(error => {
+        console.warn("NEXUS AI update check will retry later:", error);
       });
+      window.addEventListener("online", checkForUpdate);
+      window.setInterval(checkForUpdate, 30 * 60 * 1000);
+      checkForUpdate();
+
       try {
         const savedDraft = sessionStorage.getItem("nexus_update_draft");
         const composer = document.getElementById("messageInput");
@@ -2080,7 +2089,6 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
           composer.dispatchEvent(new Event("input", { bubbles: true }));
         }
       } catch (error) {}
-      window.setInterval(() => registration.update().catch(() => {}), 60 * 60 * 1000);
     } catch (error) {
       console.warn("NEXUS AI service worker registration failed:", error);
     }
