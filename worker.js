@@ -273,6 +273,7 @@ export default {
         validHistory.push({ role: "user", content: message.trim() });
       }
 
+      const malwareLabMode = body.mode === "malware-lab";
       const messages = [
         {
           role: "system",
@@ -297,6 +298,10 @@ export default {
             "TEACHING STYLE: Treat the user as a learner. Expand acronyms on first use, define jargon, use realistic but fictional examples, distinguish theory from hands-on lab steps, and give a short practice exercise or next learning step when useful. Avoid empty hype and avoid promising that any technique guarantees access or results. " +
             "If a question is unrelated to cybersecurity, answer it normally and helpfully; do not force every conversation into cybersecurity."
         },
+        ...(malwareLabMode ? [{
+          role: "system",
+          content: "MALWARE RESEARCH LAB MODE: The user has enabled a defensive malware-learning workspace. Keep every hands-on example harmless and non-deployable. Offer static-analysis walkthroughs using metadata or sanitized text, fictional sample reports, IOC extraction from supplied safe text, YARA/Sigma detection rules, sandbox safety checklists, incident-response playbooks, and benign simulations that only print or display mock events. A keylogger lesson may demonstrate keyboard events only within a visible local demo page and must not capture passwords, run in the background, save keystrokes, or transmit data. A ransomware lesson may simulate a pretend file list and progress display only; never read, alter, encrypt, rename, delete, or lock real files. A spyware lesson may show mock telemetry and detection indicators only; never collect device, location, account, camera, microphone, or browsing data. Never produce operational malware, persistence, stealth, evasion, credential capture, propagation, exfiltration, or destructive code. Explain the safe learning objective and limitations clearly. If the request crosses this boundary, refuse that part and provide a safe lab alternative."
+        }] : []),
         ...validHistory
       ];
 
