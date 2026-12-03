@@ -1,6 +1,6 @@
 # NEXUS AI — Project Status
 
-Last audited: 2026-11-28
+Last audited: 2026-12-03
 
 ## Live project links
 - Website: https://f4rhan77.github.io/-nexus-ai/
@@ -65,3 +65,13 @@ Last audited: 2026-11-28
 - Worker AI invocation now has a 15-second response-start timeout and returns a friendly 504 message when that timeout is reached.
 - Frontend thinking indicator now uses animated dots; streaming assistant text uses a blinking cursor, and the dots are replaced when the first response text arrives.
 - These are source-code commits only. Worker deployment, browser regression tests, and end-to-end verification remain pending. The scroll-preservation / “New reply” behavior and the complete local UI polish described in the earlier handoff have not yet been implemented.
+
+
+## Update — 2026-12-03
+- Verified the GitHub Pages workflow for commit `521cd3b48e978c2b535aea722828a8300495e7ca` completed successfully (run `47044202532`). This confirms the Pages build/deployment workflow succeeded for that commit; it does not verify every browser flow.
+- Verified the latest frontend source includes the mobile OTP panel visibility, scroll-into-view, and input-focus changes.
+- Updated the service-worker app-shell cache from `nexus-ai-shell-v20` to `nexus-ai-shell-v21` so installed clients refresh the OTP UI update.
+- The current Worker source includes Supabase authentication, rate limiting, request-size checks, and the 5-second auth / 15-second AI timeouts.
+- Cloudflare Worker deployment is still NOT verified from this connection. No Cloudflare deployment integration is connected here, so do not treat the GitHub Worker source as a live deployment.
+- Still requires real test accounts/inbox and live testing: signup OTP, OTP resend, login/logout, password recovery/reset, chat history, two-account chat isolation, authenticated AI chat, image search, and Video Studio generation.
+- The successful Pages workflow run above predates the service-worker cache-v21 commit; verify the new Pages workflow run after this documentation/cache update before declaring the newest commit deployed.
