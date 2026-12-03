@@ -319,6 +319,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:999;m
 .auth-screen{overflow-y:auto;align-items:start;padding-top:max(20px,env(safe-area-inset-top));padding-bottom:max(20px,env(safe-area-inset-bottom))}
 .auth-card{margin:auto 0;max-height:calc(100dvh - 40px);overflow-y:auto;overscroll-behavior:contain}
 
+#malwareLabToggle.lab-active{border-color:#22d3ee!important;background:linear-gradient(110deg,rgba(139,92,246,.25),rgba(34,211,238,.16))!important;color:#b9f7ff!important;box-shadow:0 0 16px rgba(34,211,238,.12)}
 </style>
 </head>
 
@@ -425,6 +426,7 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:999;m
     </div>
 
     <button class="new-chat" onclick="newChat()">＋ New Chat</button>
+    <button class="new-chat" id="malwareLabToggle" type="button" onclick="toggleMalwareLabMode()" aria-pressed="false" style="margin-top:-5px">🧪 Malware Research Lab: OFF</button>
     
 
     <div class="search-wrap"><span>⌕</span><input id="chatSearch" type="search" placeholder="Search conversations..." oninput="renderChatList()"></div>
@@ -1009,6 +1011,15 @@ const sendBtn = document.getElementById("sendBtn");
 let chats = [];
 let currentChatId = null;
 let isSending = false;
+let malwareLabMode = false;
+function toggleMalwareLabMode(){
+  malwareLabMode = !malwareLabMode;
+  const button = document.getElementById("malwareLabToggle");
+  const title = document.querySelector(".top-title");
+  if(button){button.textContent = malwareLabMode ? "🧪 Malware Research Lab: ON" : "🧪 Malware Research Lab: OFF";button.classList.toggle("lab-active",malwareLabMode);button.setAttribute("aria-pressed",String(malwareLabMode));}
+  if(title) title.textContent = malwareLabMode ? "NEXUS AI · MALWARE LAB" : "NEXUS AI";
+  input.placeholder = malwareLabMode ? "Malware Research Lab: safe analysis, detection, simulations…" : "Message NEXUS AI... (e.g. make a video of a flying car)";
+}
 
 function makeId() {
   return Date.now().toString() + Math.random().toString(36).slice(2,7);
@@ -1654,7 +1665,7 @@ async function sendMessage() {
     const response = await fetchWithRetry(API_URL,{
       method:"POST",
       headers:{"Content-Type":"application/json","Authorization":"Bearer "+activeSession.access_token},
-      body:JSON.stringify({message:messageText,messages:history,imageDataUrl:attachment?.dataUrl || null})
+      body:JSON.stringify({message:messageText,messages:history,imageDataUrl:attachment?.dataUrl || null,mode:malwareLabMode ? "malware-lab" : "default"})
     });
     if (!response.ok) {
       const err = await response.json().catch(() => ({}));
