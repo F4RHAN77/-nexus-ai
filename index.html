@@ -313,6 +313,11 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:999;m
 ::selection{background:rgba(139,92,246,.3);color:#fff}
 .chat-list::-webkit-scrollbar-thumb,.messages::-webkit-scrollbar-thumb{background:rgba(139,92,246,.25)}
 
+
+/* Keep the complete auth and OTP form reachable on short mobile screens. */
+.auth-screen{overflow-y:auto;align-items:start;padding-top:max(20px,env(safe-area-inset-top));padding-bottom:max(20px,env(safe-area-inset-bottom))}
+.auth-card{margin:auto 0;max-height:calc(100dvh - 40px);overflow-y:auto;overscroll-behavior:contain}
+
 </style>
 </head>
 
@@ -800,6 +805,7 @@ authForm.addEventListener("submit",async e=>{
         pendingVerificationEmail=email;
         document.getElementById("otpPanel").style.display="block";
         document.getElementById("authSubmit").style.display="none";
+        requestAnimationFrame(()=>{document.getElementById("otpPanel").scrollIntoView({behavior:"smooth",block:"nearest"});document.getElementById("authOtp").focus({preventScroll:true});});
         authError.style.color="#48e0b0";
         authError.textContent="Verification code sent. Check your inbox and enter the code below.";
       }
