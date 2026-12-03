@@ -50,6 +50,7 @@ button,input,textarea{font:inherit}button{cursor:pointer}
 .delete-chat:hover{background:#29314b;opacity:1}
 .sidebar-bottom{border-top:1px solid var(--line);padding:14px 8px 3px;color:#75809e;font-size:11px;line-height:1.8}
 .sidebar-bottom strong{color:#c8cfff;font-weight:650}
+.sidebar-account{display:flex;align-items:center;gap:10px;margin:0 0 13px;padding:10px;border:1px solid rgba(139,92,246,.24);border-radius:12px;background:linear-gradient(110deg,rgba(139,92,246,.12),rgba(39,217,232,.05));min-width:0}.sidebar-account-icon{width:30px;height:30px;flex:0 0 30px;display:grid;place-items:center;border-radius:9px;background:rgba(139,92,246,.2);color:#c9b8ff;font-size:15px}.sidebar-account-details{display:flex;flex-direction:column;gap:4px;min-width:0}.sidebar-account-label{font-size:9px;letter-spacing:1px;color:#929bb7;font-weight:750}.sidebar-account-details strong{display:block;max-width:100%;color:#e5e7ff;font-size:11px;font-weight:600;overflow-wrap:anywhere;line-height:1.4}
 .main{flex:1;min-width:0;display:flex;flex-direction:column;position:relative}
 .topbar{height:68px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 25px;border-bottom:1px solid var(--line);background:rgba(8,11,21,.72);backdrop-filter:blur(22px)}
 .top-left{display:flex;align-items:center;gap:13px}.menu-btn{background:#131a2c;border:1px solid var(--line);color:#e8ebff;font-size:19px;padding:8px 10px;border-radius:11px;transition:.2s}.menu-btn:hover{background:#202a45;border-color:#7669d9}
@@ -431,6 +432,10 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:999;m
     <div class="chat-list" id="chatList"></div>
 
     <div class="sidebar-bottom">
+      <div class="sidebar-account" title="Signed-in account">
+        <span class="sidebar-account-icon" aria-hidden="true">✉</span>
+        <span class="sidebar-account-details"><span class="sidebar-account-label">SIGNED IN AS</span><strong id="sidebarUserEmail">Loading account…</strong></span>
+      </div>
       NEXUS AI<br>
       Your intelligent AI assistant.
     </div>
@@ -859,6 +864,8 @@ function updateUserBadge(user){
   const name = String(metadata.full_name || metadata.name || user?.email?.split("@")[0] || "User").trim();
   document.getElementById("userDisplayName").textContent = name;
   document.getElementById("userAvatar").textContent = (name[0] || "U").toUpperCase();
+  const emailElement = document.getElementById("sidebarUserEmail");
+  if(emailElement) emailElement.textContent = user?.email || "Email unavailable";
 }
 async function applyAuthSession(session){
   const signedIn=!!session?.user;
