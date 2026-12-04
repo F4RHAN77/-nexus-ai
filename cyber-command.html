@@ -33,7 +33,60 @@ footer{padding:20px 2px;color:#6f6b83;font:10px 'JetBrains Mono';display:flex;ju
 @media(max-width:480px){header{align-items:flex-start}.header-actions{flex-direction:column;align-items:flex-end}.status{font-size:9px}.panel-head{align-items:flex-start;flex-direction:column}.controls{width:100%}.select{flex:1;min-width:0}.btn{padding:9px 10px}}
 
 .ai-chat{margin-top:16px;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#090812}.ai-chat-head{padding:10px 12px;border-bottom:1px solid var(--line);font:700 10px 'JetBrains Mono';color:var(--cyan);letter-spacing:1px}.ai-log{height:230px;overflow:auto;padding:11px;display:flex;flex-direction:column;gap:9px}.ai-msg{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;line-height:1.6;padding:9px 10px;border-radius:9px;max-width:95%}.ai-msg.user{align-self:flex-end;background:#33205b;color:#f4edff}.ai-msg.assistant{align-self:flex-start;background:#151326;color:#dcd5ef;border:1px solid #ffffff10}.ai-msg.system{align-self:center;color:var(--muted);font-size:10px}.ai-compose{padding:10px;border-top:1px solid var(--line);display:grid;gap:8px}.ai-compose textarea{width:100%;min-height:64px;resize:vertical;background:#07060e;border:1px solid var(--line);border-radius:8px;color:#fff;padding:10px;font:12px/1.5 system-ui}.ai-actions{display:flex;justify-content:space-between;align-items:center;gap:8px}.ai-actions small{color:var(--muted);font-size:10px}
-.ai-msg p{margin:0 0 7px}.ai-msg p:last-child{margin-bottom:0}.ai-msg strong{color:#fff;font-weight:750}.ai-msg em{font-style:italic}.ai-msg ul,.ai-msg ol{margin:5px 0 8px;padding-left:20px}.ai-msg li{margin:3px 0}.ai-msg h1,.ai-msg h2,.ai-msg h3,.ai-msg h4{font-size:13px;color:#fff;margin:7px 0}.ai-msg code{background:#080713;border:1px solid #ffffff18;border-radius:4px;padding:1px 4px;font-family:monospace}.ai-msg pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#080713;border:1px solid #ffffff18;border-radius:6px;padding:8px;overflow:auto}</style>
+.ai-msg p{margin:0 0 7px}.ai-msg p:last-child{margin-bottom:0}.ai-msg strong{color:#fff;font-weight:750}.ai-msg em{font-style:italic}.ai-msg ul,.ai-msg ol{margin:5px 0 8px;padding-left:20px}.ai-msg li{margin:3px 0}.ai-msg h1,.ai-msg h2,.ai-msg h3,.ai-msg h4{font-size:13px;color:#fff;margin:7px 0}.ai-msg code{background:#080713;border:1px solid #ffffff18;border-radius:4px;padding:1px 4px;font-family:monospace}.ai-msg pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#080713;border:1px solid #ffffff18;border-radius:6px;padding:8px;overflow:auto}
+/* NEXUS CYBER visual + usability upgrade */
+:root{--bg:#03080b;--panel:#071318;--panel2:#0a1c21;--line:#00f0b455;--purple:#00f0b4;--cyan:#00d9ff;--green:#39ff88;--muted:#8ba6a4;--red:#ff647c}
+body{background:radial-gradient(ellipse at 50% -15%,#00e6a51c,transparent 42%),linear-gradient(135deg,#020608,#061116 55%,#03080b);font-family:'JetBrains Mono',monospace}
+body:before{opacity:.22;background:linear-gradient(#00ff9b08 1px,transparent 1px),linear-gradient(90deg,#00ff9b08 1px,transparent 1px);background-size:32px 32px}
+.shell{max-width:1500px;padding:clamp(12px,2vw,26px)}
+.mark{border-radius:5px;border:1px solid var(--green);color:var(--green);box-shadow:0 0 18px #39ff8840;text-shadow:0 0 12px #39ff88}
+h1{color:#e6fff4;text-shadow:0 0 18px #00ff9b35}
+.sub,.eyebrow{color:var(--green)}
+.status{border-color:#39ff8850;color:var(--green);background:#39ff8809}
+.dot{animation:pulseDot 1.6s infinite}
+@keyframes pulseDot{50%{opacity:.35;box-shadow:0 0 2px var(--green)}}
+.hero{padding:28px 2px 20px}
+.hero h2{color:#eafff5;text-shadow:0 0 25px #00f0b42b}
+.hero h2 span{color:var(--green)!important}
+.panel{background:linear-gradient(145deg,#09191d,#050d11);border-color:#00f0b43d;border-radius:8px;box-shadow:0 12px 40px #0008,inset 0 1px #ffffff08}
+.panel-head{background:#0a2024;border-bottom-color:#00f0b42b}
+.panel-title{color:#7effd0}
+.btn{border-radius:4px;background:#0b2024;border-color:#00f0b44d;color:#d9fff1;font-family:'JetBrains Mono';font-size:11px}
+.btn:hover{border-color:var(--green);box-shadow:0 0 14px #39ff8824;color:#fff}
+.btn.primary{background:linear-gradient(110deg,#087b59,#075e80);border-color:#39ff88;color:#effff7;box-shadow:0 0 16px #00d99b1c}
+.select{border-radius:4px;background:#041014;border-color:#00f0b455;font-family:'JetBrains Mono'}
+.terminal{border-radius:5px;border-color:#39ff8860;box-shadow:inset 0 0 35px #00ff9b08}
+.termbar{background:#0b1a1d;color:#a8c9bf}
+.output{color:#a8ffd0}
+.prompt,.prompt-label{color:var(--green)}
+.inputrow{background:#061115}
+.command{font-family:'JetBrains Mono'}
+.mode{border-radius:5px;background:#08191d;border-color:#00f0b43d}
+.mode.active{border-color:var(--green);background:#0a2924;box-shadow:inset 3px 0 var(--green),0 0 18px #00ff9b13}
+.mode strong{color:#baffdf}
+.notice{border-radius:5px;background:#05211d;border-color:#00d9a455;color:#a7e9d6}
+.realbox{border-radius:5px;border-color:#00d9ff66;background:#07151c}
+.realbox strong{color:var(--cyan)}
+.ai-chat{border-radius:5px;background:#040c10;border-color:#00f0b44a}
+.ai-chat-head{background:#0a2024;color:var(--green)}
+.ai-msg.assistant{background:#0a1b1e;border-color:#00f0b425}
+.ai-msg.user{background:#063c36;color:#eafff5}
+.ai-compose textarea{border-radius:4px;background:#030b0e;border-color:#00f0b455;font-family:'JetBrains Mono'}
+.metric{border-bottom-color:#00f0b421}
+.metric b{font-family:'JetBrains Mono'}
+footer{color:#62847a;border-top:1px solid #00f0b422;margin-top:18px}
+.guide-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.guide-step{display:flex;gap:11px;align-items:flex-start;padding:13px;border:1px solid #00f0b43b;background:linear-gradient(120deg,#09201e,#071217);border-radius:6px;min-width:0}
+.guide-num{flex:0 0 27px;height:27px;display:grid;place-items:center;border:1px solid var(--green);color:var(--green);font:700 12px 'JetBrains Mono';box-shadow:0 0 12px #39ff8820}
+.guide-step b{display:block;color:#d8ffec;font:700 11px 'JetBrains Mono';margin:0 0 5px}
+.guide-step span{display:block;color:#8eaaa1;font:10px/1.55 'JetBrains Mono'}
+.guide-label{font:10px 'JetBrains Mono';letter-spacing:1.5px;color:var(--cyan);margin:0 0 9px}
+.quick-commands{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.quick-commands button{font:10px 'JetBrains Mono';padding:7px 9px;border:1px solid #00f0b44a;background:#071b1d;color:#baffdf;border-radius:3px}
+.quick-commands button:active{background:#0b3a30}
+@media(max-width:700px){.guide-strip{grid-template-columns:1fr}.guide-step{padding:11px}.hero{padding-top:20px}.panel-body{padding:11px}.output{font-size:11px}}
+
+</style>
 </head>
 <body>
 <div class="shell">
@@ -42,6 +95,14 @@ footer{padding:20px 2px;color:#6f6b83;font:10px 'JetBrains Mono';display:flex;ju
  <div class="header-actions"><span class="status"><i class="dot"></i> PRACTICE MODE</span><button class="btn" id="backBtn">← NEXUS AI</button></div>
 </header>
 <section class="hero"><div class="eyebrow">SECURE LEARNING ENVIRONMENT / 01</div><h2>Think. Learn. <span style="color:var(--purple)">Defend.</span></h2><p>Cybersecurity learning workspace with a browser-based command practice terminal. Real Kali and Ubuntu sessions will be enabled after the separate sandbox service passes security testing.</p></section>
+
+<div class="guide-label">START HERE / YOUR FIRST 3 STEPS</div>
+<section class="guide-strip" aria-label="Getting started guide">
+ <div class="guide-step"><div class="guide-num">01</div><div><b>CHOOSE YOUR LAB</b><span>Select Kali or Ubuntu in Terminal Workspace. Both are safe simulated practice environments.</span></div></div>
+ <div class="guide-step"><div class="guide-num">02</div><div><b>TRY A COMMAND</b><span>Tap a quick command below the terminal or type <code>help</code> to see what works.</span></div></div>
+ <div class="guide-step"><div class="guide-num">03</div><div><b>ASK CYBER AI</b><span>Choose Guided for step-by-step lessons, or Advanced for deeper defensive security topics.</span></div></div>
+</section>
+
 <div class="grid">
  <section class="panel">
   <div class="panel-head"><div class="panel-title">⌁ TERMINAL WORKSPACE</div><div class="controls">
@@ -56,18 +117,19 @@ Type <b>help</b> to see supported commands.
 </div>
    <form class="inputrow" id="commandForm"><span class="prompt-label" id="promptLabel">kali@nexus:~$</span><input class="command" id="commandInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter a practice command…" aria-label="Practice command"><button class="btn primary" type="submit">Run</button></form>
   </div>
+  <div class="quick-commands" aria-label="Try a practice command"><button type="button" data-command="help">▶ help</button><button type="button" data-command="pwd">pwd</button><button type="button" data-command="whoami">whoami</button><button type="button" data-command="ls">ls</button><button type="button" data-command="uname -a">uname -a</button></div>
   <div class="notice">Practice terminal only: commands are simulated locally in this page. It does not execute shell commands, access your device files, or connect to external targets.</div>
   <div class="realbox"><strong>▣ REAL LINUX TERMINAL — COMING AFTER SANDBOX SETUP</strong><p>Actual Kali and Ubuntu shells require a separate isolated Linux service, per-user quotas, controlled package access, and security testing. No real server shell is exposed yet.</p><button class="btn" disabled>Real terminal not connected</button></div>
   </div>
  </section>
  <aside class="panel">
-  <div class="panel-head"><div class="panel-title">◈ CYBER AI MODE</div><span class="status">SELECT MODE</span></div>
+  <div class="panel-head"><div class="panel-title">◈ CYBER AI MODE / CHOOSE YOUR LEVEL</div><span class="status">SELECT MODE</span></div>
   <div class="panel-body"><div class="cards">
    <button class="mode active" data-mode="guided"><strong>01 / BEGINNER → ADVANCED</strong><span>Step-by-step lessons, command explanations, guided exercises and safe lab practice.</span></button>
    <button class="mode" data-mode="advanced"><strong>02 / ADVANCED CYBERSECURITY</strong><span>Technical explanations, defensive analysis, network concepts and authorized security assessment.</span></button>
   </div>
   <div class="notice" id="modeNotice">Guided learning selected. Ask NEXUS Cyber AI below for explanations and defensive guidance.</div>
-  <div class="ai-chat"><div class="ai-chat-head">◈ NEXUS CYBER AI · LIVE ASSISTANT</div><div class="ai-log" id="aiLog" aria-live="polite"><div class="ai-msg system">Signed-in session required. Ask a cybersecurity question to begin.</div></div><form class="ai-compose" id="aiForm"><textarea id="aiInput" maxlength="6000" placeholder="Ask about Linux, networking, defensive security, or a safe lab…" aria-label="Message NEXUS Cyber AI"></textarea><div class="ai-actions"><small id="aiStatus">Guided mode · sign in required</small><button class="btn primary" id="aiSend" type="submit">Send to AI</button></div></form></div>
+  <div class="ai-chat"><div class="ai-chat-head">◈ NEXUS CYBER AI · LIVE ASSISTANT</div><div class="ai-log" id="aiLog" aria-live="polite"><div class="ai-msg system">WELCOME. Sign in to NEXUS AI first, then ask your cybersecurity question here.</div></div><form class="ai-compose" id="aiForm"><textarea id="aiInput" maxlength="6000" placeholder="Example: Explain the ls command step by step… (sign in required)" aria-label="Message NEXUS Cyber AI"></textarea><div class="ai-actions"><small id="aiStatus">Guided mode · sign in required</small><button class="btn primary" id="aiSend" type="submit">Send to AI</button></div></form></div>
 
   <div style="margin-top:18px" class="panel-title">ENVIRONMENT STATUS</div>
   <div class="metric"><span>Practice terminal</span><b style="color:var(--green)">Available</b></div>
@@ -104,6 +166,7 @@ default:addLine("Command not available in this safe simulator: "+name,"line-erro
 document.getElementById("commandForm").addEventListener("submit",e=>{e.preventDefault();runCommand(input.value);input.value=""});
 document.getElementById("clearBtn").addEventListener("click",()=>{output.textContent=""});
 document.getElementById("helpBtn").addEventListener("click",help);
+document.querySelectorAll("[data-command]").forEach(btn=>btn.addEventListener("click",()=>{runCommand(btn.dataset.command);input.focus();}));
 os.addEventListener("change",()=>{document.getElementById("termName").textContent=os.value+"@nexus:~";document.getElementById("promptLabel").textContent=os.value+"@nexus:~$";addLine("Switched to "+(os.value==="kali"?"Kali Linux":"Ubuntu")+" practice profile.","line-info")});
 let cyberMode="guided";
 document.querySelectorAll("[data-mode]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("active",x===btn));cyberMode=btn.dataset.mode;document.getElementById("modeNotice").textContent=cyberMode==="guided"?"Guided mode: step-by-step learning and safe practice.":"Advanced mode: defensive engineering, threat modeling, incident response and authorized assessment.";document.getElementById("aiStatus").textContent=(cyberMode==="guided"?"Guided":"Advanced")+" mode · ready";}));
