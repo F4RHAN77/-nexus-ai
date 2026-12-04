@@ -86,6 +86,40 @@ footer{color:#62847a;border-top:1px solid #00f0b422;margin-top:18px}
 .quick-commands button:active{background:#0b3a30}
 @media(max-width:700px){.guide-strip{grid-template-columns:1fr}.guide-step{padding:11px}.hero{padding-top:20px}.panel-body{padding:11px}.output{font-size:11px}}
 
+
+/* NEXUS JARVIS holographic core */
+.jarvis-stage{display:grid;grid-template-columns:180px 1fr;align-items:center;gap:22px;margin:18px 0 20px;padding:18px;border:1px solid #00f0b455;background:radial-gradient(ellipse at 16% 50%,#00d9ff12,transparent 42%),linear-gradient(120deg,#071a20,#080d13 70%);border-radius:8px;overflow:hidden;position:relative}
+.jarvis-stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 5px,#70ffe008 6px);opacity:.45}
+.jarvis-visual{height:160px;display:grid;place-items:center;position:relative;isolation:isolate}
+.jarvis-core{width:112px;height:112px;position:relative;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 50% 50%,#baffff 0 2%,#37eaff 5%,#087a9a 18%,#071d30 48%,#02070d 70%);box-shadow:0 0 18px #00d9ff9c,0 0 45px #00d9ff55,inset 0 0 20px #9effff88;animation:jarvisIdle 3.8s ease-in-out infinite}
+.jarvis-core:before,.jarvis-core:after{content:"";position:absolute;inset:-12px;border:1px solid #37eaffaa;border-radius:50%;box-shadow:0 0 15px #00d9ff44;animation:jarvisSpin 12s linear infinite}
+.jarvis-core:after{inset:-23px;border-color:#39ff8877;border-style:dashed;animation:jarvisSpin 20s linear infinite reverse}
+.jarvis-face{width:54px;height:54px;border:1px solid #b8ffffaa;border-radius:50%;display:grid;place-items:center;color:#eaffff;text-shadow:0 0 12px #fff;font:700 21px 'JetBrains Mono';background:radial-gradient(circle,#25dfff55,#04131d 72%);box-shadow:0 0 18px #00d9ff88;z-index:1}
+.jarvis-orbit{position:absolute;inset:0;border:1px solid #00d9ff44;border-radius:50%;transform:scaleX(.48) rotate(35deg);animation:jarvisSpin 7s linear infinite}
+.jarvis-orbit.two{transform:scaleX(.48) rotate(-35deg);border-color:#39ff8866;animation-duration:9s;animation-direction:reverse}
+.jarvis-copy{position:relative;z-index:1;min-width:0}
+.jarvis-kicker{font:10px 'JetBrains Mono';letter-spacing:2px;color:var(--cyan)}
+.jarvis-copy h3{font:700 clamp(17px,3vw,24px) 'JetBrains Mono';margin:7px 0;color:#eaffff;text-shadow:0 0 16px #00d9ff55}
+.jarvis-copy p{font:11px/1.7 'JetBrains Mono';color:#91b7b4;margin:0;max-width:650px}
+.jarvis-state{display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:7px 10px;border:1px solid #00d9ff55;background:#04151c;color:#bafaff;font:10px 'JetBrains Mono';letter-spacing:1px}
+.jarvis-state i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+.jarvis-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;position:relative;z-index:1}
+.jarvis-tools button{font:10px 'JetBrains Mono';padding:8px 10px;border:1px solid #00d9ff66;background:#06151b;color:#bafaff;border-radius:4px}
+.jarvis-tools button:hover{border-color:var(--green);box-shadow:0 0 12px #00d9ff33}
+.jarvis-stage[data-state="listening"] .jarvis-core{animation:jarvisListen .7s ease-in-out infinite}
+.jarvis-stage[data-state="thinking"] .jarvis-core{animation:jarvisThink 1.1s linear infinite}
+.jarvis-stage[data-state="speaking"] .jarvis-core{animation:jarvisSpeak .42s ease-in-out infinite alternate}
+.jarvis-stage[data-state="action"] .jarvis-core{animation:jarvisAction .8s ease-in-out 3}
+.jarvis-stage[data-state="listening"] .jarvis-orbit,.jarvis-stage[data-state="listening"] .jarvis-core:before{border-color:#39ff88;box-shadow:0 0 22px #39ff88aa}
+@keyframes jarvisIdle{50%{transform:scale(1.055);filter:brightness(1.2)}}
+@keyframes jarvisSpin{to{transform:rotate(360deg)}}
+@keyframes jarvisListen{50%{transform:scale(1.13);box-shadow:0 0 35px #39ff88,0 0 75px #39ff8877}}
+@keyframes jarvisThink{to{transform:rotate(360deg) scale(.96);filter:hue-rotate(65deg)}}
+@keyframes jarvisSpeak{to{transform:scale(1.12);box-shadow:0 0 34px #00d9ff,0 0 70px #00d9ff88}}
+@keyframes jarvisAction{50%{transform:scale(1.22);filter:brightness(1.8)}}
+@media(max-width:600px){.jarvis-stage{grid-template-columns:1fr;text-align:center;gap:5px;padding:14px}.jarvis-visual{height:145px}.jarvis-tools{justify-content:center}.jarvis-state{justify-content:center}}
+@media(prefers-reduced-motion:reduce){.jarvis-core,.jarvis-core:before,.jarvis-core:after,.jarvis-orbit{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -95,6 +129,12 @@ footer{color:#62847a;border-top:1px solid #00f0b422;margin-top:18px}
  <div class="header-actions"><span class="status"><i class="dot"></i> PRACTICE MODE</span><button class="btn" id="backBtn">← NEXUS AI</button></div>
 </header>
 <section class="hero"><div class="eyebrow">SECURE LEARNING ENVIRONMENT / 01</div><h2>Think. Learn. <span style="color:var(--purple)">Defend.</span></h2><p>Cybersecurity learning workspace with a browser-based command practice terminal. Real Kali and Ubuntu sessions will be enabled after the separate sandbox service passes security testing.</p></section>
+
+
+<section class="jarvis-stage" id="jarvisStage" data-state="idle" aria-label="NEXUS JARVIS animated assistant">
+ <div class="jarvis-visual" aria-hidden="true"><div class="jarvis-core"><div class="jarvis-orbit"></div><div class="jarvis-orbit two"></div><div class="jarvis-face">N</div></div></div>
+ <div class="jarvis-copy"><div class="jarvis-kicker">HOLOGRAPHIC INTELLIGENCE CORE / J.A.R.V.I.S.</div><h3>NEXUS JARVIS</h3><p>Your cyber learning co-pilot. The core reacts while the assistant is thinking, responding, or preparing a workspace. Voice output can be enabled when your device supports it.</p><div class="jarvis-state" id="jarvisState"><i></i><span id="jarvisStateText">CORE STANDBY · READY</span></div><div class="jarvis-tools"><button type="button" id="jarvisDemo">▶ Test animation</button><button type="button" id="jarvisVoice">Voice: OFF</button></div></div>
+</section>
 
 <div class="guide-label">START HERE / YOUR FIRST 3 STEPS</div>
 <section class="guide-strip" aria-label="Getting started guide">
@@ -143,6 +183,39 @@ Type <b>help</b> to see supported commands.
 <footer><span>NEXUS AI · CYBER COMMAND</span><span>AUTHORIZED LEARNING • DEFENSIVE SECURITY • PRIVACY FIRST</span></footer>
 </div>
 <script>
+
+/* JARVIS core state + optional browser voice */
+const jarvisStage=document.getElementById("jarvisStage");
+const jarvisStateText=document.getElementById("jarvisStateText");
+let jarvisVoiceEnabled=false,jarvisIdleTimer=null;
+function setJarvisState(state,label){
+ if(!jarvisStage)return;
+ jarvisStage.dataset.state=state;
+ jarvisStateText.textContent=label||({idle:"CORE STANDBY · READY",listening:"LISTENING · INPUT READY",thinking:"PROCESSING · ANALYZING",speaking:"SPEAKING · RESPONSE ACTIVE",action:"ACTION · WORKSPACE UPDATE"}[state]||"CORE STANDBY · READY");
+ clearTimeout(jarvisIdleTimer);
+ if(state!=="idle")jarvisIdleTimer=setTimeout(()=>setJarvisState("idle"),state==="speaking"?2600:1800);
+}
+document.getElementById("jarvisDemo")?.addEventListener("click",()=>{
+ setJarvisState("thinking","NEURAL CORE · CALIBRATING");
+ setTimeout(()=>setJarvisState("speaking","VOICE RESPONSE · ACTIVE"),1000);
+});
+document.getElementById("jarvisVoice")?.addEventListener("click",()=>{
+ jarvisVoiceEnabled=!jarvisVoiceEnabled;
+ document.getElementById("jarvisVoice").textContent="Voice: "+(jarvisVoiceEnabled?"ON":"OFF");
+ if(!("speechSynthesis" in window)){jarvisVoiceEnabled=false;document.getElementById("jarvisVoice").textContent="Voice unavailable";return;}
+ if(jarvisVoiceEnabled){setJarvisState("action","VOICE OUTPUT · ENABLED");}
+ else{window.speechSynthesis.cancel();setJarvisState("idle","CORE STANDBY · READY");}
+});
+function jarvisSpeak(text){
+ if(!jarvisVoiceEnabled||!("speechSynthesis" in window)||!text)return;
+ window.speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance(String(text).slice(0,1200));
+ utterance.rate=1;utterance.pitch=0.92;
+ utterance.onstart=()=>setJarvisState("speaking","JARVIS SPEAKING · LIVE");
+ utterance.onend=()=>setJarvisState("idle","CORE STANDBY · READY");
+ window.speechSynthesis.speak(utterance);
+}
+
 const SUPABASE_URL="https://hrtbmmahyxrwppynbrvr.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_v3hYBvWWXkmBltBt_JcWlg_Yjn61UY8";
 const output=document.getElementById("output"), input=document.getElementById("commandInput"), os=document.getElementById("osSelect");
@@ -195,7 +268,7 @@ function renderCyberMarkdown(value){
 }
 function addAiMessage(role,content){const node=document.createElement("div");node.className="ai-msg "+role;if(role==="assistant")node.innerHTML=renderCyberMarkdown(content);else node.textContent=content;document.getElementById("aiLog").appendChild(node);const log=document.getElementById("aiLog");log.scrollTop=log.scrollHeight;return node;}
 function parseCyberSseEvent(event,append){for(const line of event.split("\n")){if(!line.startsWith("data:"))continue;const raw=line.slice(5).trim();if(!raw||raw==="[DONE]")continue;try{const item=JSON.parse(raw);const token=item.choices?.[0]?.delta?.content??item.response??"";if(typeof token==="string"&&token)append(token);}catch{}}}
-document.getElementById("aiForm").addEventListener("submit",async event=>{event.preventDefault();if(cyberSending)return;const field=document.getElementById("aiInput"),send=document.getElementById("aiSend"),status=document.getElementById("aiStatus");const message=field.value.trim();if(!message)return;if(!cyberSupabaseClient){status.textContent="Sign-in session is loading. Please wait.";return;}cyberSending=true;send.disabled=true;field.disabled=true;field.value="";addAiMessage("user",message);const assistant=addAiMessage("assistant","NEXUS AI is thinking…");status.textContent="Connecting securely…";try{const {data,error}=await cyberSupabaseClient.auth.getSession();if(error||!data?.session?.access_token)throw new Error("Session expired. Return to NEXUS AI and sign in again.");const history=[...cyberHistory,{role:"user",content:message}].slice(-8);const response=await fetch(CYBER_API_URL,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+data.session.access_token},body:JSON.stringify({message,messages:history,cyberMode})});if(!response.ok){const problem=await response.json().catch(()=>({}));throw new Error(problem.error||"AI service unavailable ("+response.status+").");}const reader=response.body?.getReader();if(!reader)throw new Error("Streaming is not supported by this browser.");const decoder=new TextDecoder();let buffer="",reply="";assistant.textContent="";while(true){const {done,value}=await reader.read();if(done)break;buffer+=decoder.decode(value,{stream:true});const events=buffer.split("\n\n");buffer=events.pop()||"";for(const part of events)parseCyberSseEvent(part,token=>{reply+=token;assistant.innerHTML=renderCyberMarkdown(reply);});}buffer+=decoder.decode();if(buffer.trim())parseCyberSseEvent(buffer,token=>{reply+=token;assistant.textContent=reply;});if(!reply.trim())throw new Error("AI ne empty reply diya. Dobara try karein.");cyberHistory.push({role:"user",content:message},{role:"assistant",content:reply});while(cyberHistory.length>8)cyberHistory.shift();status.textContent=(cyberMode==="guided"?"Guided":"Advanced")+" mode · connected";}catch(error){assistant.textContent="NEXUS AI: "+String(error.message||error);status.textContent="Connection issue · retry available";}finally{cyberSending=false;send.disabled=false;field.disabled=false;field.focus();}});
+document.getElementById("aiForm").addEventListener("submit",async event=>{event.preventDefault();if(cyberSending)return;const field=document.getElementById("aiInput"),send=document.getElementById("aiSend"),status=document.getElementById("aiStatus");const message=field.value.trim();if(!message)return;if(!cyberSupabaseClient){status.textContent="Sign-in session is loading. Please wait.";return;}cyberSending=true;setJarvisState("thinking","JARVIS · UNDERSTANDING YOUR MESSAGE");send.disabled=true;field.disabled=true;field.value="";addAiMessage("user",message);const assistant=addAiMessage("assistant","NEXUS AI is thinking…");status.textContent="Connecting securely…";try{const {data,error}=await cyberSupabaseClient.auth.getSession();if(error||!data?.session?.access_token)throw new Error("Session expired. Return to NEXUS AI and sign in again.");const history=[...cyberHistory,{role:"user",content:message}].slice(-8);const response=await fetch(CYBER_API_URL,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+data.session.access_token},body:JSON.stringify({message,messages:history,cyberMode})});if(!response.ok){const problem=await response.json().catch(()=>({}));throw new Error(problem.error||"AI service unavailable ("+response.status+").");}const reader=response.body?.getReader();if(!reader)throw new Error("Streaming is not supported by this browser.");const decoder=new TextDecoder();let buffer="",reply="";assistant.textContent="";while(true){const {done,value}=await reader.read();if(done)break;buffer+=decoder.decode(value,{stream:true});const events=buffer.split("\n\n");buffer=events.pop()||"";for(const part of events)parseCyberSseEvent(part,token=>{reply+=token;setJarvisState("speaking","JARVIS · RESPONSE STREAMING");assistant.innerHTML=renderCyberMarkdown(reply);});}buffer+=decoder.decode();if(buffer.trim())parseCyberSseEvent(buffer,token=>{reply+=token;assistant.textContent=reply;});if(!reply.trim())throw new Error("AI ne empty reply diya. Dobara try karein.");cyberHistory.push({role:"user",content:message},{role:"assistant",content:reply});while(cyberHistory.length>8)cyberHistory.shift();status.textContent=(cyberMode==="guided"?"Guided":"Advanced")+" mode · connected";jarvisSpeak(reply);if(!jarvisVoiceEnabled)setJarvisState("idle","CORE STANDBY · READY");}catch(error){assistant.textContent="NEXUS AI: "+String(error.message||error);status.textContent="Connection issue · retry available";setJarvisState("idle","CORE STANDBY · READY");}finally{cyberSending=false;send.disabled=false;field.disabled=false;field.focus();}});
 </script>
 </body>
 </html>
