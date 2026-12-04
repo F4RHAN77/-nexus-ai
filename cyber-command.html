@@ -124,6 +124,12 @@ footer{color:#62847a;border-top:1px solid #00f0b422;margin-top:18px}
 .lang-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
 .lang-tools select,.lang-tools button{background:#100d1c;color:#e9e2ff;border:1px solid #a78bfa66;border-radius:8px;padding:9px;font:11px 'JetBrains Mono'}
 .lang-tools label{font:10px 'JetBrains Mono';color:#9691ad}
+
+/* Natural-language workspace action states */
+body.jarvis-cyber-theme{--purple:#a855f7;--cyan:#22d3ee;background:radial-gradient(ellipse at 50% 0%,#32105a55,transparent 55%),#05040c}
+body.jarvis-cyber-theme .panel{border-color:#a855f766;box-shadow:0 0 24px #8b5cf633}
+body.jarvis-cyber-theme .panel-head{background:linear-gradient(90deg,#25103d,#09121e)}
+.jarvis-action-toast{position:fixed;right:14px;bottom:14px;z-index:9999;max-width:min(360px,calc(100vw - 28px));padding:12px 15px;background:#090d18;border:1px solid #22d3ee88;color:#d9fbff;border-radius:10px;box-shadow:0 0 24px #22d3ee33;font:12px/1.5 'JetBrains Mono';}
 </style>
 </head>
 <body>
@@ -290,7 +296,56 @@ function renderCyberMarkdown(value){
 }
 function addAiMessage(role,content){const node=document.createElement("div");node.className="ai-msg "+role;if(role==="assistant")node.innerHTML=renderCyberMarkdown(content);else node.textContent=content;document.getElementById("aiLog").appendChild(node);const log=document.getElementById("aiLog");log.scrollTop=log.scrollHeight;return node;}
 function parseCyberSseEvent(event,append){for(const line of event.split("\n")){if(!line.startsWith("data:"))continue;const raw=line.slice(5).trim();if(!raw||raw==="[DONE]")continue;try{const item=JSON.parse(raw);const token=item.choices?.[0]?.delta?.content??item.response??"";if(typeof token==="string"&&token)append(token);}catch{}}}
-document.getElementById("aiForm").addEventListener("submit",async event=>{event.preventDefault();if(cyberSending)return;const field=document.getElementById("aiInput"),send=document.getElementById("aiSend"),status=document.getElementById("aiStatus");const message=field.value.trim();if(!message)return;if(!cyberSupabaseClient){status.textContent="Sign-in session is loading. Please wait.";return;}cyberSending=true;setJarvisState("thinking","JARVIS · UNDERSTANDING YOUR MESSAGE");send.disabled=true;field.disabled=true;field.value="";addAiMessage("user",message);const assistant=addAiMessage("assistant","NEXUS AI is thinking…");status.textContent="Connecting securely…";try{const {data,error}=await cyberSupabaseClient.auth.getSession();if(error||!data?.session?.access_token)throw new Error("Session expired. Return to NEXUS AI and sign in again.");const history=[...cyberHistory,{role:"user",content:message}].slice(-8);const response=await fetch(CYBER_API_URL,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+data.session.access_token},body:JSON.stringify({message,messages:history,cyberMode,preferredLanguage:preferredJarvisLanguage(),languageMode:langPicker?.value||"auto"})});if(!response.ok){const problem=await response.json().catch(()=>({}));throw new Error(problem.error||"AI service unavailable ("+response.status+").");}const reader=response.body?.getReader();if(!reader)throw new Error("Streaming is not supported by this browser.");const decoder=new TextDecoder();let buffer="",reply="";assistant.textContent="";while(true){const {done,value}=await reader.read();if(done)break;buffer+=decoder.decode(value,{stream:true});const events=buffer.split("\n\n");buffer=events.pop()||"";for(const part of events)parseCyberSseEvent(part,token=>{reply+=token;setJarvisState("speaking","JARVIS · RESPONSE STREAMING");assistant.innerHTML=renderCyberMarkdown(reply);});}buffer+=decoder.decode();if(buffer.trim())parseCyberSseEvent(buffer,token=>{reply+=token;assistant.textContent=reply;});if(!reply.trim())throw new Error("AI ne empty reply diya. Dobara try karein.");cyberHistory.push({role:"user",content:message},{role:"assistant",content:reply});while(cyberHistory.length>8)cyberHistory.shift();status.textContent=(cyberMode==="guided"?"Guided":"Advanced")+" mode · connected";jarvisSpeak(reply);if(!jarvisVoiceEnabled)setJarvisState("idle","CORE STANDBY · READY");}catch(error){assistant.textContent="NEXUS AI: "+String(error.message||error);status.textContent="Connection issue · retry available";setJarvisState("idle","CORE STANDBY · READY");}finally{cyberSending=false;send.disabled=false;field.disabled=false;field.focus();}});
+
+/* Natural language intent router: phrases are examples, not required exact commands. */
+function normalizeJarvisText(value){return String(value||"").toLowerCase().normalize("NFKC").replace(/[؟?!.,،؛:]/g," ").replace(/\s+/g," ").trim();}
+function detectJarvisIntent(raw){
+ const t=normalizeJarvisText(raw);
+ const has=(arr)=>arr.some(x=>t.includes(x));
+ if(has(["normal mode","normal ho jao","normal kar do","default mode","back to normal","обычный режим","الوضع العادي","الوضع الطبيعي","सामान्य मोड","नॉर्मल कर दो","normal karo"]))return "normal";
+ if(has(["hacker mood","hacker mode","cyberpunk mode","hacker look","hacker jaisa","hacker wala look","dark hacker","هاكر مود","وضع الهاكر","هاكر जैसा","ہیکر موڈ"]))return "hacker";
+ if(has(["malware lab","malware analysis","virus analysis lab","malware sandbox","تحليل البرمجيات الخبيثة","مختبر البرمجيات الخبيثة","मैलवेयर लैब","मालवेयर लैब"]))return "malware";
+ if(has(["ubuntu","اوبونتو","أوبونتو","اوبونتو","اوبونٹو","उबुन्टू","उबंटू"]))return "ubuntu";
+ if(has(["kali linux","kali","کالی","كالي","काली"]))return "kali";
+ if(has(["terminal open","open terminal","terminal dikhao","terminal kholo","show terminal","افتح الطرفية","टर्मिनल खोलो"]))return "terminal";
+ if(has(["cyber learn","teach me cyber","learn cybersecurity","cybersecurity seekhna","cyber sikhao","मुझे साइबर सीखना","علمني الأمن السيبراني"]))return "learn";
+ return null;
+}
+function jarvisToast(message){let el=document.getElementById("jarvisActionToast");if(!el){el=document.createElement("div");el.id="jarvisActionToast";el.className="jarvis-action-toast";el.setAttribute("role","status");document.body.appendChild(el);}el.textContent=message;clearTimeout(el._timer);el._timer=setTimeout(()=>el.remove(),4200);}
+function executeJarvisIntent(intent){
+ const osPicker=document.getElementById("osSelect");
+ if(intent==="kali"||intent==="ubuntu"){
+  osPicker.value=intent;osPicker.dispatchEvent(new Event("change",{bubbles:true}));
+  document.querySelector(".terminal")?.scrollIntoView({behavior:"smooth",block:"center"});
+  setJarvisState("action",intent.toUpperCase()+" PRACTICE PROFILE SELECTED");
+  jarvisToast((intent==="kali"?"Kali Linux":"Ubuntu")+" practice profile selected. This is a simulator, not a real Linux server.");
+  return intent==="kali"?"Kali Linux practice workspace khol diya hai. Note: ye simulated terminal hai, real Kali server nahi.":"Ubuntu practice workspace khol diya hai. Note: ye simulated terminal hai, real Ubuntu server nahi.";
+ }
+ if(intent==="hacker"){
+  document.body.classList.add("jarvis-cyber-theme");setJarvisState("action","CYBERPUNK THEME ACTIVATED");jarvisToast("Cyberpunk interface activated.");return "Cyberpunk hacker-style interface activate kar diya hai.";
+ }
+ if(intent==="normal"){
+  document.body.classList.remove("jarvis-cyber-theme");setJarvisState("action","DEFAULT INTERFACE RESTORED");jarvisToast("Default interface restored.");return "Normal interface restore kar diya hai.";
+ }
+ if(intent==="terminal"){
+  document.querySelector(".terminal")?.scrollIntoView({behavior:"smooth",block:"center"});document.getElementById("commandInput")?.focus();setJarvisState("action","PRACTICE TERMINAL OPEN");return "Practice terminal khol diya hai. Ye safe command simulator hai.";
+ }
+ if(intent==="malware"){
+  document.querySelector(".ai-chat")?.scrollIntoView({behavior:"smooth",block:"center"});setJarvisState("action","SAFE MALWARE LEARNING MODE");return "Safe malware-analysis learning ke liye AI panel khol diya hai. Abhi isolated malware sandbox provision nahi hai, isliye koi malware execute nahi hoga.";
+ }
+ if(intent==="learn"){
+  document.querySelector(".ai-chat")?.scrollIntoView({behavior:"smooth",block:"center"});document.getElementById("aiInput")?.focus();return "Cybersecurity learning workspace ready. Batao kis topic se shuru karein.";
+ }
+ return null;
+}
+function handleJarvisIntent(raw){
+ const intent=detectJarvisIntent(raw);if(!intent)return false;
+ const response=executeJarvisIntent(intent);
+ if(response){addAiMessage("assistant",response);jarvisSpeak(response);return true;}
+ return false;
+}
+
+document.getElementById("aiForm").addEventListener("submit",async event=>{event.preventDefault();if(cyberSending)return;const field=document.getElementById("aiInput"),send=document.getElementById("aiSend"),status=document.getElementById("aiStatus");const message=field.value.trim();if(!message)return;if(handleJarvisIntent(message)){addAiMessage("user",message);field.value="";return;}if(!cyberSupabaseClient){status.textContent="Sign-in session is loading. Please wait.";return;}cyberSending=true;setJarvisState("thinking","JARVIS · UNDERSTANDING YOUR MESSAGE");send.disabled=true;field.disabled=true;field.value="";addAiMessage("user",message);const assistant=addAiMessage("assistant","NEXUS AI is thinking…");status.textContent="Connecting securely…";try{const {data,error}=await cyberSupabaseClient.auth.getSession();if(error||!data?.session?.access_token)throw new Error("Session expired. Return to NEXUS AI and sign in again.");const history=[...cyberHistory,{role:"user",content:message}].slice(-8);const response=await fetch(CYBER_API_URL,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+data.session.access_token},body:JSON.stringify({message,messages:history,cyberMode,preferredLanguage:preferredJarvisLanguage(),languageMode:langPicker?.value||"auto"})});if(!response.ok){const problem=await response.json().catch(()=>({}));throw new Error(problem.error||"AI service unavailable ("+response.status+").");}const reader=response.body?.getReader();if(!reader)throw new Error("Streaming is not supported by this browser.");const decoder=new TextDecoder();let buffer="",reply="";assistant.textContent="";while(true){const {done,value}=await reader.read();if(done)break;buffer+=decoder.decode(value,{stream:true});const events=buffer.split("\n\n");buffer=events.pop()||"";for(const part of events)parseCyberSseEvent(part,token=>{reply+=token;setJarvisState("speaking","JARVIS · RESPONSE STREAMING");assistant.innerHTML=renderCyberMarkdown(reply);});}buffer+=decoder.decode();if(buffer.trim())parseCyberSseEvent(buffer,token=>{reply+=token;assistant.textContent=reply;});if(!reply.trim())throw new Error("AI ne empty reply diya. Dobara try karein.");cyberHistory.push({role:"user",content:message},{role:"assistant",content:reply});while(cyberHistory.length>8)cyberHistory.shift();status.textContent=(cyberMode==="guided"?"Guided":"Advanced")+" mode · connected";jarvisSpeak(reply);if(!jarvisVoiceEnabled)setJarvisState("idle","CORE STANDBY · READY");}catch(error){assistant.textContent="NEXUS AI: "+String(error.message||error);status.textContent="Connection issue · retry available";setJarvisState("idle","CORE STANDBY · READY");}finally{cyberSending=false;send.disabled=false;field.disabled=false;field.focus();}});
 </script>
 </body>
 </html>
