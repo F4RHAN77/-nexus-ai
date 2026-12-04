@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080711">
+<title>NEXUS CYBER COMMAND</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080711;--panel:#100d1c;--panel2:#151126;--line:#a78bfa30;--purple:#a78bfa;--cyan:#22d3ee;--green:#55e6a5;--muted:#9691ad;--red:#ff6b86}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% -20%,#54359a35,transparent 48%),var(--bg);color:#f4f0ff;font-family:Inter,system-ui,sans-serif;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.17;background:repeating-linear-gradient(0deg,#fff1 0 1px,transparent 1px 4px)}
+button,select,input{font:inherit}button{cursor:pointer}
+.shell{max-width:1440px;margin:auto;padding:20px;position:relative}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:8px 2px 20px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:43px;height:43px;border:1px solid var(--purple);border-radius:12px;display:grid;place-items:center;color:var(--purple);font:800 22px 'JetBrains Mono';box-shadow:0 0 24px #8b5cf633}
+h1{font:800 clamp(17px,3vw,24px) 'JetBrains Mono';margin:0;letter-spacing:1px}.sub{font:10px 'JetBrains Mono';color:var(--green);letter-spacing:1.5px;margin-top:5px}
+.header-actions{display:flex;gap:8px;align-items:center}.btn{border:1px solid var(--line);background:#151126;color:#e9e2ff;border-radius:9px;padding:10px 13px;font-size:12px}.btn:hover{border-color:var(--purple)}.btn.primary{background:linear-gradient(110deg,#7138d8,#3155d9);border-color:#9877ff}.btn:disabled{opacity:.45;cursor:not-allowed}
+.status{display:inline-flex;align-items:center;gap:7px;color:var(--green);font:10px 'JetBrains Mono';padding:8px 10px;border:1px solid #55e6a52b;border-radius:99px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+.hero{padding:24px 2px 18px}.eyebrow{font:10px 'JetBrains Mono';color:var(--cyan);letter-spacing:2px}.hero h2{font:700 clamp(22px,4vw,34px) 'JetBrains Mono';margin:10px 0}.hero p{color:var(--muted);font-size:13px;line-height:1.7;max-width:760px;margin:0}
+.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,.8fr);gap:15px}.panel{background:linear-gradient(145deg,#120e20,#0d0b17);border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0}.panel-head{padding:13px 15px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}.panel-title{font:700 11px 'JetBrains Mono';letter-spacing:1px}.panel-body{padding:14px}
+.controls{display:flex;gap:8px;flex-wrap:wrap}.select{background:#0a0812;color:#e9e2ff;border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-size:11px}
+.terminal{background:#05060b;border:1px solid #55e6a526;border-radius:10px;min-height:360px;display:flex;flex-direction:column;overflow:hidden}
+.termbar{padding:10px 12px;background:#10101a;border-bottom:1px solid #ffffff12;display:flex;justify-content:space-between;align-items:center;font:10px 'JetBrains Mono';color:#aaa5bf}.lights{display:flex;gap:5px}.lights i{width:8px;height:8px;border-radius:50%;background:#ff6b86}.lights i:nth-child(2){background:#f4c76a}.lights i:nth-child(3){background:#55e6a5}
+.output{padding:14px;flex:1;min-height:290px;max-height:460px;overflow:auto;color:#c7f9df;font:12px/1.75 'JetBrains Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere}.line-muted{color:#77758a}.line-info{color:var(--cyan)}.line-error{color:#ff879b}.prompt{color:var(--green)}
+.inputrow{display:flex;gap:8px;padding:11px;border-top:1px solid #ffffff12;background:#0c0b13}.prompt-label{font:12px 'JetBrains Mono';color:var(--green);align-self:center;white-space:nowrap}.command{flex:1;min-width:0;background:transparent;border:0;outline:0;color:#e6ffef;font:12px 'JetBrains Mono'}
+.cards{display:grid;gap:10px}.mode{padding:13px;border:1px solid var(--line);border-radius:10px;background:#100d1c;text-align:left;color:#eee8ff;width:100%}.mode.active{border-color:var(--purple);box-shadow:inset 0 0 0 1px #a78bfa30;background:#1b1430}.mode strong{display:block;font:700 11px 'JetBrains Mono';margin-bottom:6px}.mode span{font-size:11px;line-height:1.5;color:var(--muted)}.metric{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #ffffff10;font-size:11px;color:var(--muted)}.metric b{color:#e8e1ff;font-weight:600}.notice{padding:11px;border:1px solid #22d3ee30;border-radius:9px;background:#22d3ee09;color:#a9dce8;font-size:11px;line-height:1.6;margin-top:12px}
+.realbox{border:1px dashed #a78bfa55;border-radius:10px;padding:13px;margin-top:12px}.realbox strong{font:700 11px 'JetBrains Mono';display:block;margin-bottom:6px}.realbox p{font-size:11px;color:var(--muted);line-height:1.6;margin:0 0 10px}
+footer{padding:20px 2px;color:#6f6b83;font:10px 'JetBrains Mono';display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.shell{padding:13px}.hero{padding-top:20px}.terminal{min-height:330px}.output{min-height:260px}}
+@media(max-width:480px){header{align-items:flex-start}.header-actions{flex-direction:column;align-items:flex-end}.status{font-size:9px}.panel-head{align-items:flex-start;flex-direction:column}.controls{width:100%}.select{flex:1;min-width:0}.btn{padding:9px 10px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+ <div class="brand"><div class="mark">N</div><div><h1>NEXUS CYBER</h1><div class="sub">CYBER COMMAND CENTER</div></div></div>
+ <div class="header-actions"><span class="status"><i class="dot"></i> PRACTICE MODE</span><button class="btn" id="backBtn">← NEXUS AI</button></div>
+</header>
+<section class="hero"><div class="eyebrow">SECURE LEARNING ENVIRONMENT / 01</div><h2>Think. Learn. <span style="color:var(--purple)">Defend.</span></h2><p>Cybersecurity learning workspace with a browser-based command practice terminal. Real Kali and Ubuntu sessions will be enabled after the separate sandbox service passes security testing.</p></section>
+<div class="grid">
+ <section class="panel">
+  <div class="panel-head"><div class="panel-title">⌁ TERMINAL WORKSPACE</div><div class="controls">
+   <select class="select" id="osSelect" aria-label="Choose practice environment"><option value="kali">Kali Linux · Practice</option><option value="ubuntu">Ubuntu · Practice</option></select>
+   <button class="btn" id="clearBtn">Clear</button><button class="btn" id="helpBtn">Help</button>
+  </div></div>
+  <div class="panel-body"><div class="terminal"><div class="termbar"><span class="lights"><i></i><i></i><i></i></span><span id="termName">kali@ n exus:~</span><span>SIMULATED SHELL</span></div>
+   <div class="output" id="output" aria-live="polite"><span class="line-info">NEXUS CYBER COMMAND [Practice Terminal]</span>
+<span class="line-muted">This is a safe command simulator, not a real Linux host.</span>
+Type <b>help</b> to see supported commands.
+
+</div>
+   <form class="inputrow" id="commandForm"><span class="prompt-label" id="promptLabel">kali@nexus:~$</span><input class="command" id="commandInput" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Enter a practice command…" aria-label="Practice command"><button class="btn primary" type="submit">Run</button></form>
+  </div>
+  <div class="notice">Practice terminal only: commands are simulated locally in this page. It does not execute shell commands, access your device files, or connect to external targets.</div>
+  <div class="realbox"><strong>▣ REAL LINUX TERMINAL — COMING AFTER SANDBOX SETUP</strong><p>Actual Kali and Ubuntu shells require a separate isolated Linux service, per-user quotas, controlled package access, and security testing. No real server shell is exposed yet.</p><button class="btn" disabled>Real terminal not connected</button></div>
+  </div>
+ </section>
+ <aside class="panel">
+  <div class="panel-head"><div class="panel-title">◈ CYBER AI MODE</div><span class="status">SELECT MODE</span></div>
+  <div class="panel-body"><div class="cards">
+   <button class="mode active" data-mode="guided"><strong>01 / BEGINNER → ADVANCED</strong><span>Step-by-step lessons, command explanations, guided exercises and safe lab practice.</span></button>
+   <button class="mode" data-mode="advanced"><strong>02 / ADVANCED CYBERSECURITY</strong><span>Technical explanations, defensive analysis, network concepts and authorized security assessment.</span></button>
+  </div>
+  <div class="notice" id="modeNotice">Guided learning selected. AI chat connection will be enabled in the next integration phase.</div>
+  <div style="margin-top:18px" class="panel-title">ENVIRONMENT STATUS</div>
+  <div class="metric"><span>Practice terminal</span><b style="color:var(--green)">Available</b></div>
+  <div class="metric"><span>Kali sandbox</span><b>Pending setup</b></div>
+  <div class="metric"><span>Ubuntu sandbox</span><b>Pending setup</b></div>
+  <div class="metric"><span>AI connection</span><b>Pending integration</b></div>
+  <div class="metric"><span>Access control</span><b>Supabase session check</b></div>
+  </div>
+ </aside>
+</div>
+<footer><span>NEXUS AI · CYBER COMMAND</span><span>AUTHORIZED LEARNING • DEFENSIVE SECURITY • PRIVACY FIRST</span></footer>
+</div>
+<script>
+const SUPABASE_URL="https://hrtbmmahyxrwppynbrvr.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_v3hYBvWWXkmBltBt_JcWlg_Yjn61UY8";
+const output=document.getElementById("output"), input=document.getElementById("commandInput"), os=document.getElementById("osSelect");
+let currentPath="~", files=["Desktop/","Documents/","Downloads/","README.txt"];
+function addLine(text,cls=""){const d=document.createElement("div");if(cls)d.className=cls;d.textContent=text;output.appendChild(d);output.scrollTop=output.scrollHeight}
+function help(){addLine("Supported practice commands:","line-info");["help","clear","pwd","whoami","hostname","uname -a","date","ls","ls -la","cd ~","cd Desktop","python --version","git --version","echo <text>","cat README.txt"].forEach(x=>addLine("  "+x));addLine("Commands are simulated. Unsupported commands are not executed.","line-muted")}
+function runCommand(raw){const cmd=raw.trim();if(!cmd)return;addLine((os.value==="kali"?"kali":"ubuntu")+"@nexus:"+currentPath+"$ "+cmd,"prompt");const parts=cmd.split(/\s+/),name=parts[0],arg=parts.slice(1).join(" ");
+switch(name){
+case "help":help();break;case "clear":output.textContent="";break;case "pwd":addLine("/home/student"+(currentPath==="~"?"":currentPath.slice(1)));break;
+case "whoami":addLine("student");break;case "hostname":addLine("nexus-practice");break;
+case "uname":addLine(arg==="-a"?"Linux nexus-practice 6.8.0-practice #1 SMP x86_64 GNU/Linux":"Linux");break;
+case "date":addLine(new Date().toString());break;
+case "ls":addLine((arg.includes("-a")?".  ..  .bashrc  .profile  "+files.join("  "):files.join("  ")));break;
+case "cd":if(!arg||arg==="~"||arg==="/home/student")currentPath="~";else if(["Desktop","Documents","Downloads"].includes(arg))currentPath=arg==="Desktop"?"~/Desktop":arg==="Documents"?"~/Documents":"~/Downloads";else addLine(" practice: directory not found: "+arg,"line-error");break;
+case "python":addLine(arg==="--version"?"Python 3.12.2 (practice environment)":"Usage: python --version","line-info");break;
+case "git":addLine(arg==="--version"?"git version 2.43.0 (practice environment)":"Try: git --version","line-info");break;
+case "echo":addLine(arg);break;
+case "cat":if(arg==="README.txt")addLine("Welcome to NEXUS CYBER practice terminal.\nLearn Linux safely, one command at a time.");else addLine("cat: "+(arg||"missing file")+" : practice file not found","line-error");break;
+default:addLine("Command not available in this safe simulator: "+name,"line-error");addLine("Type help to see supported practice commands.","line-muted");
+}}
+document.getElementById("commandForm").addEventListener("submit",e=>{e.preventDefault();runCommand(input.value);input.value=""});
+document.getElementById("clearBtn").addEventListener("click",()=>{output.textContent=""});
+document.getElementById("helpBtn").addEventListener("click",help);
+os.addEventListener("change",()=>{document.getElementById("termName").textContent=os.value+"@nexus:~";document.getElementById("promptLabel").textContent=os.value+"@nexus:~$";addLine("Switched to "+(os.value==="kali"?"Kali Linux":"Ubuntu")+" practice profile.","line-info")});
+document.querySelectorAll("[data-mode]").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("[data-mode]").forEach(x=>x.classList.toggle("active",x===btn));document.getElementById("modeNotice").textContent=btn.dataset.mode==="guided"?"Guided learning selected. AI chat connection will be enabled in the next integration phase.":"Advanced cybersecurity selected. AI chat connection will be enabled in the next integration phase."}));
+document.getElementById("backBtn").addEventListener("click",()=>location.href="./");
+(async()=>{try{if(!window.supabase?.createClient)throw new Error("auth unavailable");const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);const {data,error}=await client.auth.getSession();if(error||!data?.session){location.replace("./");return}}catch(e){location.replace("./")}})();
+</script>
+</body>
+</html>
