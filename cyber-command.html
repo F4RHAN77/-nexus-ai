@@ -120,6 +120,10 @@ footer{color:#62847a;border-top:1px solid #00f0b422;margin-top:18px}
 @media(max-width:600px){.jarvis-stage{grid-template-columns:1fr;text-align:center;gap:5px;padding:14px}.jarvis-visual{height:145px}.jarvis-tools{justify-content:center}.jarvis-state{justify-content:center}}
 @media(prefers-reduced-motion:reduce){.jarvis-core,.jarvis-core:before,.jarvis-core:after,.jarvis-orbit{animation:none!important}}
 
+
+.lang-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:10px 0}
+.lang-tools select,.lang-tools button{background:#100d1c;color:#e9e2ff;border:1px solid #a78bfa66;border-radius:8px;padding:9px;font:11px 'JetBrains Mono'}
+.lang-tools label{font:10px 'JetBrains Mono';color:#9691ad}
 </style>
 </head>
 <body>
@@ -133,7 +137,7 @@ footer{color:#62847a;border-top:1px solid #00f0b422;margin-top:18px}
 
 <section class="jarvis-stage" id="jarvisStage" data-state="idle" aria-label="NEXUS JARVIS animated assistant">
  <div class="jarvis-visual" aria-hidden="true"><div class="jarvis-core"><div class="jarvis-orbit"></div><div class="jarvis-orbit two"></div><div class="jarvis-face">N</div></div></div>
- <div class="jarvis-copy"><div class="jarvis-kicker">HOLOGRAPHIC INTELLIGENCE CORE / J.A.R.V.I.S.</div><h3>NEXUS JARVIS</h3><p>Your cyber learning co-pilot. The core reacts while the assistant is thinking, responding, or preparing a workspace. Voice output can be enabled when your device supports it.</p><div class="jarvis-state" id="jarvisState"><i></i><span id="jarvisStateText">CORE STANDBY · READY</span></div><div class="jarvis-tools"><button type="button" id="jarvisDemo">▶ Test animation</button><button type="button" id="jarvisVoice">Voice: OFF</button></div></div>
+ <div class="jarvis-copy"><div class="jarvis-kicker">HOLOGRAPHIC INTELLIGENCE CORE / J.A.R.V.I.S.</div><h3>NEXUS JARVIS</h3><p>Your cyber learning co-pilot. The core reacts while the assistant is thinking, responding, or preparing a workspace. Voice output can be enabled when your device supports it.</p><div class="jarvis-state" id="jarvisState"><i></i><span id="jarvisStateText">CORE STANDBY · READY</span></div><div class="lang-tools" id="jarvisLangTools"><label for="jarvisLanguage">JARVIS LANGUAGE</label><select id="jarvisLanguage" aria-label="Assistant language"><option value="auto">Auto detect</option><option value="en">English</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="ar">العربية</option><option value="zh">中文</option><option value="es">Español</option><option value="fr">Français</option><option value="pt">Português</option><option value="bn">বাংলা</option><option value="id">Bahasa Indonesia</option><option value="ru">Русский</option><option value="ja">日本語</option></select><button type="button" id="jarvisMic">🎙 Speak</button></div><div class="jarvis-tools"><button type="button" id="jarvisDemo">▶ Test animation</button><button type="button" id="jarvisVoice">Voice: OFF</button></div></div>
 </section>
 
 <div class="guide-label">START HERE / YOUR FIRST 3 STEPS</div>
@@ -185,6 +189,24 @@ Type <b>help</b> to see supported commands.
 <script>
 
 /* JARVIS core state + optional browser voice */
+/* Multilingual voice input and language preference */
+const languageNames={en:"English",hi:"Hindi",ur:"Urdu",ar:"Arabic",zh:"Chinese",es:"Spanish",fr:"French",pt:"Portuguese",bn:"Bengali",id:"Indonesian",ru:"Russian",ja:"Japanese"};
+const langPicker=document.getElementById("jarvisLanguage");
+const micButton=document.getElementById("jarvisMic");
+function preferredJarvisLanguage(){const selected=langPicker?.value||"auto";if(selected!=="auto")return selected;const nav=(navigator.languages?.[0]||navigator.language||"en").toLowerCase();const base=nav.split("-")[0];return languageNames[base]?base:"en";}
+function speechLocale(){const code=preferredJarvisLanguage();const locales={en:"en-US",hi:"hi-IN",ur:"ur-PK",ar:"ar-SA",zh:"zh-CN",es:"es-ES",fr:"fr-FR",pt:"pt-BR",bn:"bn-BD",id:"id-ID",ru:"ru-RU",ja:"ja-JP"};return locales[code]||navigator.language||"en-US";}
+if(langPicker){const browserLang=(navigator.language||"en").split("-")[0];if(languageNames[browserLang])langPicker.value="auto";langPicker.addEventListener("change",()=>{const code=preferredJarvisLanguage();document.documentElement.lang=code;document.documentElement.dir=code==="ar"||code==="ur"?"rtl":"ltr";setJarvisState("action","LANGUAGE · "+(languageNames[code]||"Auto detected").toUpperCase());});}
+micButton?.addEventListener("click",()=>{
+ const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!Recognition){setJarvisState("idle","VOICE INPUT NOT SUPPORTED IN THIS BROWSER");return;}
+ const recognition=new Recognition();recognition.lang=speechLocale();recognition.interimResults=false;recognition.maxAlternatives=1;
+ recognition.onstart=()=>setJarvisState("listening","LISTENING · "+speechLocale().toUpperCase());
+ recognition.onresult=e=>{const spoken=e.results?.[0]?.[0]?.transcript||"";const input=document.getElementById("aiInput");input.value=spoken;setJarvisState("thinking","VOICE CAPTURED · READY TO SEND");document.getElementById("aiForm").requestSubmit();};
+ recognition.onerror=()=>setJarvisState("idle","MICROPHONE UNAVAILABLE · CHECK PERMISSION");
+ recognition.onend=()=>{if(jarvisStage.dataset.state==="listening")setJarvisState("idle");};
+ recognition.start();
+});
+
 const jarvisStage=document.getElementById("jarvisStage");
 const jarvisStateText=document.getElementById("jarvisStateText");
 let jarvisVoiceEnabled=false,jarvisIdleTimer=null;
@@ -210,7 +232,7 @@ function jarvisSpeak(text){
  if(!jarvisVoiceEnabled||!("speechSynthesis" in window)||!text)return;
  window.speechSynthesis.cancel();
  const utterance=new SpeechSynthesisUtterance(String(text).slice(0,1200));
- utterance.rate=1;utterance.pitch=0.92;
+ utterance.lang=speechLocale();utterance.rate=1;utterance.pitch=0.92;
  utterance.onstart=()=>setJarvisState("speaking","JARVIS SPEAKING · LIVE");
  utterance.onend=()=>setJarvisState("idle","CORE STANDBY · READY");
  window.speechSynthesis.speak(utterance);
@@ -268,7 +290,7 @@ function renderCyberMarkdown(value){
 }
 function addAiMessage(role,content){const node=document.createElement("div");node.className="ai-msg "+role;if(role==="assistant")node.innerHTML=renderCyberMarkdown(content);else node.textContent=content;document.getElementById("aiLog").appendChild(node);const log=document.getElementById("aiLog");log.scrollTop=log.scrollHeight;return node;}
 function parseCyberSseEvent(event,append){for(const line of event.split("\n")){if(!line.startsWith("data:"))continue;const raw=line.slice(5).trim();if(!raw||raw==="[DONE]")continue;try{const item=JSON.parse(raw);const token=item.choices?.[0]?.delta?.content??item.response??"";if(typeof token==="string"&&token)append(token);}catch{}}}
-document.getElementById("aiForm").addEventListener("submit",async event=>{event.preventDefault();if(cyberSending)return;const field=document.getElementById("aiInput"),send=document.getElementById("aiSend"),status=document.getElementById("aiStatus");const message=field.value.trim();if(!message)return;if(!cyberSupabaseClient){status.textContent="Sign-in session is loading. Please wait.";return;}cyberSending=true;setJarvisState("thinking","JARVIS · UNDERSTANDING YOUR MESSAGE");send.disabled=true;field.disabled=true;field.value="";addAiMessage("user",message);const assistant=addAiMessage("assistant","NEXUS AI is thinking…");status.textContent="Connecting securely…";try{const {data,error}=await cyberSupabaseClient.auth.getSession();if(error||!data?.session?.access_token)throw new Error("Session expired. Return to NEXUS AI and sign in again.");const history=[...cyberHistory,{role:"user",content:message}].slice(-8);const response=await fetch(CYBER_API_URL,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+data.session.access_token},body:JSON.stringify({message,messages:history,cyberMode})});if(!response.ok){const problem=await response.json().catch(()=>({}));throw new Error(problem.error||"AI service unavailable ("+response.status+").");}const reader=response.body?.getReader();if(!reader)throw new Error("Streaming is not supported by this browser.");const decoder=new TextDecoder();let buffer="",reply="";assistant.textContent="";while(true){const {done,value}=await reader.read();if(done)break;buffer+=decoder.decode(value,{stream:true});const events=buffer.split("\n\n");buffer=events.pop()||"";for(const part of events)parseCyberSseEvent(part,token=>{reply+=token;setJarvisState("speaking","JARVIS · RESPONSE STREAMING");assistant.innerHTML=renderCyberMarkdown(reply);});}buffer+=decoder.decode();if(buffer.trim())parseCyberSseEvent(buffer,token=>{reply+=token;assistant.textContent=reply;});if(!reply.trim())throw new Error("AI ne empty reply diya. Dobara try karein.");cyberHistory.push({role:"user",content:message},{role:"assistant",content:reply});while(cyberHistory.length>8)cyberHistory.shift();status.textContent=(cyberMode==="guided"?"Guided":"Advanced")+" mode · connected";jarvisSpeak(reply);if(!jarvisVoiceEnabled)setJarvisState("idle","CORE STANDBY · READY");}catch(error){assistant.textContent="NEXUS AI: "+String(error.message||error);status.textContent="Connection issue · retry available";setJarvisState("idle","CORE STANDBY · READY");}finally{cyberSending=false;send.disabled=false;field.disabled=false;field.focus();}});
+document.getElementById("aiForm").addEventListener("submit",async event=>{event.preventDefault();if(cyberSending)return;const field=document.getElementById("aiInput"),send=document.getElementById("aiSend"),status=document.getElementById("aiStatus");const message=field.value.trim();if(!message)return;if(!cyberSupabaseClient){status.textContent="Sign-in session is loading. Please wait.";return;}cyberSending=true;setJarvisState("thinking","JARVIS · UNDERSTANDING YOUR MESSAGE");send.disabled=true;field.disabled=true;field.value="";addAiMessage("user",message);const assistant=addAiMessage("assistant","NEXUS AI is thinking…");status.textContent="Connecting securely…";try{const {data,error}=await cyberSupabaseClient.auth.getSession();if(error||!data?.session?.access_token)throw new Error("Session expired. Return to NEXUS AI and sign in again.");const history=[...cyberHistory,{role:"user",content:message}].slice(-8);const response=await fetch(CYBER_API_URL,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+data.session.access_token},body:JSON.stringify({message,messages:history,cyberMode,preferredLanguage:preferredJarvisLanguage(),languageMode:langPicker?.value||"auto"})});if(!response.ok){const problem=await response.json().catch(()=>({}));throw new Error(problem.error||"AI service unavailable ("+response.status+").");}const reader=response.body?.getReader();if(!reader)throw new Error("Streaming is not supported by this browser.");const decoder=new TextDecoder();let buffer="",reply="";assistant.textContent="";while(true){const {done,value}=await reader.read();if(done)break;buffer+=decoder.decode(value,{stream:true});const events=buffer.split("\n\n");buffer=events.pop()||"";for(const part of events)parseCyberSseEvent(part,token=>{reply+=token;setJarvisState("speaking","JARVIS · RESPONSE STREAMING");assistant.innerHTML=renderCyberMarkdown(reply);});}buffer+=decoder.decode();if(buffer.trim())parseCyberSseEvent(buffer,token=>{reply+=token;assistant.textContent=reply;});if(!reply.trim())throw new Error("AI ne empty reply diya. Dobara try karein.");cyberHistory.push({role:"user",content:message},{role:"assistant",content:reply});while(cyberHistory.length>8)cyberHistory.shift();status.textContent=(cyberMode==="guided"?"Guided":"Advanced")+" mode · connected";jarvisSpeak(reply);if(!jarvisVoiceEnabled)setJarvisState("idle","CORE STANDBY · READY");}catch(error){assistant.textContent="NEXUS AI: "+String(error.message||error);status.textContent="Connection issue · retry available";setJarvisState("idle","CORE STANDBY · READY");}finally{cyberSending=false;send.disabled=false;field.disabled=false;field.focus();}});
 </script>
 </body>
 </html>
