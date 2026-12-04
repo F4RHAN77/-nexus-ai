@@ -1119,6 +1119,13 @@ function renderMarkdown(value) {
       encodeURIComponent(code) + '">Copy code</button></div><code>' + escape(code) + '</code></pre>');
     return "\n" + token + "\n";
   });
+  // If a response ends with an unmatched Markdown bold marker (for example,
+  // when the model stops mid-sentence), remove that marker instead of showing **.
+  const boldMarkers = source.match(/\*\*/g) || [];
+  if (boldMarkers.length % 2 === 1) {
+    const lastBold = source.lastIndexOf("**");
+    source = source.slice(0, lastBold) + source.slice(lastBold + 2);
+  }
   const inline = text => escape(text)
     .replace(/\x60([^\x60]+)\x60/g, '<code class="inline-code">$1</code>')
     .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
