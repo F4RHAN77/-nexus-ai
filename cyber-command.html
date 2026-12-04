@@ -302,17 +302,40 @@ function normalizeJarvisText(value){return String(value||"").toLowerCase().norma
 function detectJarvisIntent(raw){
  const t=normalizeJarvisText(raw);
  const has=(arr)=>arr.some(x=>t.includes(x));
- if(has(["normal mode","normal ho jao","normal kar do","default mode","back to normal","обычный режим","الوضع العادي","الوضع الطبيعي","सामान्य मोड","नॉर्मल कर दो","normal karo"]))return "normal";
- if(has(["hacker mood","hacker mode","cyberpunk mode","hacker look","hacker jaisa","hacker wala look","dark hacker","هاكر مود","وضع الهاكر","هاكر जैसा","ہیکر موڈ"]))return "hacker";
- if(has(["malware lab","malware analysis","virus analysis lab","malware sandbox","تحليل البرمجيات الخبيثة","مختبر البرمجيات الخبيثة","मैलवेयर लैब","मालवेयर लैब"]))return "malware";
- if(has(["ubuntu","اوبونتو","أوبونتو","اوبونتو","اوبونٹو","उबुन्टू","उबंटू"]))return "ubuntu";
+ if(has(["normal mode","normal ho jao","normal kar do","default mode","back to normal","обычный режим","الوضع العادي","الوضع الطبيعي","सामान्य मोड","नॉर्मल कर दो","normal karo","pehle jaisa kar do","restore original look"]))return "normal";
+ if(has(["hacker mood","hacker mode","cyberpunk mode","hacker look","hacker jaisa","hacker wala look","dark hacker","هاكر مود","وضع الهاكر","هاكر जैसा","ہیکر موڈ","make it look cyber","cyber theme"]))return "hacker";
+ if(has(["malware lab","malware analysis","virus analysis lab","malware sandbox","تحليل البرمجيات الخبيثة","مختبر البرمجيات الخبيثة","मैलवेयर लैब","मालवेयर लैब","malware ka study","virus ko analyze"]))return "malware";
+ if(has(["ubuntu","اوبونتو","أوبونتو","اوبونٹو","उबुन्टू","उबंटू"]))return "ubuntu";
  if(has(["kali linux","kali","کالی","كالي","काली"]))return "kali";
- if(has(["terminal open","open terminal","terminal dikhao","terminal kholo","show terminal","افتح الطرفية","टर्मिनल खोलो"]))return "terminal";
+ if(has(["terminal open","open terminal","terminal dikhao","terminal kholo","show terminal","افتح الطرفية","टर्मिनल खोलो","command line dikhao"]))return "terminal";
  if(has(["cyber learn","teach me cyber","learn cybersecurity","cybersecurity seekhna","cyber sikhao","मुझे साइबर सीखना","علمني الأمن السيبراني"]))return "learn";
+ const languageMap=[
+  ["ur",["urdu mein","urdu me","اردو میں","اردو میں بات","speak urdu","urdu language"]],
+  ["hi",["hindi mein","hindi me","हिंदी में","हिन्दी में","speak hindi"]],
+  ["ar",["arabic mein","arabic me","بالعربية","تحدث العربية","speak arabic"]],
+  ["zh",["chinese mein","chinese me","中文","说中文","speak chinese"]],
+  ["en",["english mein","english me","in english","speak english"]],
+  ["es",["spanish mein","español","speak spanish"]],
+  ["fr",["french mein","français","speak french"]],
+  ["pt",["portuguese mein","português","speak portuguese"]],
+  ["bn",["bangla mein","বাংলায়","বাংলা","speak bengali"]],
+  ["id",["indonesian","bahasa indonesia"]],
+  ["ru",["russian mein","русский","speak russian"]],
+  ["ja",["japanese mein","日本語","speak japanese"]]
+ ];
+ for(const [code,phrases] of languageMap)if(has(phrases))return "language:"+code;
  return null;
 }
 function jarvisToast(message){let el=document.getElementById("jarvisActionToast");if(!el){el=document.createElement("div");el.id="jarvisActionToast";el.className="jarvis-action-toast";el.setAttribute("role","status");document.body.appendChild(el);}el.textContent=message;clearTimeout(el._timer);el._timer=setTimeout(()=>el.remove(),4200);}
 function executeJarvisIntent(intent){
+ if(intent.startsWith("language:")){
+  const code=intent.split(":")[1],picker=document.getElementById("jarvisLanguage");
+  if(picker){picker.value=code;picker.dispatchEvent(new Event("change",{bubbles:true}));}
+  const names={ur:"Urdu",hi:"Hindi",ar:"Arabic",zh:"Chinese",en:"English",es:"Spanish",fr:"French",pt:"Portuguese",bn:"Bengali",id:"Indonesian",ru:"Russian",ja:"Japanese"};
+  setJarvisState("action","LANGUAGE SWITCHED · "+names[code].toUpperCase());
+  return "Theek hai, ab main "+names[code]+" mein jawab dunga. Agar browser voice is language ko support karta hai toh voice bhi switch hogi.";
+ }
+
  const osPicker=document.getElementById("osSelect");
  if(intent==="kali"||intent==="ubuntu"){
   osPicker.value=intent;osPicker.dispatchEvent(new Event("change",{bubbles:true}));
