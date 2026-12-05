@@ -227,6 +227,32 @@ button.primary,.primary-btn,.ai-send{background:linear-gradient(120deg,#a23cff,#
 @media(max-width:700px){.jarvis-stage{border-radius:20px}.jarvis-visual{height:290px}.jarvis-holo{width:250px;height:250px}}
 @media(prefers-reduced-motion:reduce){.jarvis-holo:before,.jarvis-holo:after,.jarvis-orbit{animation:none!important}}
 
+
+/* NEXUS CYBER // purple cyber mood */
+body.jarvis-cyber-theme{
+ --cyan:#d9a4ff;--purple:#b34cff;--blue:#7650ff;
+ background:radial-gradient(ellipse at 50% 12%,#35105f 0%,#140b2d 46%,#05030d 100%)!important;
+}
+body.jarvis-cyber-theme .jarvis-stage{
+ background:radial-gradient(ellipse at 50% 48%,#7127b955,transparent 66%),linear-gradient(145deg,#1b0b35,#090617 72%)!important;
+ border-color:#c45cff88!important;box-shadow:inset 0 1px #ffffff18,0 18px 60px #0009,0 0 42px #9b35ff44!important;
+}
+body.jarvis-cyber-theme .jarvis-visual{filter:drop-shadow(0 0 34px #a52cffaa)!important}
+body.jarvis-cyber-theme .jarvis-holo{filter:drop-shadow(0 0 20px #c34cffaa)!important}
+body.jarvis-cyber-theme .jarvis-holo:before{background:radial-gradient(circle,#ff3be955 0 18%,#873cff55 38%,#4c19a522 62%,transparent 72%)!important;box-shadow:0 0 85px #a52cff99,inset 0 0 30px #e54dff66!important}
+body.jarvis-cyber-theme .jarvis-holo:after{border-color:#e18affcc!important;box-shadow:0 0 22px #bf4cff99!important}
+body.jarvis-cyber-theme .jarvis-orbit{border-color:#d66cffcc!important;box-shadow:0 0 16px #ad42ff88!important}
+body.jarvis-cyber-theme .jarvis-orbit.two{border-color:#ff5ce0dd!important}
+body.jarvis-cyber-theme .jarvis-hud-core{background:radial-gradient(circle at 35% 28%,#ffe0ff,#ff4fe8 18%,#8734df 44%,#210b58 75%)!important;border-color:#ffd5ff!important;box-shadow:0 0 0 8px #d34cff30,0 0 0 17px #a52cff22,inset 0 0 32px #fff9,0 0 58px #db35ffdd!important}
+body.jarvis-cyber-theme .jarvis-hud-core:after{color:#fff!important;text-shadow:0 0 9px #fff,0 0 24px #ff35e9,0 0 46px #b42cff!important}
+body.jarvis-cyber-theme .jarvis-copy h1,body.jarvis-cyber-theme .jarvis-copy h2{color:#fff!important;text-shadow:0 0 24px #bb55ff88!important}
+body.jarvis-cyber-theme .jarvis-state,body.jarvis-cyber-theme .lang-tools span{color:#e5a5ff!important}
+body.jarvis-cyber-theme .jarvis-tools button,body.jarvis-cyber-theme .lang-tools button{border-color:#bd5cff88!important;background:#210d3b!important;color:#f7eaff!important}
+body.jarvis-cyber-theme .terminal,body.jarvis-cyber-theme .ai-chat,body.jarvis-cyber-theme .guide-card,body.jarvis-cyber-theme .panel,body.jarvis-cyber-theme .workspace-card{border-color:#a84bff66!important;box-shadow:inset 0 1px #ffffff0c,0 12px 34px #0007,0 0 22px #a52cff16!important}
+body.jarvis-cyber-theme .terminal{background:linear-gradient(145deg,#0c0618,#160b29)!important}
+body.jarvis-cyber-theme .terminal-header,body.jarvis-cyber-theme .ai-chat-header{border-color:#a84bff55!important}
+body.jarvis-cyber-theme button.primary,body.jarvis-cyber-theme .primary-btn,body.jarvis-cyber-theme .ai-send{background:linear-gradient(120deg,#d13cff,#793cff 58%,#3920a8)!important;box-shadow:0 0 22px #a52cff66!important}
+
 </style>
 </head>
 <body>
@@ -451,7 +477,7 @@ function executeJarvisIntent(intent){
   return intent==="kali"?"Kali Linux practice workspace khol diya hai. Note: ye simulated terminal hai, real Kali server nahi.":"Ubuntu practice workspace khol diya hai. Note: ye simulated terminal hai, real Ubuntu server nahi.";
  }
  if(intent==="hacker"){
-  document.body.classList.add("jarvis-cyber-theme");setJarvisState("action","CYBERPUNK THEME ACTIVATED");jarvisToast("Cyberpunk interface activated.");return "Cyberpunk hacker-style interface activate kar diya hai.";
+  document.body.classList.add("jarvis-cyber-theme");setJarvisState("action","PURPLE CYBER MOOD ACTIVATED");jarvisToast("Purple cyber mood activated.");return "Purple cyber mood activate kar diya hai."
  }
  if(intent==="normal"){
   document.body.classList.remove("jarvis-cyber-theme");setJarvisState("action","DEFAULT INTERFACE RESTORED");jarvisToast("Default interface restored.");return "Normal interface restore kar diya hai.";
