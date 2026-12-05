@@ -440,6 +440,40 @@ body{background:radial-gradient(ellipse at 50% 5%,rgba(122,82,220,.20),transpare
 }
 @media(prefers-reduced-motion:reduce){.welcome-logo{animation:none!important}}
 
+
+/* NEXUS AI // holographic neural-orb visual identity */
+:root{--purple:#b34cff;--blue:#168dff;--cyan:#22e8ff}
+body{background:radial-gradient(ellipse at 50% 30%,#102d67 0%,#080b20 42%,#030611 100%)}
+.main{background:radial-gradient(ellipse at 50% 24%,#113b7526,transparent 54%)}
+.welcome{position:relative;isolation:isolate}
+.welcome-logo{width:154px;height:154px;border-radius:50%;margin:0 auto 30px;font-size:0;color:transparent;background:radial-gradient(circle at 50% 50%,#182d70 0 34%,#071b3c 56%,#031024 68%);border:2px solid #31dcff;box-shadow:0 0 18px #16cfff,0 0 48px #176dff99,inset 0 0 34px #00c8ff55;animation:nexusOrbPulse 3.5s ease-in-out infinite}
+.welcome-logo:before,.welcome-logo:after{content:"";position:absolute;inset:-15px;border-radius:50%;border:2px solid transparent;border-top-color:#30eaff;border-bottom-color:#a34cff;box-shadow:0 0 18px #1bcfff66;animation:nexusOrbSpin 9s linear infinite}
+.welcome-logo:after{inset:9px;border:1px dashed #7a8dff;animation:nexusOrbSpin 14s linear infinite reverse}
+.welcome-logo{isolation:isolate}
+.welcome-logo:focus{outline:none}
+.welcome-logo::marker{content:""}
+.welcome-logo{ text-shadow:none}
+.welcome-logo:before{z-index:-1}
+.welcome-logo:after{z-index:-1}
+.welcome-logo{position:relative}
+.welcome-logo:where(:not(:empty)){font-size:0}
+.welcome-logo::selection{background:transparent}
+.welcome-logo{--orb-glow:0 0 28px #1acfff}
+.welcome-logo{outline:1px solid #7d62ff55;outline-offset:15px}
+.welcome-logo:before{background:conic-gradient(from 30deg,transparent 0 16%,#26e9ff 20%,transparent 34% 53%,#b44cff 60%,transparent 75%);mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1px))}
+.welcome-logo:after{background:radial-gradient(circle,transparent 53%,#28dfff18 54%,transparent 70%)}
+.welcome-logo{display:grid;place-items:center}
+.welcome-logo:empty:after{content:"AI";display:grid;place-items:center;color:#fff;font-size:48px;font-weight:900;letter-spacing:3px;text-shadow:0 0 9px #fff,0 0 24px #ff35e9,0 0 45px #a52cff;inset:0;border:0;animation:none;background:none}
+.welcome h1{ text-shadow:0 0 26px #287dff30}
+.eyebrow{border-color:#20dfff55;background:#0b4b7a44;color:#75efff;box-shadow:0 0 22px #13cfff16}
+.suggestion{background:linear-gradient(145deg,#0b1b39eF,#10132eeF);border-color:#22cfff33;box-shadow:inset 0 1px #ffffff12,0 12px 32px #0006}
+.suggestion:hover{border-color:#29e3ff;box-shadow:0 0 0 1px #22dfff33,0 12px 36px #087cff33}
+.composer{border-color:#27cfff55;background:linear-gradient(120deg,#0a1830f5,#111633f5);box-shadow:0 0 30px #0c7dff22,inset 0 1px #ffffff14}
+.send-btn{background:linear-gradient(135deg,#a53dff,#176fff 58%,#12d8e8);box-shadow:0 0 22px #168dff66}
+@keyframes nexusOrbSpin{to{transform:rotate(360deg)}}
+@keyframes nexusOrbPulse{50%{box-shadow:0 0 28px #16cfff,0 0 70px #176dffcc,inset 0 0 48px #00c8ff88;transform:scale(1.035)}}
+@media(max-width:700px){.welcome-logo{width:128px;height:128px;margin-bottom:25px}.welcome-logo:empty:after{font-size:40px}}
+
 </style>
 </head>
 
