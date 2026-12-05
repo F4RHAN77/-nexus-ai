@@ -1233,25 +1233,25 @@ function renderMessages() {
 
     const eyebrow = document.createElement("div");
     eyebrow.className = "eyebrow";
-    eyebrow.textContent = "YOUR AI ASSISTANT";
+    eyebrow.textContent = "NEURAL COMMAND INTERFACE / ONLINE";
 
     const heading = document.createElement("h1");
-    heading.innerHTML = 'What would you like to <span class="gradient-text">do today?</span>';
+    heading.innerHTML = 'Think. Create. <span class="gradient-text">Command.</span>';
 
     const description = document.createElement("p");
     description.textContent =
-      "Ask a question, learn something new, write, code or work with your files. Choose a starting point below or type your own message.";
+      "Your intelligent workspace for research, coding, creation, learning and file analysis. Select a module or enter a command.";
 
     const suggestions = document.createElement("div");
     suggestions.className = "suggestions";
 
     [
-      ["✦","Ask anything","Get clear answers and step-by-step help"],
-      ["📚","Learn something","Understand topics in simple language"],
-      ["✎","Write & create","Messages, emails, ideas and more"],
-      ["⌘","Code & build","Write code and solve coding errors"],
-      ["▤","Summarize a file","Add a PDF or photo to get key points"],
-      ["✓","Practice & revise","Make quizzes and test your knowledge"]
+      ["✦","AI Command","Ask questions, plan tasks and solve problems"],
+      ["◈","Knowledge Core","Explore topics and understand complex ideas"],
+      ["✎","Creative Studio","Draft, rewrite and develop ideas"],
+      ["⌘","Code Lab","Build projects and debug code"],
+      ["▤","File Intelligence","Analyze PDFs, images and documents"],
+      ["✓","Study Mode","Practice, revise and check understanding"]
     ].forEach(([icon,label,sub]) => {
       const button = document.createElement("button");
       button.className = "suggestion";
