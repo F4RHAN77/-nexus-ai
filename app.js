@@ -666,37 +666,31 @@ function renderMessages() {
     const welcome = document.createElement("div");
     welcome.className = "welcome nexus-home";
     welcome.innerHTML = `
-      <div class="synth-status"><span class="status-dot"></span> CYBERNET // NODE 01</div>
-      <div class="nexus-home-copy">
-        <h1><span class="headline-magenta">Your AI Co-Pilot.</span><span class="headline-cyan">Engineered for Edge.</span></h1>
-        <p>The Ultimate Synth-OS AI Companion</p>
-      </div>
-      <div class="nexus-orb-stage synth-stage" aria-label="NEXUS synth-core with animated frequency waves">
-        <svg class="synth-wave" viewBox="0 0 900 250" preserveAspectRatio="none" aria-hidden="true">
-          <defs><linearGradient id="waveGradient" x1="0" x2="1"><stop offset="0" stop-color="#ff2a85"/><stop offset=".5" stop-color="#a855f7"/><stop offset="1" stop-color="#00f3ff"/></linearGradient></defs>
-          <path class="wave-line wave-a" d="M0 125 C80 125 90 65 160 95 S250 170 330 120 S430 65 500 125 S620 185 700 115 S820 85 900 125"/>
-          <path class="wave-line wave-b" d="M0 130 C90 130 110 190 180 150 S270 75 350 130 S440 180 520 125 S640 70 720 135 S820 175 900 125"/>
-        </svg>
+      <div class="nexus-home-brand"><span>NEXUS AI</span><i></i><i></i><small>YOUR INTELLIGENT WORKSPACE</small></div>
+      <div class="nexus-orb-stage classic-orb-stage" aria-label="Animated purple and blue NEXUS neural energy orb">
         <div class="orb-halo halo-one"></div><div class="orb-halo halo-two"></div>
-        <div class="orb-ring ring-one"></div><div class="orb-ring ring-two"></div><div class="orb-ring ring-three"></div>
-        <div class="hud-ticks"></div>
-        <div class="neural-orb"><span class="orb-core">N</span><i></i><b></b></div>
-        <div class="orb-platform"></div>
+        <div class="classic-orbit orbit-a"></div><div class="classic-orbit orbit-b"></div><div class="classic-orbit orbit-c"></div>
+        <div class="classic-orb"><span class="classic-orb-core">N</span><i></i><b></b></div>
+        <div class="classic-orb-spark spark-a"></div><div class="classic-orb-spark spark-b"></div>
       </div>
-      <div class="nexus-bento">
+      <div class="nexus-home-copy classic-home-copy">
+        <h1>Intelligence <span>Without Limits.</span></h1>
+        <p>Your personal AI workspace for learning, creating, coding and exploring ideas.</p>
+      </div>
+      <div class="nexus-bento classic-bento">
         <button class="nexus-card exam-card" type="button" data-prompt="Help me prepare for my exam. Explain the important topics, make a revision plan and test my understanding.">
-          <span class="card-status"></span><span class="card-icon">⌑</span><strong>Exam Decoder</strong><small>SYSTEM ACTIVE</small><span class="card-accent"></span>
+          <span class="card-status"></span><span class="card-icon">✧</span><strong>Exam Decoder</strong><small>LEARN SMARTER</small><span class="mini-chart" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="card-accent"></span>
         </button>
         <button class="nexus-card code-card" type="button" data-prompt="Act as my coding mentor. Help me plan, write, understand and debug code step by step.">
-          <span class="card-status"></span><span class="card-icon">›_</span><strong>Code Architect</strong><small>SYSTEM ACTIVE</small><span class="card-accent"></span>
+          <span class="card-status"></span><span class="card-icon">⌘</span><strong>Code Architect</strong><small>BUILD WITH AI</small><span class="mini-code" aria-hidden="true"><em>const</em> idea = <b>create()</b><br><i>// build something great</i></span><span class="card-accent"></span>
         </button>
         <button class="nexus-card cyber-card" type="button" data-cyber="true">
-          <span class="card-status"></span><span class="card-icon">⌁</span><strong>Kali/Ubuntu<br>Cyber Lab</strong><small>SYSTEM ACTIVE</small><span class="card-accent"></span>
+          <span class="card-status"></span><span class="card-icon">⌁</span><strong>Kali / Ubuntu Cyber Lab</strong><small>PRACTICE &amp; LEARN</small><span class="mini-terminal" aria-hidden="true"><b>nexus@lab</b>:~$ <i>help</i><br><span>Explore safe practice tools_</span></span><span class="card-accent"></span>
         </button>
         <button class="nexus-card flash-card" type="button" data-prompt="Create a set of useful study flashcards from the topic I provide. Ask me for the topic if needed.">
-          <span class="card-status"></span><span class="card-icon">▣</span><strong>Smart Flashcards</strong><small>SYSTEM ACTIVE</small><span class="card-accent"></span>
+          <span class="card-status"></span><span class="card-icon">▣</span><strong>Smart Flashcards</strong><small>REMEMBER MORE</small><span class="mini-flash" aria-hidden="true"><b>Q</b><b>A</b><span>Quick revision</span></span><span class="card-accent"></span>
         </button>
-      </div>`;
+      </div>`
     welcome.querySelectorAll("[data-prompt]").forEach(card => card.addEventListener("click", () => {
       input.value = card.dataset.prompt;
       input.dispatchEvent(new Event("input"));
