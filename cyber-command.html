@@ -285,6 +285,25 @@ body.jarvis-cyber-theme button.primary,body.jarvis-cyber-theme .primary-btn,body
 @media(max-width:700px){.jarvis-holo .jarvis-hud-core{width:184px!important;height:184px!important}}
 @media(prefers-reduced-motion:reduce){.jarvis-holo .jarvis-hud-core,.jarvis-holo .world-globe{animation:none!important}}
 
+
+/* FINAL OVERRIDE: make the actual hand-and-Earth SVG the only JARVIS core */
+.jarvis-stage .jarvis-visual .jarvis-holo .jarvis-hud-core{
+ position:relative!important;width:230px!important;height:230px!important;min-width:230px!important;min-height:230px!important;
+ display:grid!important;place-items:center!important;overflow:visible!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ box-shadow:none!important;animation:worldHandHover 4.8s ease-in-out infinite!important
+}
+.jarvis-stage .jarvis-visual .jarvis-holo .jarvis-hud-core:before,
+.jarvis-stage .jarvis-visual .jarvis-holo .jarvis-hud-core:after{content:none!important;display:none!important;animation:none!important}
+.jarvis-stage .jarvis-visual .jarvis-holo .jarvis-hud-core .world-hand-art{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;
+ filter:drop-shadow(0 0 20px #c45cff) drop-shadow(0 0 36px #7a35ff)!important
+}
+.jarvis-stage .jarvis-visual .jarvis-holo .jarvis-hud-core .jarvis-hud-mark{display:none!important}
+.jarvis-stage .jarvis-visual .jarvis-holo .jarvis-hud-caption{color:#e8b5ff!important;text-shadow:0 0 12px #b34cff!important}
+@media(max-width:700px){.jarvis-stage .jarvis-visual .jarvis-holo .jarvis-hud-core{width:205px!important;height:205px!important;min-width:205px!important;min-height:205px!important}}
+
 </style>
 </head>
 <body>
