@@ -666,34 +666,35 @@ function renderMessages() {
     const welcome = document.createElement("div");
     welcome.className = "welcome nexus-home";
     welcome.innerHTML = `
+      <div class="synth-status"><span class="status-dot"></span> CYBERNET // NODE 01</div>
       <div class="nexus-home-copy">
-        <div class="eyebrow"><span class="status-dot"></span> NEURAL WORKSPACE / ONLINE</div>
-        <h1>Intelligence <span class="gradient-text">Without Limits.</span></h1>
-        <p>Your space to learn, create, code and explore with NEXUS AI.</p>
-        <div class="home-meta"><span>✦ Ask anything</span><span>⌘ Build ideas</span><span>◈ Learn securely</span></div>
+        <h1><span class="headline-magenta">Your AI Co-Pilot.</span><span class="headline-cyan">Engineered for Edge.</span></h1>
+        <p>The Ultimate Synth-OS AI Companion</p>
       </div>
-      <div class="nexus-orb-stage" aria-label="NEXUS AI neural energy core">
+      <div class="nexus-orb-stage synth-stage" aria-label="NEXUS synth-core with animated frequency waves">
+        <svg class="synth-wave" viewBox="0 0 900 250" preserveAspectRatio="none" aria-hidden="true">
+          <defs><linearGradient id="waveGradient" x1="0" x2="1"><stop offset="0" stop-color="#ff2a85"/><stop offset=".5" stop-color="#a855f7"/><stop offset="1" stop-color="#00f3ff"/></linearGradient></defs>
+          <path class="wave-line wave-a" d="M0 125 C80 125 90 65 160 95 S250 170 330 120 S430 65 500 125 S620 185 700 115 S820 85 900 125"/>
+          <path class="wave-line wave-b" d="M0 130 C90 130 110 190 180 150 S270 75 350 130 S440 180 520 125 S640 70 720 135 S820 175 900 125"/>
+        </svg>
         <div class="orb-halo halo-one"></div><div class="orb-halo halo-two"></div>
         <div class="orb-ring ring-one"></div><div class="orb-ring ring-two"></div><div class="orb-ring ring-three"></div>
+        <div class="hud-ticks"></div>
         <div class="neural-orb"><span class="orb-core">N</span><i></i><b></b></div>
         <div class="orb-platform"></div>
       </div>
       <div class="nexus-bento">
         <button class="nexus-card exam-card" type="button" data-prompt="Help me prepare for my exam. Explain the important topics, make a revision plan and test my understanding.">
-          <span class="card-icon">✦</span><span class="card-kicker">STUDY ASSISTANT</span><strong>Exam Decoder</strong><small>Understand topics and prepare smarter.</small>
-          <span class="mini-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="card-status"></span><span class="card-icon">⌑</span><strong>Exam Decoder</strong><small>SYSTEM ACTIVE</small><span class="card-accent"></span>
         </button>
         <button class="nexus-card code-card" type="button" data-prompt="Act as my coding mentor. Help me plan, write, understand and debug code step by step.">
-          <span class="card-icon">⌘</span><span class="card-kicker">DEVELOPMENT</span><strong>Code Architect</strong><small>Plan, build and debug projects.</small>
-          <span class="mini-code"><em>const</em> nexus = <b>"ideas"</b>;<br><em>build</em>(nexus);<br><i>// make it real</i></span>
+          <span class="card-status"></span><span class="card-icon">›_</span><strong>Code Architect</strong><small>SYSTEM ACTIVE</small><span class="card-accent"></span>
         </button>
         <button class="nexus-card cyber-card" type="button" data-cyber="true">
-          <span class="card-icon">◈</span><span class="card-kicker">PRACTICE ENVIRONMENT</span><strong>Kali / Ubuntu Cyber Lab</strong><small>Learn Linux and defensive security.</small>
-          <span class="mini-terminal"><b>nexus@lab</b>:~$ <i>help</i><br><span>Practice mode ready_</span></span>
+          <span class="card-status"></span><span class="card-icon">⌁</span><strong>Kali/Ubuntu<br>Cyber Lab</strong><small>SYSTEM ACTIVE</small><span class="card-accent"></span>
         </button>
         <button class="nexus-card flash-card" type="button" data-prompt="Create a set of useful study flashcards from the topic I provide. Ask me for the topic if needed.">
-          <span class="card-icon">▤</span><span class="card-kicker">ACTIVE RECALL</span><strong>Smart Flashcards</strong><small>Turn topics into quick revision cards.</small>
-          <span class="mini-flash"><b>Q</b><span>Learn · Recall · Repeat</span><b>A</b></span>
+          <span class="card-status"></span><span class="card-icon">▣</span><strong>Smart Flashcards</strong><small>SYSTEM ACTIVE</small><span class="card-accent"></span>
         </button>
       </div>`;
     welcome.querySelectorAll("[data-prompt]").forEach(card => card.addEventListener("click", () => {
