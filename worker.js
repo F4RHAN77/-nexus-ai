@@ -1,10 +1,10 @@
-const ALLOWED_ORIGIN = "https://f4rhan77.github.io";
+const ALLOWED_ORIGINS = new Set(["https://f4rhan77.github.io", "https://localhost"]);
 const SUPABASE_URL = "https://hrtbmmahyxrwppynbrvr.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_v3hYBvWWXkmBltBt_JcWlg_Yjn61UY8";
 
 function corsHeadersFor(origin) {
   return {
-    "Access-Control-Allow-Origin": origin === ALLOWED_ORIGIN ? ALLOWED_ORIGIN : "null",
+    "Access-Control-Allow-Origin": ALLOWED_ORIGINS.has(origin) ? origin : "null",
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, Authorization",
     "Access-Control-Expose-Headers": "X-Image-Author, X-Image-License, X-Image-Source, X-Image-Provider",
@@ -135,7 +135,7 @@ export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
     const corsHeaders = corsHeadersFor(origin);
-    if (origin && origin !== ALLOWED_ORIGIN) {
+    if (origin && !ALLOWED_ORIGINS.has(origin)) {
       return new Response("Origin not allowed", { status: 403, headers: corsHeaders });
     }
     if (request.method === "OPTIONS") {
