@@ -202,6 +202,31 @@ footer{justify-content:center;text-align:center;line-height:1.7}
 .jarvis-state,.lang-tools,.jarvis-tools{justify-content:center}
 @media(max-width:700px){.jarvis-stage{grid-template-columns:minmax(0,1fr);text-align:center}.jarvis-visual{width:100%}}
 
+
+/* NEXUS CYBER // holographic AI reactor inspired by the supplied reference */
+:root{--cyan:#27e8ff;--purple:#c14cff;--blue:#168bff}
+body{background:radial-gradient(ellipse at 50% 12%,#102b68 0%,#070d22 45%,#020611 100%)}
+.cyber-shell,.main,.workspace{background-color:transparent}
+.jarvis-stage{background:radial-gradient(ellipse at 50% 48%,#10366b55,transparent 66%),linear-gradient(145deg,#08152d,#080b1b 70%);border:1px solid #24dfff44;border-radius:26px;box-shadow:inset 0 1px #ffffff12,0 18px 60px #0008,0 0 35px #087cff20;overflow:hidden}
+.jarvis-visual{height:330px;filter:drop-shadow(0 0 32px #087dff88)}
+.jarvis-holo{width:290px;height:290px;filter:drop-shadow(0 0 16px #14dfff88)}
+.jarvis-holo:before{inset:20px;background:radial-gradient(circle,#ff3be933 0 18%,#087dff44 38%,#16dfff12 62%,transparent 72%);box-shadow:0 0 75px #087dff66, inset 0 0 28px #19dfff55}
+.jarvis-holo:after{inset:4px;border:2px solid #36eaff99;box-shadow:0 0 20px #1bdcff66;mask-image:conic-gradient(from 20deg,transparent 0 12deg,#000 15deg 120deg,transparent 123deg 180deg,#000 183deg 300deg,transparent 303deg);animation:reactorSpin 12s linear infinite}
+.jarvis-orbit{border-color:#28dfffaa;box-shadow:0 0 14px #13bfff55}
+.jarvis-orbit.two{border-color:#b44cffbb}
+.jarvis-hud-core{background:radial-gradient(circle at 35% 28%,#ffb7ff,#ee42ff 18%,#5530c9 44%,#071d4a 75%);border:2px solid #bdfaff;box-shadow:0 0 0 8px #25dfff20,0 0 0 17px #9d4cff18,inset 0 0 32px #fff8,0 0 55px #19dfffcc}
+.jarvis-hud-core:after{content:"AI";font-size:39px;font-weight:900;letter-spacing:2px;color:white;text-shadow:0 0 8px white,0 0 22px #ff35e9,0 0 42px #a52cff}
+.jarvis-copy h1,.jarvis-copy h2{color:#f4f7ff;text-shadow:0 0 22px #168dff66}
+.jarvis-state,.lang-tools span{color:#6cf1ff}
+.jarvis-tools button,.lang-tools button{border-color:#2bdfff55;background:#0c2342;color:#e8faff}
+.jarvis-tools button:hover,.lang-tools button:hover{background:#123b69;border-color:#36eaff}
+.terminal,.ai-chat,.guide-card,.panel,.workspace-card{border-color:#27dfff35;box-shadow:inset 0 1px #ffffff0a,0 12px 34px #0005}
+.terminal{background:linear-gradient(145deg,#050d1d,#080d1c)}
+.terminal-header,.ai-chat-header{border-color:#27dfff2c}
+button.primary,.primary-btn,.ai-send{background:linear-gradient(120deg,#a23cff,#176fff 60%,#14cfe8);box-shadow:0 0 20px #168dff44}
+@media(max-width:700px){.jarvis-stage{border-radius:20px}.jarvis-visual{height:290px}.jarvis-holo{width:250px;height:250px}}
+@media(prefers-reduced-motion:reduce){.jarvis-holo:before,.jarvis-holo:after,.jarvis-orbit{animation:none!important}}
+
 </style>
 </head>
 <body>
