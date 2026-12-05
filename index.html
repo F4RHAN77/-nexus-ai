@@ -474,6 +474,13 @@ body{background:radial-gradient(ellipse at 50% 30%,#102d67 0%,#080b20 42%,#03061
 @keyframes nexusOrbPulse{50%{box-shadow:0 0 28px #16cfff,0 0 70px #176dffcc,inset 0 0 48px #00c8ff88;transform:scale(1.035)}}
 @media(max-width:700px){.welcome-logo{width:128px;height:128px;margin-bottom:25px}.welcome-logo:empty:after{font-size:40px}}
 
+
+/* Ensure the live-created NEXUS logo displays the holographic AI core label */
+.welcome-logo{font-size:0!important;color:transparent!important}
+.welcome-logo:after{content:"AI"!important;position:absolute;inset:0!important;display:grid;place-items:center;color:#fff;font-size:48px;font-weight:900;letter-spacing:3px;text-shadow:0 0 9px #fff,0 0 24px #ff35e9,0 0 45px #a52cff;background:none!important;border:0!important;mask:none!important;animation:none!important}
+.welcome-logo:before{inset:-15px!important}
+@media(max-width:700px){.welcome-logo:after{font-size:40px}}
+
 </style>
 </head>
 
