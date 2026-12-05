@@ -1,0 +1,17 @@
+{
+  "name": "nexus-super-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NEXUS AI and NEXUS CYBER Android application",
+  "scripts": {
+    "prepare:web": "node scripts/prepare-capacitor.mjs",
+    "android:build": "npm run prepare:web && npx cap add android && npx cap sync android && cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "9.1.0",
+    "@capacitor/core": "9.1.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.1.0"
+  }
+}
