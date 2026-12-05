@@ -320,6 +320,65 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:999;m
 .auth-card{margin:auto 0;max-height:calc(100dvh - 40px);overflow-y:auto;overscroll-behavior:contain}
 
 #malwareLabToggle.lab-active{border-color:#22d3ee!important;background:linear-gradient(110deg,rgba(139,92,246,.25),rgba(34,211,238,.16))!important;color:#b9f7ff!important;box-shadow:0 0 16px rgba(34,211,238,.12)}
+
+/* NEXUS AI — clean, calm cyber interface */
+:root{
+  --bg:#090812;--sidebar:#0d0b18;--panel:#151225;--panel2:#1b1730;
+  --line:rgba(190,174,255,.14);--text:#f7f5ff;--muted:#aaa3c2;
+  --neon:#a78bfa;--neon2:#67dce8;
+}
+body{background:radial-gradient(ellipse at 52% -18%,rgba(139,92,246,.16),transparent 48%),#090812!important}
+body::before{opacity:.045!important;animation:none!important}
+.sidebar{background:rgba(13,11,24,.97);border-right-color:rgba(190,174,255,.10);padding:16px 13px}
+.brand{padding-bottom:18px}
+.logo{border-radius:12px!important;box-shadow:0 5px 18px rgba(139,92,246,.22)!important;animation:none!important}
+.brand-name{font-size:15px;letter-spacing:.8px}
+.online,.top-status{animation:none!important;text-shadow:none!important}
+.new-chat{border-radius:12px;padding:11px 13px;box-shadow:none}
+.new-chat:hover{transform:translateY(-1px);box-shadow:0 5px 18px rgba(139,92,246,.12)}
+.chat-item{border-radius:11px;padding:10px}
+.topbar{height:62px;background:rgba(9,8,18,.88)!important;border-bottom:1px solid var(--line)!important}
+.menu-btn,.header-icon-btn{width:40px;height:40px;border-radius:12px;background:#171329;border-color:var(--line);font-size:21px}
+.top-title{font-size:13px;letter-spacing:.1px}
+.messages{padding-top:26px}
+.welcome{max-width:760px;margin:6vh auto 0}
+.welcome-logo{width:66px;height:66px;border-radius:20px;margin-bottom:19px;font-size:29px;box-shadow:0 0 0 7px rgba(139,92,246,.055),0 10px 32px rgba(139,92,246,.18)!important;animation:none!important}
+.eyebrow{padding:6px 10px;margin-bottom:14px;font-size:9px;letter-spacing:1px}
+.welcome h1{font-size:clamp(27px,4vw,39px);letter-spacing:-1.2px;margin-bottom:10px}
+.welcome p{font-size:13px;line-height:1.7}
+.suggestions{max-width:650px;gap:10px;margin-top:27px}
+.suggestion{min-height:76px;padding:14px 16px;border-radius:14px;background:rgba(22,18,39,.82);box-shadow:none;font-size:12.5px}
+.suggestion:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.22)}
+.suggestion:after{opacity:.55}
+.message{max-width:800px;margin-bottom:22px}
+.message-text{line-height:1.75}
+.avatar{border-radius:11px}
+.composer-area{padding:10px 18px max(15px,env(safe-area-inset-bottom))}
+.composer{max-width:800px;border-radius:18px!important;background:#171329!important;border:1px solid rgba(190,174,255,.18)!important;box-shadow:0 8px 28px rgba(0,0,0,.22)!important}
+.composer:focus-within{border-color:rgba(167,139,250,.58)!important;box-shadow:0 0 0 3px rgba(139,92,246,.09)!important}
+.send-btn{border-radius:12px!important;box-shadow:0 4px 14px rgba(139,92,246,.22)!important}
+.disclaimer{margin-top:8px}
+.auth-card{border-radius:18px!important;box-shadow:0 18px 55px rgba(0,0,0,.4)}
+@keyframes nexusSoftIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.welcome{animation:nexusSoftIn .42s ease-out both}
+.message{animation:nexusSoftIn .18s ease-out both}
+@media(max-width:700px){
+ .sidebar{width:min(86vw,310px)}
+ .topbar{height:58px;padding:0 12px}
+ .menu-btn,.header-icon-btn{width:39px;height:39px}
+ .messages{padding:17px 13px 22px}
+ .welcome{margin-top:5vh}
+ .welcome-logo{width:60px;height:60px;margin-bottom:16px}
+ .welcome h1{font-size:28px}
+ .suggestions{gap:8px;margin-top:22px}
+ .suggestion{min-height:62px;padding:12px 14px}
+ .composer-area{padding:8px 10px max(12px,env(safe-area-inset-bottom))}
+ .composer{border-radius:17px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .welcome,.message{animation:none!important}
+}
+
 </style>
 </head>
 
@@ -2115,50 +2174,6 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
 }
 
 </script>
-<script>
-/* Cosmetic boot-sequence effect only — purely additive, touches no app state. */
-(function(){
-  function typeOut(el,speed){
-    if(!el) return;
-    var full=el.textContent;
-    if(!full||!full.trim()) return;
-    el.textContent="";
-    el.style.borderRight="2px solid #00ff9d";
-    el.style.paddingRight="2px";
-    var i=0;
-    var iv=setInterval(function(){
-      i++;
-      el.textContent=full.slice(0,i);
-      if(i>=full.length){
-        clearInterval(iv);
-        setTimeout(function(){ if(el) el.style.borderRight="none"; },650);
-      }
-    },speed);
-  }
-  function boot(){
-    try{
-      if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      typeOut(document.querySelector(".auth-card h1"),38);
-      var app=document.getElementById("nexusApp");
-      if(app){
-        var fired=false;
-        var reveal=function(){
-          if(fired) return;
-          if(getComputedStyle(app).visibility!=="hidden"){
-            fired=true;
-            typeOut(document.querySelector(".brand-name"),55);
-            obs.disconnect();
-          }
-        };
-        var obs=new MutationObserver(reveal);
-        obs.observe(app,{attributes:true,attributeFilter:["style"]});
-        reveal();
-      }
-    }catch(e){}
-  }
-  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",boot);
-  else boot();
-})();
-</script>
+
 </body>
 </html>
