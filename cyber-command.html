@@ -304,6 +304,105 @@ body.jarvis-cyber-theme button.primary,body.jarvis-cyber-theme .primary-btn,body
 .jarvis-stage .jarvis-visual .jarvis-holo .jarvis-hud-caption{color:#e8b5ff!important;text-shadow:0 0 12px #b34cff!important}
 @media(max-width:700px){.jarvis-stage .jarvis-visual .jarvis-holo .jarvis-hud-core{width:205px!important;height:205px!important;min-width:205px!important;min-height:205px!important}}
 
+
+/* DESIGN 08 — CYBERNET SYNTH-GRID identity for NEXUS CYBER */
+:root{color-scheme:dark;--bg:#08091a;--panel:rgba(15,18,40,.82);--panel2:rgba(20,17,45,.88);--line:rgba(148,163,184,.18);--purple:#d946ef;--cyan:#00f3ff;--green:#00f3ff;--muted:#a0a2bd;--red:#ff5e3a}
+html{background:#08091a;scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 50% 34%,rgba(49,45,118,.42),transparent 54%),radial-gradient(ellipse at 10% 5%,rgba(255,42,133,.12),transparent 40%),#08091a;color:#f4f4ff;min-height:100dvh}
+body:before{opacity:.1;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px)}
+body:after{content:"";position:fixed;z-index:0;pointer-events:none;left:-25%;right:-25%;bottom:-8%;height:48vh;opacity:.4;background:repeating-linear-gradient(0deg,transparent 0 30px,rgba(217,70,239,.16) 31px,transparent 32px 42px),repeating-linear-gradient(90deg,transparent 0 48px,rgba(0,243,255,.12) 49px,transparent 50px 62px);transform:perspective(360px) rotateX(60deg);transform-origin:bottom center;mask-image:linear-gradient(transparent,black 24%,transparent 94%)}
+.shell{z-index:1;max-width:1180px;padding:clamp(12px,2.5vw,28px)}
+header{border-bottom-color:rgba(0,243,255,.24);padding:8px 2px 18px}
+.mark{border:1px solid #00f3ff;border-radius:11px;color:#00f3ff;background:linear-gradient(145deg,rgba(255,42,133,.18),rgba(0,243,255,.1));box-shadow:0 0 24px #00f3ff30,0 0 32px #ff2a8522;text-shadow:0 0 12px #00f3ff}
+h1{color:#f3f5ff;letter-spacing:2px}
+.sub{color:#00f3ff;letter-spacing:2.4px}
+.status{color:#a9fbff;border-color:#00f3ff66;background:#00f3ff0d;box-shadow:0 0 16px #00f3ff13}
+.dot{background:#00f3ff;box-shadow:0 0 12px #00f3ff}
+.btn{border:1px solid rgba(148,163,184,.2);background:rgba(15,18,40,.82);color:#e9eaff;border-radius:10px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.btn:hover{border-color:#00f3ff;box-shadow:0 0 17px #00f3ff22}
+.btn.primary{background:linear-gradient(110deg,#ff2a85,#8b5cf6 54%,#00aebe);border-color:#ff70bd;box-shadow:0 0 20px #ff2a852e}
+.hero{padding:clamp(20px,4vh,38px) 2px 18px;text-align:center}
+.eyebrow{color:#00f3ff;letter-spacing:3px}
+.hero h2{font:800 clamp(30px,5.4vw,54px)/1.13 'JetBrains Mono';letter-spacing:-1.5px;color:#ff69b1;text-shadow:0 0 22px #ff2a8535;margin:13px 0}
+.hero h2 span{color:#00f3ff!important;text-shadow:0 0 22px #00f3ff42}
+.hero p{margin:0 auto;color:#a5a7c0;max-width:760px;line-height:1.8}
+.jarvis-stage{position:relative;overflow:hidden;max-width:850px;margin:8px auto 26px;padding:18px 20px;background:radial-gradient(ellipse at 50% 48%,rgba(119,49,189,.22),transparent 64%),rgba(15,18,40,.78);border:1px solid rgba(0,243,255,.3);border-radius:24px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1px rgba(255,255,255,.06),0 16px 55px rgba(0,0,0,.24),0 0 26px rgba(0,243,255,.08)}
+.jarvis-stage:before{content:"";position:absolute;inset:auto -10% 0;height:40%;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 25px,rgba(217,70,239,.11) 26px,transparent 27px 35px);transform:perspective(240px) rotateX(62deg);transform-origin:bottom;opacity:.65}
+.jarvis-visual{height:300px;filter:drop-shadow(0 0 30px #a52cff55)}
+.jarvis-holo{width:280px;height:280px}
+.jarvis-holo:before{background:radial-gradient(circle,#ff3be933 0 18%,#087dff44 38%,#16dfff12 62%,transparent 72%);box-shadow:0 0 75px #087dff66,inset 0 0 28px #19dfff55}
+.jarvis-holo:after{border-color:#00f3ff99;box-shadow:0 0 20px #00f3ff55}
+.jarvis-orbit{border-color:#ff66b8bb;box-shadow:0 0 14px #ff2a8544}
+.jarvis-orbit.two{border-color:#00f3ffbb}
+.jarvis-orbit.three{border-color:#b78cff99}
+.jarvis-hud-core{background:radial-gradient(circle at 35% 28%,#ffb7ff,#ee42ff 18%,#5530c9 44%,#071d4a 75%);border-color:#c9fbff;box-shadow:0 0 0 8px #25dfff20,0 0 0 17px #9d4cff18,inset 0 0 32px #fff8,0 0 55px #19dfff99}
+.jarvis-hud-caption{color:#ffb6df;text-shadow:0 0 12px #ff2a85;letter-spacing:2.4px}
+.jarvis-copy{position:relative;z-index:2}
+.jarvis-kicker{font:600 10px 'JetBrains Mono';letter-spacing:2px;color:#00f3ff}
+.jarvis-copy h3{font:800 clamp(22px,3vw,30px) 'JetBrains Mono';color:#f5f2ff;text-shadow:0 0 20px #b34cff55;margin:10px 0}
+.jarvis-copy p{color:#a4a6c0;line-height:1.8}
+.jarvis-state{color:#00f3ff}
+.jarvis-state i{background:#00f3ff;box-shadow:0 0 12px #00f3ff}
+.jarvis-tools button,.lang-tools button{border:1px solid #00f3ff66;background:rgba(10,14,36,.88);color:#e8fbff;border-radius:9px}
+.jarvis-tools button:hover,.lang-tools button:hover{border-color:#ff2a85;box-shadow:0 0 16px #ff2a8533}
+.guide-label,.panel-title,.ai-chat-head{color:#00f3ff;font-family:'JetBrains Mono';letter-spacing:1.2px}
+.guide-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.guide-step{background:rgba(15,18,40,.78);border:1px solid rgba(148,163,184,.17);border-radius:14px;padding:13px;backdrop-filter:blur(12px)}
+.guide-num{color:#ff55a5;text-shadow:0 0 12px #ff2a85;font:800 18px 'JetBrains Mono'}
+.guide-step b{color:#f1edff;font:700 10px 'JetBrains Mono'}
+.guide-step span{color:#a0a2bd;line-height:1.6}
+.grid{gap:14px}
+.panel{background:rgba(15,18,40,.82);border:1px solid rgba(148,163,184,.18);border-radius:17px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1px rgba(255,255,255,.045),0 14px 36px #0003}
+.panel-head{border-bottom-color:rgba(0,243,255,.16);background:rgba(255,255,255,.018)}
+.panel-body{padding:14px}
+.select{background:#090d22;border-color:#00f3ff44;color:#eafaff;border-radius:9px}
+.terminal{background:#050716;border-color:#00f3ff40;border-radius:13px;box-shadow:inset 0 0 30px #00f3ff08,0 0 18px #00f3ff0b}
+.termbar{background:#10142a;border-bottom-color:#00f3ff25}
+.output{color:#c7f9ef}
+.prompt,.prompt-label{color:#00f3ff}
+.inputrow{background:#0b1025;border-top-color:#00f3ff22}
+.command{color:#f4f1ff}
+.mode{background:rgba(10,13,32,.85);border-color:rgba(148,163,184,.2);border-radius:12px;transition:.2s}
+.mode.active{border-color:#ff2a85;box-shadow:inset 0 0 0 1px #ff2a8533,0 0 18px #ff2a8515;background:linear-gradient(110deg,#ff2a8515,#00f3ff09)}
+.mode strong{color:#f5f2ff}
+.mode span{color:#a5a7c0}
+.metric{border-bottom-color:#ffffff12;color:#a0a2bd}
+.metric b{color:#d9eaff}
+.notice{background:#00f3ff0b;border-color:#00f3ff35;color:#b8e9f0;border-radius:11px}
+.realbox{background:#ff2a8508;border-color:#ff2a8555;border-radius:11px}
+.realbox strong{color:#ff9bc9}
+.ai-chat{border-color:#00f3ff2c;background:rgba(7,10,27,.82);border-radius:13px;overflow:hidden}
+.ai-chat-head{border-bottom-color:#00f3ff22;background:#10152b}
+.ai-msg.assistant{border-color:#00f3ff28;background:#0e1830;color:#e5faff}
+.ai-msg.user{border-color:#ff2a8555;background:#241128;color:#fff0f8}
+.ai-compose{border-top-color:#00f3ff22}
+.ai-compose textarea{background:#090d20;color:#f5f2ff}
+.ai-actions small{color:#a0a2bd}
+footer{color:#777d9d;border-top:1px solid rgba(0,243,255,.16);margin-top:20px}
+@media(max-width:850px){.shell{padding:12px}.hero{padding:23px 2px 15px}.hero p{font-size:13px}.jarvis-stage{margin:8px auto 18px;padding:14px 12px}.jarvis-visual{height:270px}.guide-strip{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
+@media(max-width:650px){
+ header{align-items:center;gap:8px;padding:6px 0 14px}
+ .brand{gap:9px}.mark{width:40px;height:40px}.header-actions{gap:6px}.status{font-size:8px;padding:7px 8px}.btn{padding:9px 10px;font-size:10px}
+ .sub{font-size:9px;letter-spacing:1.3px}
+ .hero{padding:20px 4px 12px}.eyebrow{font-size:9px;letter-spacing:1.8px}
+ .hero h2{font-size:clamp(26px,7vw,36px);line-height:1.18;margin:11px 0}.hero p{font-size:12px;line-height:1.65}
+ .jarvis-stage{border-radius:18px;margin:8px auto 15px;padding:12px 10px;gap:0}
+ .jarvis-visual{height:235px}.jarvis-holo{width:230px;height:230px}
+ .jarvis-hud-core{width:184px!important;height:184px!important}
+ .jarvis-copy h3{font-size:22px;margin:8px 0}.jarvis-copy p{font-size:11px;line-height:1.65;margin:0 auto;max-width:460px}
+ .jarvis-kicker{font-size:8px;letter-spacing:1.3px}.jarvis-state{font-size:9px}
+ .guide-label{font-size:9px;letter-spacing:1px}.guide-strip{gap:8px;margin-bottom:12px}
+ .guide-step{padding:11px;display:grid;grid-template-columns:32px 1fr;gap:8px}.guide-step span{font-size:10px}
+ .grid{gap:12px}.panel-head{padding:11px}.panel-body{padding:10px}
+ .terminal{min-height:290px}.output{min-height:235px;max-height:360px;font-size:11px;padding:11px}
+ .controls{gap:5px}.select{font-size:10px;padding:8px 6px}.panel-title{font-size:9px}
+ .quick-commands{display:flex;flex-wrap:wrap;gap:6px}.quick-commands button{border:1px solid #00f3ff38;background:#0a1329;color:#bdfaff;border-radius:8px;padding:7px 9px;font:10px 'JetBrains Mono'}
+ .mode{padding:12px}.mode strong{font-size:10px}.mode span{font-size:10px}
+ footer{font-size:8px;line-height:1.7;gap:5px}
+}
+@media(max-width:380px){.status{display:none}.jarvis-visual{height:215px}.jarvis-holo{transform:scale(.88)}.hero h2{font-size:25px}}
+@media(prefers-reduced-motion:reduce){body:after,.jarvis-holo:before,.jarvis-holo:after,.jarvis-orbit,.jarvis-hud-core,.world-globe{animation:none!important}}
+
 </style>
 </head>
 <body>
