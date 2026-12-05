@@ -253,6 +253,16 @@ body.jarvis-cyber-theme .terminal{background:linear-gradient(145deg,#0c0618,#160
 body.jarvis-cyber-theme .terminal-header,body.jarvis-cyber-theme .ai-chat-header{border-color:#a84bff55!important}
 body.jarvis-cyber-theme button.primary,body.jarvis-cyber-theme .primary-btn,body.jarvis-cyber-theme .ai-send{background:linear-gradient(120deg,#d13cff,#793cff 58%,#3920a8)!important;box-shadow:0 0 22px #a52cff66!important}
 
+
+/* World-in-hand centerpiece replaces the letter core */
+.jarvis-hud-core{width:190px!important;height:190px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;animation:worldHandFloat 4s ease-in-out infinite!important}
+.jarvis-hud-core:before,.jarvis-hud-core:after{content:none!important;display:none!important}
+.jarvis-hud-core .world-hand-art{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 18px #bd55ffbb)}
+.jarvis-hud-caption{bottom:3px!important;color:#e5b6ff!important;text-shadow:0 0 12px #b34cff!important;letter-spacing:2px!important}
+.jarvis-holo:before{inset:12px!important}
+@keyframes worldHandFloat{50%{transform:translateY(-6px) scale(1.025)}}
+@media(max-width:700px){.jarvis-hud-core{width:164px!important;height:164px!important}}
+
 </style>
 </head>
 <body>
@@ -265,7 +275,29 @@ body.jarvis-cyber-theme button.primary,body.jarvis-cyber-theme .primary-btn,body
 
 
 <section class="jarvis-stage" id="jarvisStage" data-state="idle" aria-label="NEXUS JARVIS animated assistant">
- <div class="jarvis-visual" aria-hidden="true"><div class="jarvis-holo"><div class="jarvis-orbit"></div><div class="jarvis-orbit two"></div><div class="jarvis-orbit three"></div><span class="jarvis-hud-tick a"></span><span class="jarvis-hud-tick b"></span><span class="jarvis-hud-tick c"></span><span class="jarvis-hud-tick d"></span><div class="jarvis-hud-core"><span class="jarvis-hud-mark">N//</span></div><div class="jarvis-hud-caption">NEXUS · ENERGY CORE</div></div></div></div>
+ <div class="jarvis-visual" aria-hidden="true"><div class="jarvis-holo"><div class="jarvis-orbit"></div><div class="jarvis-orbit two"></div><div class="jarvis-orbit three"></div><span class="jarvis-hud-tick a"></span><span class="jarvis-hud-tick b"></span><span class="jarvis-hud-tick c"></span><span class="jarvis-hud-tick d"></span><div class="jarvis-hud-core"><svg class="world-hand-art" viewBox="0 0 320 320" role="img" aria-label="A glowing world globe resting in an elegant robotic hand">
+ <defs>
+  <radialGradient id="wg" cx="35%" cy="28%"><stop stop-color="#e7fdff"/><stop offset=".22" stop-color="#74eaff"/><stop offset=".62" stop-color="#2878e8"/><stop offset="1" stop-color="#11134e"/></radialGradient>
+  <linearGradient id="land" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b9ffed"/><stop offset="1" stop-color="#53d6c6"/></linearGradient>
+  <linearGradient id="hand" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4d7ff"/><stop offset=".35" stop-color="#a86bff"/><stop offset=".7" stop-color="#4359c9"/><stop offset="1" stop-color="#151b55"/></linearGradient>
+  <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <clipPath id="globeClip"><circle cx="160" cy="119" r="76"/></clipPath>
+ </defs>
+ <circle cx="160" cy="119" r="91" fill="#7c3cff" opacity=".13" filter="url(#glow)"/>
+ <circle cx="160" cy="119" r="78" fill="url(#wg)" stroke="#a8f8ff" stroke-width="3" filter="url(#glow)"/>
+ <g clip-path="url(#globeClip)" fill="none" stroke="#9df8ff" opacity=".34"><ellipse cx="160" cy="119" rx="34" ry="76"/><ellipse cx="160" cy="119" rx="62" ry="76"/><path d="M82 119h156M94 83q66 24 132 0M94 155q66-24 132 0"/></g>
+ <g clip-path="url(#globeClip)" fill="url(#land)" stroke="#c4fff1" stroke-width="1.2">
+  <path d="M116 70l16-9 14 5 8 13-9 8-2 14-12 7-8-12-12-4-5-12z"/>
+  <path d="M148 112l15 2 11 13-5 17-9 11-4 22-12-9-5-21-8-14z"/>
+  <path d="M180 72l18-8 22 8 10 14-8 11-16-4-8 13-13-7-8-12z"/>
+  <path d="M196 125l20-7 16 11-4 18-18 13-13-8-8-15z"/>
+ </g>
+ <path d="M45 238c18-17 35-28 53-32 16-4 26 3 39 12l23 16c10 7 21 8 32 2l34-18c11-6 24-4 31 5 6 8 3 18-6 24l-46 30c-17 11-35 15-55 13l-44-5c-19-2-36 2-52 11l-24-30z" fill="url(#hand)" stroke="#c6b5ff" stroke-width="3" stroke-linejoin="round" filter="url(#glow)"/>
+ <path d="M53 235c-10-13-21-29-25-43-3-11 3-19 13-19 8 0 14 8 20 18l23 34M75 223c-9-20-17-40-18-53-1-10 5-17 14-16 8 1 12 9 16 19l18 45M101 218c-5-22-8-43-5-55 2-9 10-13 18-9 7 4 8 13 9 23l9 44M222 218c10-18 20-37 31-48 8-8 18-7 23 1 4 8 0 16-7 25l-26 34" fill="none" stroke="url(#hand)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M45 237l25 18m14-32 23 13m12-18 23 14m80-13 19 13" stroke="#c7f8ff" stroke-width="2" opacity=".75" fill="none"/>
+ <path d="M160 204v15m-9-8h18" stroke="#e9d5ff" stroke-width="2" opacity=".8"/>
+ <circle cx="160" cy="119" r="88" fill="none" stroke="#dc8cff" stroke-width="1.5" stroke-dasharray="3 8" opacity=".85"/>
+</svg></div><div class="jarvis-hud-caption">WORLD IN YOUR HAND</div></div></div></div>
  <div class="jarvis-copy"><div class="jarvis-kicker">HOLOGRAPHIC INTELLIGENCE CORE / J.A.R.V.I.S.</div><h3>NEXUS JARVIS</h3><p>Your cyber learning co-pilot. The core reacts while the assistant is thinking, responding, or preparing a workspace. Voice output can be enabled when your device supports it.</p><div class="jarvis-state" id="jarvisState"><i></i><span id="jarvisStateText">CORE STANDBY · READY</span></div><div class="lang-tools" id="jarvisLangTools"><span id="jarvisLanguageLabel" aria-live="polite">LANGUAGE · AUTO</span><button type="button" id="jarvisMic">🎙 Speak</button></div><div class="language-consent" id="languageConsent" hidden role="dialog" aria-modal="true" aria-labelledby="languageConsentTitle"><div class="language-consent-card"><div class="language-consent-kicker">NEXUS JARVIS · LANGUAGE SETUP</div><h3 id="languageConsentTitle">Keep English?</h3><p id="languageConsentText">We detected your preferred language. Choose how JARVIS should talk to you. You can change this later by asking JARVIS.</p><div class="language-consent-actions"><button type="button" class="btn" id="keepEnglish">Keep English</button><button type="button" class="btn primary" id="useDetectedLanguage">Use detected language</button></div></div></div><div class="jarvis-tools"><button type="button" id="jarvisDemo">▶ Test animation</button><button type="button" id="jarvisVoice">Voice: OFF</button></div></div>
 </section>
 
