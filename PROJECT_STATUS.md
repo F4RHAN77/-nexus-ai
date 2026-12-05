@@ -75,3 +75,30 @@ Last audited: 2026-12-03
 - Cloudflare Worker deployment is still NOT verified from this connection. No Cloudflare deployment integration is connected here, so do not treat the GitHub Worker source as a live deployment.
 - Still requires real test accounts/inbox and live testing: signup OTP, OTP resend, login/logout, password recovery/reset, chat history, two-account chat isolation, authenticated AI chat, image search, and Video Studio generation.
 - The successful Pages workflow run above predates the service-worker cache-v21 commit; verify the new Pages workflow run after this documentation/cache update before declaring the newest commit deployed.
+
+
+## Full project audit — 2026-12-05
+
+### Verified in this session
+- Main branch head: `6af787e66c8bdadb9f30c0b1d1ff36ce46a329d2`.
+- GitHub Pages workflow completed successfully for that head commit (run `47551679566`).
+- Supabase project `hrtbmmahyxrwppynbrvr` is `ACTIVE_HEALTHY`.
+- `public.chats` exists with 47 rows and RLS enabled.
+- The only chats policy is authenticated-owner scoped: `auth.uid() = user_id` in both USING and WITH CHECK.
+- Supabase security/performance checks completed; the only current warning is leaked-password protection disabled. This setting was previously deferred by the owner.
+- Added a Capacitor 9.1.0 Android build pipeline for one NEXUS app containing `index.html`, `cyber-command.html`, and `video-studio.html`.
+- Android debug APK build succeeded (GitHub Actions run `47551564870`; artifact `NEXUS-Android-debug`, artifact ID `15945519035`).
+- Worker source now permits the Capacitor Android origin `https://localhost` as well as GitHub Pages. This is source-only until the Worker deployment is independently verified.
+- Service-worker cache bumped to `nexus-ai-shell-v24`.
+
+### Still pending / not claimed complete
+1. Cloudflare Worker deployment and live signed-in API tests. The current connection does not expose Cloudflare deployment controls, and a live deployment was not verified.
+2. Signup/OTP/login/logout/recovery/reset tests using a test inbox and account.
+3. Two-account chat isolation end-to-end test. Database RLS policy was inspected, but separate account sessions were not exercised.
+4. AI chat, image search, and Video Studio tests in a real browser and inside the Android APK.
+5. Review of open PR #2 (background AI processing and OTP persistence). It is intentionally not merged: its design requires a Cloudflare Queue and private Supabase service-role secret, and its Worker branch has broader CORS/rate-limit differences that need security review.
+6. Real Kali/Ubuntu terminal service. No dedicated isolated sandbox host exists. The current Practice Terminal is a simulator and must remain labelled as such.
+7. Production APK signing. The current artifact is a signed debug APK for testing. A stable owner-controlled release keystore must be configured privately before production releases and seamless in-place upgrades.
+8. A true over-the-air web update mechanism is not configured. Bundled frontend changes require a new APK build/install; Worker-side changes require Worker deployment.
+
+Do not mark the project production-ready until the remaining authentication, API, APK, and sandbox checks are completed.
