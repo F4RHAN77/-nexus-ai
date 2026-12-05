@@ -412,3 +412,108 @@ body{background:radial-gradient(ellipse at 72% 8%,rgba(91,24,170,.24),transparen
 @media(max-width:700px){.sidebar{width:min(84vw,310px);flex-basis:auto}.messages{padding:13px 12px 22px}.nexus-home{padding:8px 0 14px;align-content:start}.nexus-home-copy{padding-top:6px}.nexus-home h1{font-size:clamp(29px,8vw,39px);letter-spacing:-1.2px;margin:10px 0}.nexus-home p{font-size:12px}.home-meta{gap:10px;font-size:9px;margin-top:14px}.nexus-orb-stage{height:190px}.neural-orb{width:112px;height:112px}.orb-core{font-size:43px}.orb-ring{width:180px;height:61px}.ring-two{width:195px;height:74px}.ring-three{width:150px;height:45px}.orb-platform{width:165px;bottom:15px}.nexus-bento{gap:9px}.nexus-card{min-height:166px;padding:12px;border-radius:13px}.nexus-card strong{font-size:12px}.nexus-card small{font-size:9px}.card-icon{width:27px;height:27px;margin-bottom:9px}.mini-chart{height:29px}.mini-code,.mini-terminal{font-size:8px;padding:7px}.composer-area{padding:7px 8px max(10px,env(safe-area-inset-bottom))}.composer{gap:7px;padding:8px;border-radius:16px}.attachment-btn,.voice-btn,.send-btn{width:36px;height:36px;min-width:36px}.topbar{height:58px;padding:0 10px}.menu-btn,.header-icon-btn{width:39px;height:39px;font-size:21px}}
 @media(max-width:370px){.nexus-card{min-height:158px;padding:10px}.nexus-card strong{font-size:11px}.nexus-home h1{font-size:27px}}
 @media(prefers-reduced-motion:reduce){.neural-orb,.ring-two{animation:none!important}}
+
+
+/* DESIGN 08 — CYBERNET SYNTH-GRID / neon magenta + electric cyan */
+:root{
+  --bg:#08091a;--sidebar:#090b20;--panel:rgba(15,18,40,.78);
+  --line:rgba(148,163,184,.16);--magenta:#ff2a85;--pink:#d946ef;
+  --electric:#00f3ff;--coral:#ff5e3a;--violet:#8b5cf6;
+}
+html,body{background:#08091a}
+body{background:radial-gradient(ellipse at 50% 16%,rgba(41,28,92,.36),transparent 46%),#08091a}
+.main{background:
+  linear-gradient(180deg,transparent 48%,rgba(217,70,239,.035) 72%,transparent),
+  radial-gradient(ellipse at 50% 55%,rgba(0,243,255,.055),transparent 52%),#08091a}
+.sidebar{background:rgba(7,9,26,.97);border-right-color:rgba(0,243,255,.14)}
+.brand .logo{background:linear-gradient(135deg,var(--magenta),#8b5cf6 52%,var(--electric))}
+.new-chat{background:linear-gradient(110deg,rgba(255,42,133,.15),rgba(0,243,255,.09));border-color:rgba(0,243,255,.28)}
+.topbar{background:rgba(8,9,26,.82);border-bottom-color:rgba(0,243,255,.12)}
+.messages{position:relative;overflow-x:hidden}
+.messages:before{content:"";position:absolute;z-index:-1;pointer-events:none;left:-25%;right:-25%;height:48%;bottom:7%;opacity:.8;
+ background:repeating-linear-gradient(0deg,transparent 0 31px,rgba(217,70,239,.15) 32px,transparent 33px 42px),
+ repeating-linear-gradient(90deg,transparent 0 48px,rgba(0,243,255,.12) 49px,transparent 50px 62px);
+ transform:perspective(320px) rotateX(58deg);transform-origin:bottom center;
+ mask-image:linear-gradient(transparent,black 30%,transparent 96%)}
+.nexus-home{max-width:860px;min-height:100%;display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:0;padding:clamp(12px,3vh,30px) 0 12px;text-align:center}
+.synth-status{display:inline-flex;align-items:center;gap:10px;padding:9px 18px;border:1px solid rgba(0,243,255,.48);border-radius:999px;background:rgba(0,243,255,.07);color:#a8fbff;font:600 11px/1.2 "JetBrains Mono",monospace;letter-spacing:1.1px;box-shadow:0 0 18px rgba(0,243,255,.12),inset 0 0 14px rgba(0,243,255,.05)}
+.synth-status .status-dot{width:9px;height:9px;background:var(--electric);box-shadow:0 0 8px var(--electric),0 0 18px var(--electric)}
+.nexus-home-copy{padding:clamp(15px,3vh,28px) 0 0;text-align:center}
+.nexus-home h1{max-width:760px;margin:0 auto 12px;font-size:clamp(34px,5vw,58px);line-height:1.08;letter-spacing:-1.8px;font-weight:850;text-shadow:0 0 24px rgba(0,243,255,.09)}
+.nexus-home h1 span{display:block}
+.headline-magenta{background:linear-gradient(90deg,#ff2a85,#d946ef);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 13px rgba(255,42,133,.22))}
+.headline-cyan{background:linear-gradient(90deg,#9b8cff,#00f3ff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 13px rgba(0,243,255,.2))}
+.nexus-home-copy p{color:#8e91b2;font-size:clamp(13px,1.6vw,17px);letter-spacing:.2px}
+.synth-stage{width:min(100%,690px);height:clamp(235px,33vh,340px);margin:4px auto 0;overflow:visible}
+.synth-wave{position:absolute;inset:0;width:100%;height:100%;overflow:visible;opacity:.82;filter:drop-shadow(0 0 7px rgba(0,243,255,.45))}
+.wave-line{fill:none;stroke:url(#waveGradient);stroke-width:2.1;stroke-linecap:round;stroke-dasharray:9 8;animation:waveFlow 5s linear infinite}
+.wave-b{opacity:.58;stroke-width:1.5;animation-duration:7s;animation-direction:reverse}
+@keyframes waveFlow{to{stroke-dashoffset:-170}}
+.neural-orb{width:clamp(122px,17vw,164px);height:clamp(122px,17vw,164px);z-index:2;background:radial-gradient(circle,#1b1438 0 48%,#09091a 74%);border:2px solid transparent;border-image:linear-gradient(145deg,var(--magenta),#b14bff 48%,var(--electric)) 1;border-radius:50%;box-shadow:0 0 16px rgba(255,42,133,.7),0 0 38px rgba(0,243,255,.28),inset 0 0 32px rgba(217,70,239,.2);animation:orbFloat 4s ease-in-out infinite}
+.neural-orb:before,.neural-orb:after{border-radius:50%;border:1px solid rgba(0,243,255,.7);box-shadow:0 0 15px rgba(0,243,255,.25);transform:none;inset:-13px;animation:radarSpin 16s linear infinite}
+.neural-orb:after{inset:-23px;border-color:rgba(255,42,133,.72);border-style:dashed;animation:radarSpin 25s linear infinite reverse}
+.orb-core{font-size:clamp(54px,7vw,76px);font-weight:500;background:linear-gradient(100deg,var(--magenta) 0 48%,var(--electric) 52%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 20px rgba(217,70,239,.55);filter:drop-shadow(0 0 9px rgba(0,243,255,.65))}
+.orb-ring{width:230px;height:230px;border:1px solid rgba(0,243,255,.28);border-radius:50%;transform:none;box-shadow:0 0 14px rgba(0,243,255,.12);animation:radarSpin 32s linear infinite}
+.ring-two{width:258px;height:258px;border-color:rgba(255,42,133,.35);animation-duration:42s}
+.ring-three{width:194px;height:194px;border-color:rgba(148,163,184,.22);border-style:dashed;animation:radarSpin 55s linear infinite reverse}
+@keyframes radarSpin{to{transform:rotate(360deg)}}
+.hud-ticks{position:absolute;width:clamp(190px,26vw,280px);height:clamp(190px,26vw,280px);border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(0,243,255,.65) 0deg 1deg,transparent 1deg 5deg);mask:radial-gradient(circle,transparent 67%,#000 68% 69%,transparent 70%);opacity:.7;animation:radarSpin 80s linear infinite}
+.orb-platform{bottom:10px;width:min(76%,430px);height:25px;border-color:rgba(255,42,133,.45);box-shadow:0 0 26px rgba(0,243,255,.18)}
+.nexus-bento{width:100%;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:4px 0 0}
+.nexus-card{min-height:112px;padding:15px 16px 17px 78px;border:1px solid rgba(148,163,184,.2);border-radius:15px;background:rgba(15,18,40,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1px rgba(255,255,255,.045),0 10px 26px rgba(0,0,0,.22);display:flex;flex-direction:column;justify-content:center}
+.nexus-card:after{display:none}
+.nexus-card:hover{transform:translateY(-2px);border-color:var(--card-accent);box-shadow:0 0 20px color-mix(in srgb,var(--card-accent) 22%,transparent)}
+.nexus-card .card-icon{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:52px;height:52px;margin:0;border:1px solid var(--card-accent);border-radius:10px;background:color-mix(in srgb,var(--card-accent) 12%,transparent);color:var(--card-accent);font-size:24px;box-shadow:0 0 15px color-mix(in srgb,var(--card-accent) 25%,transparent),inset 0 0 13px color-mix(in srgb,var(--card-accent) 12%,transparent)}
+.nexus-card strong{font-size:clamp(13px,1.7vw,17px);line-height:1.25;color:#f4f5ff}
+.nexus-card small{margin-top:8px;color:#737d9e;font:500 8px/1 "JetBrains Mono",monospace;letter-spacing:.8px}
+.nexus-card .card-status{position:absolute;right:13px;top:13px;width:8px;height:8px;border-radius:50%;background:var(--card-accent);box-shadow:0 0 12px var(--card-accent)}
+.nexus-card .card-accent{position:absolute;bottom:0;left:36%;width:28%;height:3px;border-radius:8px 8px 0 0;background:var(--card-accent);box-shadow:0 0 12px var(--card-accent)}
+.exam-card{--card-accent:#ff2a85}.code-card{--card-accent:#00f3ff}.cyber-card{--card-accent:#ff5e3a}.flash-card{--card-accent:#8b5cf6}
+.composer-area{padding:9px clamp(12px,4vw,38px) max(10px,env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(8,9,26,.96) 25%)}
+.composer{max-width:780px;min-height:62px;padding:8px 11px;border-radius:24px;border:1px solid transparent;background:linear-gradient(#0b1025,#0b1025) padding-box,linear-gradient(105deg,var(--magenta),#a855f7,var(--electric)) border-box;box-shadow:0 0 16px rgba(255,42,133,.22),0 0 25px rgba(0,243,255,.17),inset 0 0 12px rgba(0,243,255,.04);gap:8px}
+#messageInput{font-size:13px;color:#e8edff}
+#messageInput::placeholder{color:#8589a8;opacity:1}
+.voice-btn,.attachment-btn{border:0;background:transparent;color:#9ca8c9}
+.voice-btn{color:#aab7d8}
+.send-btn{border-radius:50%;background:var(--electric);color:#03131d;box-shadow:0 0 18px rgba(0,243,255,.48);font-size:19px}
+.disclaimer{font:500 9px/1.5 "JetBrains Mono",monospace;letter-spacing:.6px;color:#737895;text-align:center;margin-top:8px}
+body:has(.message-text.streaming) .wave-line{animation-duration:1.35s;stroke-width:2.8}
+body:has(.message-text.streaming) .neural-orb{animation-duration:1.1s}
+@media(min-width:1100px){.nexus-home{padding-top:25px}.synth-stage{height:290px}}
+@media(max-width:700px){
+ .topbar{height:46px;padding:0 9px;border:0;background:transparent}
+ .top-brand{display:none}
+ .top-left{gap:0}.menu-btn{width:35px;height:35px;background:rgba(15,18,40,.72);border-color:rgba(0,243,255,.22);font-size:17px}
+ .messages{padding:3px 13px 8px}
+ .nexus-home{padding:5px 0 8px;min-height:100%;gap:0}
+ .synth-status{font-size:9px;padding:7px 14px;letter-spacing:.8px}
+ .nexus-home-copy{padding:15px 0 0}
+ .nexus-home h1{font-size:clamp(29px,7.6vw,39px);letter-spacing:-1.1px;line-height:1.1;margin:0 auto 8px}
+ .nexus-home-copy p{font-size:12px}
+ .synth-stage{height:clamp(185px,27vh,235px);margin:0 auto}
+ .neural-orb{width:112px;height:112px}
+ .orb-core{font-size:53px}
+ .orb-ring{width:174px;height:174px}.ring-two{width:198px;height:198px}.ring-three{width:148px;height:148px}
+ .hud-ticks{width:210px;height:210px}
+ .orb-platform{bottom:7px}
+ .nexus-bento{gap:9px;margin-top:0}
+ .nexus-card{min-height:91px;padding:11px 9px 12px 61px;border-radius:12px}
+ .nexus-card .card-icon{left:10px;width:42px;height:42px;font-size:20px}
+ .nexus-card strong{font-size:12px}
+ .nexus-card small{font-size:7px;margin-top:6px}
+ .nexus-card .card-status{right:9px;top:9px;width:6px;height:6px}
+ .composer-area{padding:6px 9px max(8px,env(safe-area-inset-bottom))}
+ .composer{min-height:54px;padding:6px 8px;border-radius:21px;gap:5px}
+ .attachment-btn,.voice-btn,.send-btn{width:32px;height:32px;min-width:32px}
+ .attachment-btn{display:none}
+ #messageInput{font-size:11px;min-height:34px}
+ .disclaimer{font-size:8px;letter-spacing:.35px;margin-top:6px}
+}
+@media(max-height:700px) and (max-width:700px){
+ .synth-stage{height:165px}.nexus-home-copy{padding-top:9px}
+ .nexus-card{min-height:78px}
+ .nexus-card .card-icon{width:36px;height:36px}
+}
+@media(prefers-reduced-motion:reduce){
+ .wave-line,.hud-ticks,.neural-orb,.neural-orb:before,.neural-orb:after,.orb-ring{animation:none!important}
+}
