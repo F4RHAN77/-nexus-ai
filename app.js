@@ -1061,10 +1061,27 @@ async function generateNexusVideo(promptText, attachment, onStatus) {
   return videoUrl;
 }
 
+function detectWorkspaceLaunchIntent(text){
+  const t=String(text||"").toLowerCase().normalize("NFKC").replace(/[؟?!.,،؛:]/g," ").replace(/\\s+/g," ").trim();
+  if(/\\b(kali|kali linux|کالی|كالي|काली)\\b/.test(t) && /\\b(open|start|launch|kholo|khol do|open karo|chalao|shuru karo)\\b|खोल|चालू|ओपन/.test(t)) return "kali";
+  if(/\\b(ubuntu|اوبونتو|أوبونتو|उबंटू)\\b/.test(t) && /\\b(open|start|launch|kholo|khol do|open karo|chalao|shuru karo)\\b|खोल|चालू|ओपन/.test(t)) return "ubuntu";
+  if(/\\b(open|launch|start)\\s+(nexus\\s+)?cyber(\\s+command)?\\b|cyber mode|cyber command kholo|साइबर मोड खोल/.test(t)) return "cyber";
+  return null;
+}
+
 async function sendMessage() {
   const value = input.value.trim();
   const attachment = pendingAttachment;
   if ((!value && !attachment) || isSending) return;
+
+  if(value && !attachment){
+    const launchIntent=detectWorkspaceLaunchIntent(value);
+    if(launchIntent){
+      input.value="";input.style.height="auto";
+      window.location.href="./cyber-command.html?launch="+encodeURIComponent(launchIntent);
+      return;
+    }
+  }
 
   let chat = getCurrentChat();
   if (!chat) chat = await createChat();
