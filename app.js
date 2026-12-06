@@ -1168,6 +1168,7 @@ async function sendMessage() {
     return;
   }
 
+  let fullReply = "";
   try {
     const history = chat.messages.slice(-16,-1).map(msg => ({role:msg.role,content:msg.content || ""}));
     if (history.length) history[history.length-1] = {role:"user",content:messageText};
@@ -1192,9 +1193,9 @@ async function sendMessage() {
     const reader = response.body?.getReader();
     if (!reader) throw new Error("Streaming is not supported by this browser.");
     const decoder = new TextDecoder();
-    let buffer = "", fullReply = "", lastPaint = 0;
+    let buffer = "", lastPaint = 0;
     while (true) {
-      const {done,value:chunk} = await reader.read();
+      const {done,value:chunk} = await readStreamChunk(reader);
       if (done) break;
       buffer += decoder.decode(chunk,{stream:true});
       const events = buffer.split("\n\n");
@@ -1244,7 +1245,13 @@ async function sendMessage() {
     }
   } catch(error) {
     console.error("NEXUS AI error:",error);
-    liveReply.content = "Abhi main jawab nahi de paaya. Thodi der baad dobara try karein. Aapka message yahin hai.";
+    if (fullReply.trim()) {
+      liveReply.content = fullReply.trim() + "\n\n[Connection paused before the full reply arrived. Your partial answer is saved. Send “continue” to resume.]";
+    } else if (error?.message === "STREAM_IDLE_TIMEOUT") {
+      liveReply.content = "NEXUS AI ka reply 45 seconds se ruk gaya. Dobara try karein; aapka message yahin hai.";
+    } else {
+      liveReply.content = "Abhi main jawab nahi de paaya. Thodi der baad dobara try karein. Aapka message yahin hai.";
+    }
   }
 
   chat.updatedAt = Date.now();
@@ -1393,6 +1400,25 @@ async function handleDocumentSelection(event){
   }catch(error){console.error("Document read error:",error);alert("File read nahi ho paayi. Doosri file try karein.");}
 }
 document.getElementById("documentInput").addEventListener("change",handleDocumentSelection);
+
+async function readStreamChunk(reader, timeoutMs = 45000) {
+  let timeoutId;
+  try {
+    return await Promise.race([
+      reader.read(),
+      new Promise((_, reject) => {
+        timeoutId = setTimeout(() => reject(new Error("STREAM_IDLE_TIMEOUT")), timeoutMs);
+      })
+    ]);
+  } catch (error) {
+    if (error?.message === "STREAM_IDLE_TIMEOUT") {
+      try { await reader.cancel(); } catch (cancelError) {}
+    }
+    throw error;
+  } finally {
+    clearTimeout(timeoutId);
+  }
+}
 
 async function fetchWithRetry(url,options) {
   let lastError;
