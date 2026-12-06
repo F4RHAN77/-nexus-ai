@@ -883,11 +883,12 @@ micButton?.addEventListener("click",()=>{
 });
 
 const jarvisStage=document.getElementById("jarvisStage");
+const nxReactor=document.querySelector("#nexusAssistant .nx-reactor");
 const jarvisStateText=document.getElementById("jarvisStateText");
 let jarvisVoiceEnabled=true,jarvisIdleTimer=null;
 function setJarvisState(state,label){
- if(!jarvisStage)return;
- jarvisStage.dataset.state=state;
+ if(jarvisStage)jarvisStage.dataset.state=state;
+ if(nxReactor)nxReactor.dataset.state=state;
  jarvisStateText.textContent=label||({idle:"CORE STANDBY · READY",listening:"LISTENING · INPUT READY",thinking:"PROCESSING · ANALYZING",speaking:"SPEAKING · RESPONSE ACTIVE",action:"ACTION · WORKSPACE UPDATE"}[state]||"CORE STANDBY · READY");
  const visibleVoiceState=document.getElementById("nxVoiceState");if(visibleVoiceState)visibleVoiceState.textContent=jarvisStateText.textContent;
  clearTimeout(jarvisIdleTimer);
