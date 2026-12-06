@@ -594,6 +594,28 @@ body:before{animation:nxGridDrift 28s linear infinite!important;will-change:back
  .mode,.btn,.quick-commands button,.jarvis-tools button,.lang-tools button{transition:none!important}
 }
 
+
+/* NEXUS CYBER — motion applied to the CURRENT console markup */
+@keyframes nxConsoleLift{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes nxScreenGlow{0%,100%{border-color:#a78bfa28;box-shadow:inset 0 0 18px #8b5cf60a,0 0 0 #8b5cf600}50%{border-color:#a78bfa88;box-shadow:inset 0 0 28px #8b5cf61c,0 0 22px #8b5cf622}}
+@keyframes nxMarkGlow{0%,100%{text-shadow:0 0 12px #8b5cf633,0 0 24px #8b5cf622}50%{text-shadow:0 0 20px #a78bfa99,0 0 42px #8b5cf666}}
+@keyframes nxConsoleLed{0%,100%{opacity:1;box-shadow:0 0 5px #67d7b0}50%{opacity:.35;box-shadow:0 0 14px #67d7b0}}
+@keyframes nxDividerSweep{0%{background-position:-180% 0}100%{background-position:180% 0}}
+@keyframes nxPanelEnter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.cyber-console .console-visual{animation:nxConsoleLift 6s ease-in-out infinite;will-change:transform}
+.cyber-console .console-screen{animation:nxScreenGlow 4.8s ease-in-out infinite}
+.cyber-console .console-mark{animation:nxMarkGlow 3.8s ease-in-out infinite}
+.cyber-console .console-live i,.cyber-console .jarvis-state i{animation:nxConsoleLed 2s ease-in-out infinite}
+.cyber-console .console-divider{background-size:200% 100%;animation:nxDividerSweep 5s linear infinite}
+.cyber-console .console-status-grid>div{transition:transform .25s ease,border-color .25s ease,background .25s ease}
+.cyber-console .console-status-grid>div:hover{transform:translateY(-3px);border-color:#a78bfa66;background:#a78bfa12}
+.guide-step,.panel,.ai-chat{animation:nxPanelEnter .55s ease both}
+@media(max-width:700px){.cyber-console .console-visual{animation-duration:7.5s}.cyber-console .console-screen{animation-duration:6s}}
+@media(prefers-reduced-motion:reduce){
+ .cyber-console .console-visual,.cyber-console .console-screen,.cyber-console .console-mark,.cyber-console .console-live i,.cyber-console .jarvis-state i,.cyber-console .console-divider,.guide-step,.panel,.ai-chat{animation:none!important}
+ .cyber-console .console-status-grid>div{transition:none!important}
+}
+
 </style>
 </head>
 <body>
