@@ -808,9 +808,10 @@ Type <b>help</b> to see supported commands.
 </div>
 <script>
 
-/* JARVIS core state
+/* JARVIS core state + optional browser voice */
 /* Build the new voice-first shell while preserving existing authenticated AI + safe simulator modules. */
 /* JARVIS core state + optional browser voice */
+const nexusShell=document.getElementById("nexusAssistant");
 const legacyShell=document.querySelector("body > .shell");
 const legacyChat=legacyShell?.querySelector(".ai-chat");
 const voiceButton=document.getElementById("jarvisMic");
@@ -824,8 +825,8 @@ if(voiceState)document.getElementById("nxVoiceState").textContent=voiceState.tex
 if(voiceStatus)voiceStatus.style.display="none";
 if(legacyShell)legacyShell.style.display="none";
 document.getElementById("nxWorkspaceClose")?.addEventListener("click",()=>{document.getElementById("nxWorkspace").hidden=true;document.getElementById("nexusAssistant").scrollIntoView({behavior:"smooth"});});
- + optional browser voice */
 /* Multilingual voice input and language preference */
+const languageNames={en:"English",hi:"Hindi",ur:"Urdu",ar:"Arabic",zh:"Chinese",es:"Spanish",fr:"French",pt:"Portuguese",bn:"Bengali",id:"Indonesian",ru:"Russian",ja:"Japanese"};
 const micButton=document.getElementById("jarvisMic");
 const languageLabel=document.getElementById("jarvisLanguageLabel");
 const detectedLocale=(navigator.languages?.[0]||navigator.language||"en-US").toLowerCase();
