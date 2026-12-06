@@ -1,9 +1,9 @@
-const CACHE_NAME = "nexus-ai-shell-v29";
+const CACHE_NAME = "nexus-ai-shell-v30";
 const APP_SHELL = [
   "./",
   "./index.html",
-  "./styles.css?v=authfix20261207",
-  "./app.js?v=431b766529",
+  "./styles.css?v=pro-ui-20261207a",
+  "./app.js?v=pro-ui-20261207a",
   "./cyber-command.html",
   "./video-studio.html",
   "./manifest.json",

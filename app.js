@@ -674,8 +674,8 @@ function renderMessages() {
         <div class="classic-orb-spark spark-a"></div><div class="classic-orb-spark spark-b"></div>
       </div>
       <div class="nexus-home-copy classic-home-copy">
-        <h1>Your AI Co-Pilot. <span>Engineered for Edge.</span></h1>
-        <p>Your personal AI workspace for learning, creating, coding and exploring ideas.</p>
+        <h1>What would you like to <span>do today?</span></h1>
+        <p>Ask questions, learn a topic, write code, understand a PDF or translate text. Choose a tool or simply type below.</p>
       </div>
       <div class="nexus-bento classic-bento">
         <button class="nexus-card exam-card" type="button" data-prompt="Help me prepare for my exam. Explain the important topics, make a revision plan and test my understanding.">
@@ -689,6 +689,12 @@ function renderMessages() {
         </button>
         <button class="nexus-card flash-card" type="button" data-prompt="Create a set of useful study flashcards from the topic I provide. Ask me for the topic if needed.">
           <span class="card-status"></span><span class="card-icon">▣</span><strong>Smart Flashcards</strong><small>REMEMBER MORE</small><span class="mini-flash" aria-hidden="true"><b>Q</b><b>A</b><span>Quick revision</span></span><span class="card-accent"></span>
+        </button>
+        <button class="nexus-card pdf-card" type="button" data-prompt="I want help with a PDF. Please guide me to attach it using the + button, then summarize it in simple language and answer questions using the document.">
+          <span class="card-status"></span><span class="card-icon">▤</span><strong>PDF Assistant</strong><small>READ &amp; UNDERSTAND</small><span class="mini-document" aria-hidden="true"><i></i><i></i><i></i><b>PDF</b></span><span class="card-accent"></span>
+        </button>
+        <button class="nexus-card translate-card" type="button" data-prompt="Act as my translator. Ask me for the text and target language if I have not provided them, then translate clearly and preserve the original meaning.">
+          <span class="card-status"></span><span class="card-icon">文</span><strong>Smart Translator</strong><small>LANGUAGE MADE EASY</small><span class="mini-translate" aria-hidden="true"><b>HI</b><span>↔</span><b>EN</b></span><span class="card-accent"></span>
         </button>
       </div>`
     welcome.querySelectorAll("[data-prompt]").forEach(card => card.addEventListener("click", () => {

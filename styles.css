@@ -618,3 +618,54 @@ body{background:radial-gradient(ellipse at 52% 22%,rgba(67,45,164,.22),transpare
 .message-text.streaming{contain:layout style;}
 .message-text.streaming:after{width:6px;margin-left:5px;border-radius:2px;box-shadow:0 0 9px rgba(142,231,237,.55);animation:nexusBlink 1s steps(2,start) infinite}
 @media(prefers-reduced-motion:reduce){.message-text.streaming:after{animation:none;opacity:1}}
+
+
+/* NEXUS Pro home refresh — clear hierarchy, accessible focus, calm motion. */
+.nexus-home{gap:0;padding:clamp(12px,2vh,24px) 0 22px}
+.classic-orb-stage{height:clamp(160px,23vh,225px);margin-bottom:2px}
+.classic-orb{animation-duration:6s}
+.classic-orb:before{animation-duration:19s}
+.classic-orb:after{animation-duration:24s}
+.classic-home-copy{padding:0 12px 20px}
+.classic-home-copy h1{font-size:clamp(27px,4.1vw,40px);letter-spacing:-1.15px}
+.classic-home-copy h1 span{background:linear-gradient(100deg,#c6a7ff,#83b5ff 58%,#69e5e8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.classic-home-copy p{max-width:650px;font-size:clamp(12px,1.35vw,14px);line-height:1.7;color:#aab4d0}
+.classic-bento{max-width:900px;gap:12px}
+.classic-bento .nexus-card{position:relative;min-height:144px;padding:15px 15px 13px;border-radius:17px;cursor:pointer;will-change:transform;transition:transform .24s cubic-bezier(.2,.8,.2,1),border-color .24s,box-shadow .24s,background .24s}
+.classic-bento .nexus-card:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,rgba(255,255,255,.055),transparent 48%);opacity:.7;pointer-events:none}
+.classic-bento .nexus-card:active{transform:scale(.975)}
+.classic-bento .nexus-card:focus-visible{outline:2px solid #a995ff;outline-offset:3px}
+.classic-bento .card-icon{display:grid;place-items:center;font-family:ui-sans-serif,system-ui,sans-serif;font-weight:750}
+.classic-bento .nexus-card strong{font-size:14px;letter-spacing:-.1px}
+.classic-bento .nexus-card small{font-size:8px;letter-spacing:1px;color:#9ba6c6}
+.classic-bento .pdf-card{--card-accent:#45c9e8}
+.classic-bento .translate-card{--card-accent:#d18bff}
+.mini-document{display:flex;flex-direction:column;gap:4px;position:relative;width:100%;margin-top:auto;padding:8px 10px 7px;border:1px solid rgba(69,201,232,.2);border-radius:9px;background:linear-gradient(110deg,#0b1a2a,#10152c)}
+.mini-document i{display:block;width:65%;height:3px;border-radius:4px;background:rgba(143,193,224,.42)}
+.mini-document i:nth-child(2){width:82%}.mini-document i:nth-child(3){width:48%}
+.mini-document b{position:absolute;right:9px;bottom:7px;color:#72d9f1;font:700 8px ui-monospace,monospace;letter-spacing:1px}
+.mini-translate{display:flex;align-items:center;gap:9px;margin-top:auto;padding:8px 9px;border:1px solid rgba(209,139,255,.2);border-radius:9px;background:linear-gradient(110deg,#1c1230,#111a32);color:#d7c4ff;font:700 10px ui-monospace,monospace}
+.mini-translate b{display:grid;place-items:center;width:25px;height:24px;border:1px solid rgba(209,139,255,.32);border-radius:7px;background:#27183d}
+.mini-translate span{color:#75dce8;font-size:14px}
+.message{animation:messageArrive .32s cubic-bezier(.2,.75,.25,1) both}
+@keyframes messageArrive{from{opacity:0;transform:translateY(9px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+.composer{transition:border-color .22s,box-shadow .22s,transform .22s}
+.composer:focus-within{transform:translateY(-1px)}
+.send-btn:active,.header-icon-btn:active,.menu-btn:active{transform:scale(.94)}
+@media(max-width:900px){.classic-bento{grid-template-columns:repeat(2,minmax(0,1fr));max-width:680px}}
+@media(max-width:700px){
+ .nexus-home{padding:0 0 12px;justify-content:flex-start}
+ .classic-orb-stage{height:clamp(145px,21vh,190px);margin-bottom:0}
+ .classic-home-copy{padding:0 5px 14px}
+ .classic-home-copy h1{font-size:clamp(25px,7vw,32px);line-height:1.16}
+ .classic-home-copy p{max-width:350px;font-size:12px;line-height:1.55}
+ .classic-bento{gap:9px;margin-top:0}
+ .classic-bento .nexus-card{min-height:116px;padding:11px 10px 10px;border-radius:14px}
+ .classic-bento .nexus-card strong{font-size:12px}
+ .classic-bento .nexus-card small{font-size:7px}
+ .mini-document,.mini-translate{padding:6px 7px}
+}
+@media(prefers-reduced-motion:reduce){
+ .classic-orb,.classic-orbit,.classic-orb:before,.classic-orb:after,.classic-orb-spark,.message{animation:none!important}
+ .classic-bento .nexus-card,.composer,.send-btn{transition:none!important}
+}
