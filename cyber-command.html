@@ -846,7 +846,7 @@ function startJarvisWakeListener(){
  if(!Recognition){setJarvisState("idle","WAKE WORD NOT SUPPORTED · USE TEXT CHAT");return;}
  if(jarvisWakeRecognition){try{jarvisWakeRecognition.stop();}catch(e){}}
  const rec=new Recognition();jarvisWakeRecognition=rec;rec.lang=speechLocale();rec.continuous=true;rec.interimResults=false;rec.maxAlternatives=1;
- rec.onstart=()=>{setJarvisState("listening","WAKE WORD ACTIVE · SAY HEY NEXUS");const b=document.getElementById("jarvisMic");if(b){b.textContent="VOICE ACTIVE";b.disabled=true;b.setAttribute("aria-label","Voice assistant is active");b.classList.add("voice-active");}};
+ rec.onstart=()=>{setJarvisState("listening","WAKE WORD ACTIVE · SAY HEY NEXUS");const b=document.getElementById("jarvisMic");if(b){b.textContent="VOICE ACTIVE";b.disabled=true;b.setAttribute("aria-label","Voice assistant is active");b.classList.add("voice-active");b.hidden=true;b.style.display="none";}};
  rec.onresult=e=>{
   for(let i=e.resultIndex;i<e.results.length;i++){
    if(!e.results[i].isFinal)continue;
@@ -858,7 +858,7 @@ function startJarvisWakeListener(){
    }
   }
  };
- rec.onerror=()=>{jarvisWakeActive=false;jarvisWaitingForCommand=false;const b=document.getElementById("jarvisMic");if(b){b.classList.remove("voice-active");b.disabled=false;b.textContent="ENABLE VOICE";}setJarvisState("idle","MIC PERMISSION OR VOICE INPUT UNAVAILABLE");};
+ rec.onerror=()=>{jarvisWakeActive=false;jarvisWaitingForCommand=false;const b=document.getElementById("jarvisMic");if(b){b.classList.remove("voice-active");b.disabled=false;b.textContent="ENABLE VOICE";b.hidden=false;b.style.display="";}setJarvisState("idle","MIC PERMISSION OR VOICE INPUT UNAVAILABLE");};
  rec.onend=()=>{if(jarvisWakeRecognition===rec&&jarvisWakeActive&&!jarvisWaitingForCommand){setTimeout(()=>{if(jarvisWakeRecognition===rec){try{rec.start();}catch(e){}}},700);}};
  try{rec.start();jarvisWakeActive=true;}catch(e){setJarvisState("idle","ALLOW MICROPHONE TO USE HEY NEXUS");}
 }
