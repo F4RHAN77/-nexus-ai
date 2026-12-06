@@ -23,7 +23,32 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="./styles.css">
+<link rel="stylesheet" href="./styles.css?v=authfix20261207">
+<style id="nexus-auth-critical">
+:root{color-scheme:dark}
+.auth-screen{position:fixed!important;inset:0!important;z-index:100!important;display:grid!important;place-items:center!important;padding:22px!important;overflow-y:auto!important;background:radial-gradient(ellipse at 50% 0%,#30205e 0%,#11152a 42%,#070a14 100%)!important}
+.auth-card{width:min(100%,440px)!important;max-height:calc(100dvh - 36px)!important;overflow-y:auto!important;padding:clamp(22px,5vw,32px)!important;border:1px solid rgba(164,180,255,.22)!important;border-radius:24px!important;background:linear-gradient(160deg,rgba(22,29,54,.98),rgba(12,17,32,.99))!important;box-shadow:0 24px 80px #0009,0 0 45px #7138d822!important;color:#f5f6ff!important}
+.auth-card .logo{width:46px!important;height:46px!important;border-radius:15px!important;display:grid!important;place-items:center!important;background:linear-gradient(135deg,#a855f7,#5865f2 55%,#19c7d8)!important;color:#fff!important;font-weight:850!important;font-size:22px!important;box-shadow:0 8px 30px #675bf54d!important}
+.auth-card h1{margin:0 0 10px!important;color:#fff!important;font-size:clamp(25px,6vw,31px)!important;line-height:1.15!important;letter-spacing:-.8px!important}
+.auth-card p{color:#aab4d1!important;font-size:14px!important;line-height:1.6!important}
+.auth-card label{display:block!important;color:#d6def7!important;font-size:13px!important;margin:15px 0 7px!important}
+.auth-card input{display:block!important;width:100%!important;min-height:46px!important;padding:12px 14px!important;border-radius:11px!important;border:1px solid #354365!important;background:#090f20!important;color:#fff!important;font-size:15px!important;outline:none!important}
+.auth-card input:focus{border-color:#9278ff!important;box-shadow:0 0 0 3px #8b5cf626!important}
+.auth-card input::placeholder{color:#7885a7!important}
+.auth-card .password-wrap{position:relative!important;display:flex!important;align-items:center!important;margin-bottom:14px!important}
+.auth-card .password-wrap input{padding-right:88px!important}
+.auth-card .password-toggle{position:absolute!important;right:8px!important;top:50%!important;transform:translateY(-50%)!important;min-height:34px!important;padding:6px 9px!important;border:1px solid #394463!important;border-radius:8px!important;background:#202943!important;color:#e2e8ff!important;font-size:12px!important}
+.auth-card .auth-actions{display:flex!important;gap:10px!important;flex-wrap:wrap!important;margin-top:18px!important}
+.auth-card .auth-actions button{min-height:44px!important;flex:1 1 auto!important;padding:11px 15px!important;border:1px solid #6655b6!important;border-radius:11px!important;background:linear-gradient(110deg,#7138d8,#3155d9)!important;color:#fff!important;font-size:14px!important;font-weight:700!important}
+.auth-card .auth-actions button.alt{background:#252e4d!important;border-color:#3b496e!important}
+.auth-card .password-hint{margin:8px 0 14px!important;color:#9da9c9!important;font-size:12px!important}
+.auth-card .password-hint strong{color:#e4e8ff!important}
+.auth-card .text-link{color:#b7a6ff!important}
+.auth-card .auth-error{color:#ff9b9b!important;min-height:18px!important}
+#authChoice button{min-height:76px!important;border-radius:15px!important;box-shadow:0 8px 24px #0003!important}
+@media(max-width:480px){.auth-screen{padding:14px!important}.auth-card{padding:22px 19px!important;border-radius:20px!important}.auth-card h1{font-size:27px!important}.auth-card p{font-size:13px!important}}
+@media(prefers-reduced-motion:reduce){.auth-card *{scroll-behavior:auto!important;transition:none!important}}
+</style>
 </head>
 
 <body>
