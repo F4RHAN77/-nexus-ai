@@ -616,6 +616,22 @@ body:before{animation:nxGridDrift 28s linear infinite!important;will-change:back
  .cyber-console .console-status-grid>div{transition:none!important}
 }
 
+
+/* NEXUS CYBER — clearly visible motion with a user-controlled switch */
+@keyframes nxScanSweep{0%{transform:translateY(-130%);opacity:0}12%{opacity:.85}88%{opacity:.75}100%{transform:translateY(390%);opacity:0}}
+@keyframes nxConsoleFloatStrong{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+@keyframes nxConsolePulseStrong{0%,100%{box-shadow:inset 0 0 16px #00f0b410,0 0 5px #00f0b410;border-color:#00f0b455}50%{box-shadow:inset 0 0 34px #00f0b42c,0 0 28px #00f0b466;border-color:#39ff88}}
+@keyframes nxMarkPulseStrong{0%,100%{text-shadow:0 0 12px #39ff8866,0 0 25px #00f0b433;transform:scale(1)}50%{text-shadow:0 0 24px #39ff88,0 0 48px #00f0b4;transform:scale(1.09)}}
+.cyber-console .motion-toggle{border:1px solid #39ff8880;background:#06251e;color:#baffdf;border-radius:3px;padding:5px 8px;font:700 9px 'JetBrains Mono';letter-spacing:.5px;cursor:pointer}
+.cyber-console .motion-toggle:focus-visible{outline:2px solid #39ff88;outline-offset:3px}
+.cyber-console.motion-enabled .console-visual{animation:nxConsoleFloatStrong 3.4s ease-in-out infinite!important;overflow:hidden}
+.cyber-console.motion-enabled .console-visual:after{content:"";position:absolute;z-index:5;pointer-events:none;left:0;right:0;top:0;height:34%;background:linear-gradient(180deg,transparent,#39ff8840 48%,#00d9ff30 58%,transparent);animation:nxScanSweep 2.8s linear infinite!important}
+.cyber-console.motion-enabled .console-screen{animation:nxConsolePulseStrong 2.6s ease-in-out infinite!important}
+.cyber-console.motion-enabled .console-mark{animation:nxMarkPulseStrong 2.1s ease-in-out infinite!important}
+.cyber-console.motion-enabled .console-live i,.cyber-console.motion-enabled .jarvis-state i{animation:nxConsoleLed .9s ease-in-out infinite!important}
+.cyber-console.motion-enabled .console-divider{background-size:200% 100%;animation:nxDividerSweep 2.1s linear infinite!important}
+.cyber-console.motion-disabled *,.cyber-console.motion-disabled *:before,.cyber-console.motion-disabled *:after{animation:none!important;transition:none!important}
+@media(max-width:700px){.cyber-console.motion-enabled .console-visual{animation-duration:4.2s!important}.cyber-console.motion-enabled .console-visual:after{animation-duration:3.2s!important}}
 </style>
 </head>
 <body>
@@ -629,7 +645,7 @@ body:before{animation:nxGridDrift 28s linear infinite!important;will-change:back
 
 <section class="jarvis-stage cyber-console" id="jarvisStage" data-state="idle" aria-label="NEXUS Cyber operator console">
  <div class="console-visual" aria-hidden="true">
-  <div class="console-topline"><span>NX / SYSTEM CONSOLE</span><span class="console-live"><i></i> PRACTICE ENVIRONMENT</span></div>
+  <div class="console-topline"><span>NX / SYSTEM CONSOLE</span><span class="console-live"><i></i> PRACTICE ENVIRONMENT</span><button type="button" class="motion-toggle" id="motionToggle" aria-pressed="true">MOTION: ON</button></div>
   <div class="console-screen">
    <div class="console-mark">N<span>X</span></div>
    <div class="console-screen-title">CYBER OPERATIONS</div>
@@ -889,6 +905,21 @@ function handleJarvisIntent(raw){
 }
 
 document.getElementById("aiForm").addEventListener("submit",async event=>{event.preventDefault();if(cyberSending)return;const field=document.getElementById("aiInput"),send=document.getElementById("aiSend"),status=document.getElementById("aiStatus");const message=field.value.trim();if(!message)return;if(detectJarvisIntent(message)){addAiMessage("user",message);handleJarvisIntent(message);field.value="";return;}if(!cyberSupabaseClient){status.textContent="Sign-in session is loading. Please wait.";return;}cyberSending=true;setJarvisState("thinking","JARVIS · UNDERSTANDING YOUR MESSAGE");send.disabled=true;field.disabled=true;field.value="";addAiMessage("user",message);const assistant=addAiMessage("assistant","NEXUS AI is thinking…");status.textContent="Connecting securely…";try{const {data,error}=await cyberSupabaseClient.auth.getSession();if(error||!data?.session?.access_token)throw new Error("Session expired. Return to NEXUS AI and sign in again.");const history=[...cyberHistory,{role:"user",content:message}].slice(-8);const response=await fetch(CYBER_API_URL,{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+data.session.access_token},body:JSON.stringify({message,messages:history,cyberMode,preferredLanguage:preferredJarvisLanguage(),languageMode:"auto"})});if(!response.ok){const problem=await response.json().catch(()=>({}));throw new Error(problem.error||"AI service unavailable ("+response.status+").");}const reader=response.body?.getReader();if(!reader)throw new Error("Streaming is not supported by this browser.");const decoder=new TextDecoder();let buffer="",reply="";assistant.textContent="";while(true){const {done,value}=await reader.read();if(done)break;buffer+=decoder.decode(value,{stream:true});const events=buffer.split("\n\n");buffer=events.pop()||"";for(const part of events)parseCyberSseEvent(part,token=>{reply+=token;setJarvisState("speaking","JARVIS · RESPONSE STREAMING");assistant.innerHTML=renderCyberMarkdown(reply);});}buffer+=decoder.decode();if(buffer.trim())parseCyberSseEvent(buffer,token=>{reply+=token;assistant.textContent=reply;});if(!reply.trim())throw new Error("AI ne empty reply diya. Dobara try karein.");cyberHistory.push({role:"user",content:message},{role:"assistant",content:reply});while(cyberHistory.length>8)cyberHistory.shift();status.textContent=(cyberMode==="guided"?"Guided":"Advanced")+" mode · connected";jarvisSpeak(reply);if(!jarvisVoiceEnabled)setJarvisState("idle","CORE STANDBY · READY");}catch(error){assistant.textContent="NEXUS AI: "+String(error.message||error);status.textContent="Connection issue · retry available";setJarvisState("idle","CORE STANDBY · READY");}finally{cyberSending=false;send.disabled=false;field.disabled=false;field.focus();}});
+
+/* Motion is ON by default because the user explicitly requested animated visuals.
+   The visible switch lets the user turn motion off at any time. */
+const cyberMotionStage=document.getElementById("jarvisStage");
+const cyberMotionToggle=document.getElementById("motionToggle");
+if(cyberMotionStage&&cyberMotionToggle){
+ cyberMotionStage.classList.add("motion-enabled");
+ cyberMotionToggle.addEventListener("click",()=>{
+  const enabled=!cyberMotionStage.classList.contains("motion-enabled");
+  cyberMotionStage.classList.toggle("motion-enabled",enabled);
+  cyberMotionStage.classList.toggle("motion-disabled",!enabled);
+  cyberMotionToggle.textContent=enabled?"MOTION: ON":"MOTION: OFF";
+  cyberMotionToggle.setAttribute("aria-pressed",String(enabled));
+ });
+}
 </script>
 </body>
 </html>
