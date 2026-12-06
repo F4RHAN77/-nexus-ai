@@ -850,7 +850,7 @@ function startJarvisWakeListener(){
   for(let i=e.resultIndex;i<e.results.length;i++){
    if(!e.results[i].isFinal)continue;
    const phrase=(e.results[i][0]?.transcript||"").trim();
-   if(!jarvisWaitingForCommand&&/\bhey\s+nexus\b/i.test(phrase)){
+   if(!jarvisWaitingForCommand&&/\\b(hey\\s+nexus(\\s+ai)?|hello\\s+nexus(\\s+ai)?|hello)\\b/i.test(phrase)){
     jarvisWaitingForCommand=true;rec.stop();
     const ask=new SpeechSynthesisUtterance("Yes, I'm listening.");ask.lang=speechLocale();ask.rate=1;ask.onend=()=>captureJarvisCommand();window.speechSynthesis.speak(ask);
    }
@@ -882,6 +882,7 @@ function setJarvisState(state,label){
  if(!jarvisStage)return;
  jarvisStage.dataset.state=state;
  jarvisStateText.textContent=label||({idle:"CORE STANDBY · READY",listening:"LISTENING · INPUT READY",thinking:"PROCESSING · ANALYZING",speaking:"SPEAKING · RESPONSE ACTIVE",action:"ACTION · WORKSPACE UPDATE"}[state]||"CORE STANDBY · READY");
+ const visibleVoiceState=document.getElementById("nxVoiceState");if(visibleVoiceState)visibleVoiceState.textContent=jarvisStateText.textContent;
  clearTimeout(jarvisIdleTimer);
  if(state!=="idle")jarvisIdleTimer=setTimeout(()=>setJarvisState("idle"),state==="speaking"?2600:1800);
 }
@@ -893,7 +894,7 @@ function jarvisSpeak(text){
  if(!("speechSynthesis" in window)||!text)return;
  window.speechSynthesis.cancel();
  const utterance=new SpeechSynthesisUtterance(String(text).slice(0,1200));
- utterance.lang=speechLocale();utterance.rate=1;utterance.pitch=0.92;
+ utterance.lang=speechLocale();utterance.rate=0.94;utterance.pitch=0.68;
  utterance.onstart=()=>setJarvisState("speaking","JARVIS SPEAKING · LIVE");
  utterance.onend=()=>{setJarvisState("idle","CORE STANDBY · READY");if(jarvisWakeActive&&!jarvisWaitingForCommand)startJarvisWakeListener();};
  window.speechSynthesis.speak(utterance);
@@ -994,10 +995,13 @@ function executeJarvisIntent(intent){
  const osPicker=document.getElementById("osSelect");
  if(intent==="kali"||intent==="ubuntu"){
   osPicker.value=intent;osPicker.dispatchEvent(new Event("change",{bubbles:true}));
-  document.querySelector(".terminal")?.scrollIntoView({behavior:"smooth",block:"center"});
-  setJarvisState("action",intent.toUpperCase()+" PRACTICE PROFILE SELECTED");
-  jarvisToast((intent==="kali"?"Kali Linux":"Ubuntu")+" practice profile selected. This is a simulator, not a real Linux server.");
-  return intent==="kali"?"Kali Linux practice workspace khol diya hai. Note: ye simulated terminal hai, real Kali server nahi.":"Ubuntu practice workspace khol diya hai. Note: ye simulated terminal hai, real Ubuntu server nahi.";
+  const workspace=document.getElementById("nxWorkspace"),screen=document.getElementById("nxOsScreen"),kali=intent==="kali";
+  document.getElementById("nxOsLogo").textContent=kali?"KALI":"ubuntu";
+  document.getElementById("nxOsTitle").textContent=kali?"Kali Linux":"Ubuntu";
+  document.getElementById("nxOsDescription").textContent=kali?"Kali-inspired animated practice desktop preview.":"Ubuntu-inspired animated practice desktop preview.";
+  screen.classList.toggle("ubuntu",!kali);workspace.hidden=false;workspace.scrollIntoView({behavior:"smooth",block:"center"});
+  setJarvisState("action",intent.toUpperCase()+" WORKSPACE OPEN");
+  return kali?"Kali-style practice workspace khol diya hai. Ye visual simulator hai, real Kali OS nahi.":"Ubuntu-style practice workspace khol diya hai. Ye visual simulator hai, real Ubuntu OS nahi.";
  }
  if(intent==="hacker"){
   document.body.classList.add("jarvis-cyber-theme");setJarvisState("action","PURPLE CYBER MOOD ACTIVATED");jarvisToast("Purple cyber mood activated.");return "Purple cyber mood activate kar diya hai."
