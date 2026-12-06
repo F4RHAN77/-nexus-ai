@@ -1193,7 +1193,17 @@ async function sendMessage() {
     const reader = response.body?.getReader();
     if (!reader) throw new Error("Streaming is not supported by this browser.");
     const decoder = new TextDecoder();
-    let buffer = "", lastPaint = 0;
+    let buffer = "", renderQueued = false;
+    const scheduleStreamPaint = () => {
+      if (!messageNode || !fullReply || renderQueued) return;
+      renderQueued = true;
+      requestAnimationFrame(() => {
+        renderQueued = false;
+        if (!messageNode || !fullReply) return;
+        messageNode.innerHTML = renderMarkdown(fullReply);
+        scrollToBottom();
+      });
+    };
     while (true) {
       const {done,value:chunk} = await readStreamChunk(reader);
       if (done) break;
@@ -1212,12 +1222,7 @@ async function sendMessage() {
           } catch {}
         }
       }
-      const now = Date.now();
-      if (messageNode && fullReply && (now-lastPaint > 45 || lastPaint === 0)) {
-        messageNode.innerHTML = renderMarkdown(fullReply);
-        scrollToBottom();
-        lastPaint = now;
-      }
+      scheduleStreamPaint();
     }
     buffer += decoder.decode();
     if (buffer.trim()) {
