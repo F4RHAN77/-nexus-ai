@@ -819,6 +819,7 @@ const voiceState=document.getElementById("jarvisStateText");
 const voiceStatus=document.getElementById("jarvisState");
 if(legacyChat)document.getElementById("assistantChatSlot").appendChild(legacyChat);
 if(voiceButton)document.querySelector("#nexusAssistant .nx-controls").appendChild(voiceButton);
+ document.querySelector(".lang-tools")?.remove();
 if(voiceLanguage)document.querySelector("#nexusAssistant .nx-controls").prepend(voiceLanguage);
 if(voiceState)document.getElementById("nxVoiceState").textContent=voiceState.textContent;
 if(voiceStatus)voiceStatus.style.display="none";
