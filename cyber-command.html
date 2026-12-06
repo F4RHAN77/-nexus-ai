@@ -848,7 +848,7 @@ const zoneCountry={
  "America/New_York":"US","America/Los_Angeles":"US","America/Chicago":"US",
  "America/Toronto":"CA","Australia/Sydney":"AU"
 };
-const detectedCountry=localeRegion.length===2?localeRegion:(zoneCountry[timeZone]||"");
+const detectedCountry=zoneCountry[timeZone]||(localeRegion.length===2?localeRegion:"");
 const countryLanguage={IN:"hi",PK:"ur",BD:"bn",SA:"ar",AE:"ar",KW:"ar",QA:"ar",EG:"ar",CN:"zh",TW:"zh",JP:"ja",ID:"id",BR:"pt",PT:"pt",ES:"es",FR:"fr",RU:"ru"};
 const detectedLanguage=languageNames[localeLanguage]?localeLanguage:(countryLanguage[detectedCountry]||"en");
 const regionalLocales={en:{IN:"en-IN",GB:"en-GB",US:"en-US",CA:"en-CA",AU:"en-AU"},hi:"hi-IN",ur:"ur-PK",ar:{SA:"ar-SA",AE:"ar-AE",EG:"ar-EG",QA:"ar-QA"},zh:{CN:"zh-CN",TW:"zh-TW"},es:{ES:"es-ES"},fr:{FR:"fr-FR"},pt:{BR:"pt-BR",PT:"pt-PT"},bn:"bn-BD",id:"id-ID",ru:"ru-RU",ja:"ja-JP"};
