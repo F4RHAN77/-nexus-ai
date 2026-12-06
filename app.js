@@ -1062,10 +1062,18 @@ async function generateNexusVideo(promptText, attachment, onStatus) {
 }
 
 function detectWorkspaceLaunchIntent(text){
-  const t=String(text||"").toLowerCase().normalize("NFKC").replace(/[؟?!.,،؛:]/g," ").replace(/\\s+/g," ").trim();
-  if(/\\b(kali|kali linux|کالی|كالي|काली)\\b/.test(t) && /\\b(open|start|launch|kholo|khol do|open karo|chalao|shuru karo)\\b|खोल|चालू|ओपन/.test(t)) return "kali";
-  if(/\\b(ubuntu|اوبونتو|أوبونتو|उबंटू)\\b/.test(t) && /\\b(open|start|launch|kholo|khol do|open karo|chalao|shuru karo)\\b|खोल|चालू|ओपन/.test(t)) return "ubuntu";
-  if(/\\b(open|launch|start)\\s+(nexus\\s+)?cyber(\\s+command)?\\b|cyber mode|cyber command kholo|साइबर मोड खोल/.test(t)) return "cyber";
+  const t=String(text||"").toLowerCase().normalize("NFKC")
+    .replace(/[؟?!.,،؛:]/g," ")
+    .replace(/\s+/g," ")
+    .trim();
+
+  const hasKali=/(^|[^a-z0-9])kali(\s+linux)?([^a-z0-9]|$)|کالی|كالي|काली/i.test(t);
+  const hasUbuntu=/(^|[^a-z0-9])ubuntu([^a-z0-9]|$)|اوبونتو|أوبونتو|उबंटू/i.test(t);
+  const hasOpenIntent=/\b(open|start|launch|kholo|khol|kholna|khol do|khol kar|open karo|chalao|shuru karo)\b|खोल|चालू|ओपन/i.test(t);
+
+  if(hasKali && hasOpenIntent) return "kali";
+  if(hasUbuntu && hasOpenIntent) return "ubuntu";
+  if(/\b(open|launch|start)\s+(nexus\s+)?cyber(\s+command)?\b|cyber mode|cyber command kholo|साइबर मोड खोल/i.test(t)) return "cyber";
   return null;
 }
 
