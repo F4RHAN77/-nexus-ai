@@ -120,3 +120,10 @@ Do not mark the project production-ready until the remaining authentication, API
 - Mobile/desktop browser testing and offline behavior testing on a real device remain pending. The app shell can be cached, but AI/authentication and third-party CDN-dependent features still need connectivity.
 - Draft PR #2 remains open and unmerged. It depends on a Cloudflare Queue, additional Supabase schema, and a private service-role secret; it needs a separate security/configuration review before any merge.
 - A real isolated Kali/Ubuntu host and production Android signing key are still not configured. The current practice terminal remains a simulator.
+
+
+### AI stream reliability update — 2026-12-07
+- Merged PR #23 (commit `7809de057be0da916de01e2c6a612e8c66f5de4b`).
+- The frontend now applies a 45-second inactivity timeout while reading the AI response stream and cancels a stalled reader.
+- If a stream is interrupted after partial text arrives, the partial answer is kept and saved instead of being overwritten by the generic failure message.
+- This is a source-code fix; live signed-in testing is still required to confirm behavior against the deployed Worker and on real devices.
