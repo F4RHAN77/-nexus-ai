@@ -674,7 +674,7 @@ function renderMessages() {
         <div class="classic-orb-spark spark-a"></div><div class="classic-orb-spark spark-b"></div>
       </div>
       <div class="nexus-home-copy classic-home-copy">
-        <h1>Intelligence <span>Without Limits.</span></h1>
+        <h1>Your AI Co-Pilot. <span>Engineered for Edge.</span></h1>
         <p>Your personal AI workspace for learning, creating, coding and exploring ideas.</p>
       </div>
       <div class="nexus-bento classic-bento">
