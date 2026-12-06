@@ -1482,6 +1482,13 @@ function toggleVoiceInput(){
   voiceRecognition.onresult = event => {
     let transcript = "";
     for(let i=0;i<event.results.length;i++) transcript += event.results[i][0].transcript;
+    const command = transcript.trim().toLowerCase();
+    const finalResult = event.results[event.results.length - 1]?.isFinal;
+    if(finalResult && /\b(cyber mode|cyber command|open cyber|open nexus cyber|nexus cyber)\b/i.test(command)){
+      voiceRecognition.stop();
+      window.location.href = "./cyber-command.html";
+      return;
+    }
     input.value = transcript;
     input.dispatchEvent(new Event("input"));
   };
