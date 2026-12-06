@@ -852,6 +852,7 @@ function startJarvisWakeListener(){
    const phrase=(e.results[i][0]?.transcript||"").trim();
    if(!jarvisWaitingForCommand&&/\\b(hey\\s+nexus(\\s+ai)?|hello\\s+nexus(\\s+ai)?|hello)\\b/i.test(phrase)){
     jarvisWaitingForCommand=true;rec.stop();
+    if(/\bhello\b/i.test(phrase)){jarvisWaitingForCommand=false;jarvisSpeak("Hello! Main Nexus hoon. Bataiye, aaj kya karna hai?");return;}
     const ask=new SpeechSynthesisUtterance("Yes, I'm listening.");ask.lang=speechLocale();ask.rate=1;ask.onend=()=>captureJarvisCommand();window.speechSynthesis.speak(ask);
    }
   }
@@ -958,6 +959,7 @@ function normalizeJarvisText(value){return String(value||"").toLowerCase().norma
 function detectJarvisIntent(raw){
  const t=normalizeJarvisText(raw);
  const has=(arr)=>arr.some(x=>t.includes(x));
+ if(has(["hello","hello nexus","hello nexus ai","hi nexus","hey nexus","salaam nexus","namaste nexus"]))return "greeting";
  if(has(["normal mode","normal ho jao","normal kar do","default mode","back to normal","обычный режим","الوضع العادي","الوضع الطبيعي","सामान्य मोड","नॉर्मल कर दो","normal karo","pehle jaisa kar do","restore original look"]))return "normal";
  if(has(["hacker mood","hacker mode","cyberpunk mode","hacker look","hacker jaisa","hacker wala look","dark hacker","هاكر مود","وضع الهاكر","هاكر जैसा","ہیکر موڈ","make it look cyber","cyber theme"]))return "hacker";
  if(has(["malware lab","malware analysis","virus analysis lab","malware sandbox","تحليل البرمجيات الخبيثة","مختبر البرمجيات الخبيثة","मैलवेयर लैब","मालवेयर लैब","malware ka study","virus ko analyze"]))return "malware";
@@ -984,6 +986,7 @@ function detectJarvisIntent(raw){
 }
 function jarvisToast(message){let el=document.getElementById("jarvisActionToast");if(!el){el=document.createElement("div");el.id="jarvisActionToast";el.className="jarvis-action-toast";el.setAttribute("role","status");document.body.appendChild(el);}el.textContent=message;clearTimeout(el._timer);el._timer=setTimeout(()=>el.remove(),4200);}
 function executeJarvisIntent(intent){
+ if(intent==="greeting"){setJarvisState("speaking","NEXUS · READY");return "Hello! Main Nexus hoon. Bataiye, aaj kya karna hai?";}
  if(intent.startsWith("language:")){
   const code=intent.split(":")[1];
   applyJarvisLanguage(code);
