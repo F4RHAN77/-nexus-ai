@@ -646,9 +646,80 @@ body{font-weight:500}
 
 .jarvis-auto-voice{display:inline-flex;align-items:center;gap:7px;font:10px 'JetBrains Mono';letter-spacing:1px;color:#8fffd1;padding:9px 11px;border:1px solid #39ff8850;background:#39ff880b;border-radius:4px}
 .jarvis-auto-voice:before{content:"";width:7px;height:7px;border-radius:50%;background:#39ff88;box-shadow:0 0 10px #39ff88}
+
+/* NEXUS AI voice-first interface: replace the old command dashboard */
+#nexusAssistant{min-height:100vh;max-width:920px;margin:0 auto;padding:18px clamp(14px,3vw,30px) 40px;color:#f3efff;font-family:Inter,system-ui,sans-serif}
+#nexusAssistant .nx-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #a78bfa33;padding:10px 2px 18px}
+#nexusAssistant .nx-brand{display:flex;gap:12px;align-items:center}
+#nexusAssistant .nx-brand-mark{width:42px;height:42px;display:grid;place-items:center;border:1px solid #a78bfa;border-radius:12px;color:#c8b6ff;font-weight:900;font-size:23px;box-shadow:0 0 25px #8b5cf633}
+#nexusAssistant .nx-brand b{display:block;font-size:16px;letter-spacing:2px}
+#nexusAssistant .nx-brand small{display:block;color:#a78bfa;font:9px 'JetBrains Mono';letter-spacing:2px;margin-top:4px}
+#nexusAssistant .nx-live{font:10px 'JetBrains Mono';color:#77e9bd;letter-spacing:1px}
+#nexusAssistant .nx-live i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#55e6a5;box-shadow:0 0 10px #55e6a5;margin-right:6px}
+#nexusAssistant .nx-center{text-align:center;padding:34px 8px 26px}
+#nexusAssistant .nx-reactor{height:205px;width:205px;margin:0 auto 20px;position:relative;display:grid;place-items:center}
+#nexusAssistant .nx-core{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#55418b,#17152e 68%,#080b17);border:1px solid #b9a4ff;box-shadow:0 0 0 8px #8b5cf61a,0 0 42px #8059ff66,inset 0 0 25px #8b5cf688;font-size:36px;font-weight:900;animation:nxCoreBeat 3.5s ease-in-out infinite}
+#nexusAssistant .nx-ring{position:absolute;inset:5px;border:1px solid #9a80ee77;border-radius:50%;transform:scaleY(.48);animation:nxRing 12s linear infinite}
+#nexusAssistant .nx-ring.r2{inset:18px;border-color:#35d8ed88;animation-duration:17s;animation-direction:reverse}
+#nexusAssistant .nx-ring.r3{inset:30px;border-style:dashed;animation-duration:23s}
+#nexusAssistant h1{font-size:clamp(27px,5vw,38px);font-weight:800;letter-spacing:-1px;margin:8px 0}
+#nexusAssistant .nx-sub{color:#a9a2bd;font-size:13px}
+#nexusAssistant .nx-state{font:10px 'JetBrains Mono';letter-spacing:1.2px;color:#9f8bff;margin:18px 0}
+#nexusAssistant .nx-controls{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
+#nexusAssistant .nx-controls span{font:10px 'JetBrains Mono';color:#a99aff}
+#nexusAssistant .nx-controls button,#nxWorkspaceClose{border:1px solid #8e75df;background:#211b3c;color:#f5f0ff;border-radius:8px;padding:11px 17px;font-weight:750;font-size:11px;letter-spacing:1px}
+#nexusAssistant .nx-note{font-size:10px;color:#89839d;line-height:1.6;margin:12px auto;max-width:450px}
+#assistantChatSlot .ai-chat{margin:12px auto 0;max-width:760px;border-color:#9d85ef44;border-radius:14px;background:#0c0b17}
+#assistantChatSlot .ai-chat-head{font-size:11px;color:#c3afff;padding:14px}
+#assistantChatSlot .ai-log{height:260px}
+#assistantChatSlot .ai-msg{font-size:13px;line-height:1.7}
+#assistantChatSlot .ai-compose textarea{font:14px/1.6 Inter,system-ui,sans-serif;min-height:76px}
+#assistantChatSlot .ai-actions .btn{font-weight:750}
+#nxWorkspace{margin:20px auto;max-width:780px}
+#nxWorkspace[hidden]{display:none}
+#nxWorkspace .nx-os-head{display:flex;align-items:center;justify-content:space-between;gap:12px;font:10px 'JetBrains Mono';color:#b5a1ff;letter-spacing:1px;margin-bottom:10px}
+#nxWorkspace .nx-os-screen{min-height:350px;border:1px solid #62b7a477;border-radius:12px;overflow:hidden;position:relative;padding:32px 24px;background:radial-gradient(ellipse at 50% 20%,#183c43,#0b1721 48%,#080b13);text-align:center;box-shadow:0 15px 50px #0008}
+#nxWorkspace .nx-os-screen.ubuntu{background:radial-gradient(ellipse at 50% 20%,#6a2d22,#25131c 50%,#0c0a13);border-color:#f08b5b88}
+#nxWorkspace .nx-os-logo{font-size:clamp(44px,9vw,70px);font-weight:900;letter-spacing:4px;color:#b5ffe6;text-shadow:0 0 25px #4af5bd77;animation:nxLogoGlow 3s ease-in-out infinite}
+#nxWorkspace .nx-os-screen.ubuntu .nx-os-logo{color:#ffb18b;text-shadow:0 0 25px #ff7b4777}
+#nxWorkspace .nx-os-screen h2{font-size:24px;font-weight:850;margin:8px 0}
+#nxWorkspace .nx-os-screen p{font-size:12px;color:#c0c8d3}
+#nxWorkspace .nx-os-dock{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:55px auto 18px}
+#nxWorkspace .nx-os-dock span{padding:12px 14px;border:1px solid #ffffff2b;background:#ffffff0b;border-radius:9px;font:10px 'JetBrains Mono';color:#e9fff8}
+#nxWorkspace .nx-os-disclaimer{font:9px 'JetBrains Mono';color:#a6b2c0;letter-spacing:1px}
+@keyframes nxRing{to{transform:rotate(360deg) scaleY(.48)}}
+@keyframes nxCoreBeat{0%,100%{transform:scale(1)}50%{transform:scale(1.07);box-shadow:0 0 0 11px #8b5cf61c,0 0 55px #8059ff88,inset 0 0 25px #8b5cf688}}
+@keyframes nxLogoGlow{50%{filter:brightness(1.5);transform:translateY(-3px)}}
+@media(max-width:600px){#nexusAssistant .nx-center{padding-top:26px}#nexusAssistant .nx-reactor{transform:scale(.88);margin-bottom:2px}#nxWorkspace .nx-os-screen{min-height:310px;padding:25px 14px}}
+@media(prefers-reduced-motion:reduce){#nexusAssistant .nx-core,#nexusAssistant .nx-ring,#nxWorkspace .nx-os-logo{animation:none}}
 </style>
 </head>
 <body>
+
+<div id="nexusAssistant">
+ <header class="nx-head">
+  <div class="nx-brand"><div class="nx-brand-mark">N</div><div><b>NEXUS AI</b><small>VOICE ASSISTANT</small></div></div>
+  <span class="nx-live"><i></i> READY</span>
+ </header>
+ <section class="nx-center">
+  <div class="nx-reactor" aria-hidden="true"><div class="nx-ring r1"></div><div class="nx-ring r2"></div><div class="nx-ring r3"></div><div class="nx-core">N</div></div>
+  <h1>I'm listening.</h1>
+  <p class="nx-sub">Say “Hello Nexus” or type a message to begin.</p>
+  <div class="nx-state" id="nxVoiceState">VOICE ASSISTANT · STANDBY</div>
+  <div class="nx-controls"><span id="jarvisLanguageLabel">LANGUAGE · AUTO</span><button type="button" id="jarvisMic">ENABLE VOICE</button></div>
+  <div class="nx-note">Microphone access is requested once by your browser. Keep this page open for wake-word listening.</div>
+ </section>
+ <div id="nxWorkspace" hidden>
+  <div class="nx-os-head"><span id="nxOsEyebrow">NEXUS VIRTUAL WORKSPACE</span><button type="button" id="nxWorkspaceClose">BACK TO NEXUS</button></div>
+  <div class="nx-os-screen" id="nxOsScreen">
+   <div class="nx-os-logo" id="nxOsLogo">KALI</div>
+   <h2 id="nxOsTitle">Kali Linux</h2><p id="nxOsDescription">A simulated learning desktop preview. Not a live operating system.</p>
+   <div class="nx-os-dock"><span>APPLICATIONS</span><span>FILES</span><span>TERMINAL</span><span>SETTINGS</span></div>
+   <div class="nx-os-disclaimer">VISUAL PRACTICE PREVIEW · NO REAL OS SESSION CONNECTED</div>
+  </div>
+ </div>
+ <div id="assistantChatSlot"></div>
+</div>
 <div class="shell">
 <header>
  <div class="brand"><div class="mark">N</div><div><h1>NEXUS CYBER</h1><div class="sub">CYBER COMMAND CENTER</div></div></div>
@@ -735,7 +806,23 @@ Type <b>help</b> to see supported commands.
 </div>
 <script>
 
-/* JARVIS core state + optional browser voice */
+/* JARVIS core state
+/* Build the new voice-first shell while preserving existing authenticated AI + safe simulator modules. */
+const nexusShell=document.getElementById("nexusAssistant");
+const legacyShell=document.querySelector("body > .shell");
+const legacyChat=legacyShell?.querySelector(".ai-chat");
+const voiceButton=document.getElementById("jarvisMic");
+const voiceLanguage=document.getElementById("jarvisLanguageLabel");
+const voiceState=document.getElementById("jarvisStateText");
+const voiceStatus=document.getElementById("jarvisState");
+if(legacyChat)document.getElementById("assistantChatSlot").appendChild(legacyChat);
+if(voiceButton)document.querySelector("#nexusAssistant .nx-controls").appendChild(voiceButton);
+if(voiceLanguage)document.querySelector("#nexusAssistant .nx-controls").prepend(voiceLanguage);
+if(voiceState)document.getElementById("nxVoiceState").textContent=voiceState.textContent;
+if(voiceStatus)voiceStatus.style.display="none";
+if(legacyShell)legacyShell.style.display="none";
+document.getElementById("nxWorkspaceClose")?.addEventListener("click",()=>{document.getElementById("nxWorkspace").hidden=true;document.getElementById("nexusAssistant").scrollIntoView({behavior:"smooth"});});
+ + optional browser voice */
 /* Multilingual voice input and language preference */
 const languageNames={en:"English",hi:"Hindi",ur:"Urdu",ar:"Arabic",zh:"Chinese",es:"Spanish",fr:"French",pt:"Portuguese",bn:"Bengali",id:"Indonesian",ru:"Russian",ja:"Japanese"};
 const micButton=document.getElementById("jarvisMic");
