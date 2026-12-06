@@ -764,13 +764,13 @@ function startJarvisWakeListener(){
    if(!e.results[i].isFinal)continue;
    const phrase=(e.results[i][0]?.transcript||"").trim();
    if(!jarvisWaitingForCommand&&/\\bhey\\s+nexus\\b/i.test(phrase)){
-    jarvisWaitingForCommand=true;jarvisWakeActive=false;rec.stop();
+    jarvisWaitingForCommand=true;rec.stop();
     const ask=new SpeechSynthesisUtterance("Yes, I'm listening.");ask.lang=speechLocale();ask.rate=1;ask.onend=()=>captureJarvisCommand();window.speechSynthesis.speak(ask);
    }
   }
  };
  rec.onerror=()=>{jarvisWakeActive=false;jarvisWaitingForCommand=false;setJarvisState("idle","MIC PERMISSION OR VOICE INPUT UNAVAILABLE");};
- rec.onend=()=>{if(jarvisWakeActive&&!jarvisWaitingForCommand){setTimeout(()=>{try{rec.start();}catch(e){}},700);}};
+ rec.onend=()=>{if(jarvisWakeRecognition===rec&&jarvisWakeActive&&!jarvisWaitingForCommand){setTimeout(()=>{if(jarvisWakeRecognition===rec){try{rec.start();}catch(e){}}},700);}};
  try{rec.start();jarvisWakeActive=true;}catch(e){setJarvisState("idle","ALLOW MICROPHONE TO USE HEY NEXUS");}
 }
 function captureJarvisCommand(){
