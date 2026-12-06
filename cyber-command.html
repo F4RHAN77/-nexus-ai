@@ -643,6 +643,9 @@ body{font-weight:500}
 .quick-commands button,.jarvis-tools button,.lang-tools button{font-weight:600}
 .output,.command,.ai-compose textarea{font-weight:500}
 
+
+.jarvis-auto-voice{display:inline-flex;align-items:center;gap:7px;font:10px 'JetBrains Mono';letter-spacing:1px;color:#8fffd1;padding:9px 11px;border:1px solid #39ff8850;background:#39ff880b;border-radius:4px}
+.jarvis-auto-voice:before{content:"";width:7px;height:7px;border-radius:50%;background:#39ff88;box-shadow:0 0 10px #39ff88}
 </style>
 </head>
 <body>
@@ -680,7 +683,7 @@ body{font-weight:500}
   <div class="jarvis-state" id="jarvisState"><i></i><span id="jarvisStateText">WORKSPACE READY · PRACTICE MODE</span></div>
   <div class="lang-tools" id="jarvisLangTools"><span id="jarvisLanguageLabel" aria-live="polite">LANGUAGE · AUTO</span><button type="button" id="jarvisMic">Speak</button></div>
   <div class="language-consent" id="languageConsent" hidden role="dialog" aria-modal="true" aria-labelledby="languageConsentTitle"><div class="language-consent-card"><div class="language-consent-kicker">NEXUS CYBER · LANGUAGE SETUP</div><h3 id="languageConsentTitle">Keep English?</h3><p id="languageConsentText">We detected your preferred language. Choose how NEXUS should talk to you. You can change this later by asking the assistant.</p><div class="language-consent-actions"><button type="button" class="btn" id="keepEnglish">Keep English</button><button type="button" class="btn primary" id="useDetectedLanguage">Use detected language</button></div></div></div>
-  <div class="jarvis-tools"><button type="button" id="jarvisDemo">Run interface check</button><button type="button" id="jarvisVoice">Voice: OFF</button></div>
+  <div class="jarvis-tools"><button type="button" id="jarvisDemo">Run interface check</button><span class="jarvis-auto-voice" aria-label="Automatic voice responses enabled">AUTO VOICE · ACTIVE</span></div>
  </div>
 </section>
 
@@ -762,7 +765,7 @@ micButton?.addEventListener("click",()=>{
 
 const jarvisStage=document.getElementById("jarvisStage");
 const jarvisStateText=document.getElementById("jarvisStateText");
-let jarvisVoiceEnabled=false,jarvisIdleTimer=null;
+let jarvisVoiceEnabled=true,jarvisIdleTimer=null;
 function setJarvisState(state,label){
  if(!jarvisStage)return;
  jarvisStage.dataset.state=state;
@@ -774,15 +777,8 @@ document.getElementById("jarvisDemo")?.addEventListener("click",()=>{
  setJarvisState("thinking","NEURAL CORE · CALIBRATING");
  setTimeout(()=>setJarvisState("speaking","VOICE RESPONSE · ACTIVE"),1000);
 });
-document.getElementById("jarvisVoice")?.addEventListener("click",()=>{
- jarvisVoiceEnabled=!jarvisVoiceEnabled;
- document.getElementById("jarvisVoice").textContent="Voice: "+(jarvisVoiceEnabled?"ON":"OFF");
- if(!("speechSynthesis" in window)){jarvisVoiceEnabled=false;document.getElementById("jarvisVoice").textContent="Voice unavailable";return;}
- if(jarvisVoiceEnabled){setJarvisState("action","VOICE OUTPUT · ENABLED");}
- else{window.speechSynthesis.cancel();setJarvisState("idle","CORE STANDBY · READY");}
-});
 function jarvisSpeak(text){
- if(!jarvisVoiceEnabled||!("speechSynthesis" in window)||!text)return;
+ if(!("speechSynthesis" in window)||!text)return;
  window.speechSynthesis.cancel();
  const utterance=new SpeechSynthesisUtterance(String(text).slice(0,1200));
  utterance.lang=speechLocale();utterance.rate=1;utterance.pitch=0.92;
