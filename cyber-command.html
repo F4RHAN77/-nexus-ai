@@ -763,7 +763,7 @@ function startJarvisWakeListener(){
   for(let i=e.resultIndex;i<e.results.length;i++){
    if(!e.results[i].isFinal)continue;
    const phrase=(e.results[i][0]?.transcript||"").trim();
-   if(!jarvisWaitingForCommand&&/\\bhey\\s+nexus\\b/i.test(phrase)){
+   if(!jarvisWaitingForCommand&&/\bhey\s+nexus\b/i.test(phrase)){
     jarvisWaitingForCommand=true;rec.stop();
     const ask=new SpeechSynthesisUtterance("Yes, I'm listening.");ask.lang=speechLocale();ask.rate=1;ask.onend=()=>captureJarvisCommand();window.speechSynthesis.speak(ask);
    }
