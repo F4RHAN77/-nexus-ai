@@ -697,6 +697,31 @@ body{font-weight:500}
 @media(prefers-reduced-motion:reduce){#nexusAssistant .nx-core,#nexusAssistant .nx-ring,#nxWorkspace .nx-os-logo{animation:none}}
 
 #jarvisMic.voice-active{display:none!important}
+
+/* REAL LINUX WORKSPACE ROADMAP — clearly separated from the local simulator */
+.real-workspaces{max-width:1120px;margin:0 auto 24px}
+.real-workspaces-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.real-workspaces-head h3{font:700 16px 'JetBrains Mono';color:#eafff5;margin:5px 0}
+.real-workspaces-head p{font:11px/1.65 'JetBrains Mono';color:var(--muted);margin:0;max-width:650px}
+.real-workspace-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.real-os-card{position:relative;min-width:0;padding:16px;border:1px solid #00f0b44a;border-radius:8px;background:linear-gradient(145deg,#0a1b20,#071015);box-shadow:0 12px 32px #0005}
+.real-os-top{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+.real-os-logo{width:48px;height:48px;display:grid;place-items:center;flex:0 0 48px;border:1px solid #39ff8870;border-radius:9px;background:#09231f;color:#8bffd0;font:800 11px 'JetBrains Mono';letter-spacing:-.5px}
+.real-os-card.ubuntu .real-os-logo{border-color:#ff9b654d;background:#2a1712;color:#ffb18a}
+.real-os-title{font:700 14px 'JetBrains Mono';color:#f0fff8}
+.real-os-sub{font:9px 'JetBrains Mono';color:var(--muted);margin-top:5px;letter-spacing:.7px}
+.real-os-status{margin-left:auto;align-self:flex-start;padding:6px 8px;border:1px solid #ffbd5a55;border-radius:3px;color:#ffd18a;background:#ffbd5a0c;font:9px 'JetBrains Mono';white-space:nowrap}
+.real-os-features{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.real-os-feature{padding:10px;border:1px solid #ffffff14;border-radius:5px;background:#030c10}
+.real-os-feature b{display:block;font:10px 'JetBrains Mono';color:#baffdf;margin-bottom:5px}
+.real-os-feature span{font:9px/1.5 'JetBrains Mono';color:var(--muted)}
+.real-os-foot{padding-top:10px;border-top:1px solid #00f0b426;font:10px/1.6 'JetBrains Mono';color:#9ab7ae}
+.real-os-foot strong{color:#ffce82}
+.real-os-card button{margin-top:12px;width:100%;padding:10px;border:1px solid #64717a;border-radius:4px;background:#182027;color:#9baab0;font:10px 'JetBrains Mono';cursor:not-allowed}
+.real-os-card button:disabled{opacity:1}
+.real-workspaces-note{margin-top:10px;padding:11px;border-left:2px solid var(--cyan);background:#06171d;color:#9fc8d0;font:10px/1.65 'JetBrains Mono'}
+@media(max-width:650px){.real-workspace-grid{grid-template-columns:1fr}.real-workspaces-head{align-items:flex-start}.real-os-card{padding:13px}}
+
 </style>
 </head>
 <body>
@@ -761,6 +786,28 @@ body{font-weight:500}
   <div class="language-consent" id="languageConsent" hidden role="dialog" aria-modal="true" aria-labelledby="languageConsentTitle"><div class="language-consent-card"><div class="language-consent-kicker">NEXUS CYBER · LANGUAGE SETUP</div><h3 id="languageConsentTitle">Keep English?</h3><p id="languageConsentText">We detected your preferred language. Choose how NEXUS should talk to you. You can change this later by asking the assistant.</p><div class="language-consent-actions"><button type="button" class="btn" id="keepEnglish">Keep English</button><button type="button" class="btn primary" id="useDetectedLanguage">Use detected language</button></div></div></div>
   <div class="jarvis-tools"><button type="button" id="jarvisDemo">Run interface check</button><span class="jarvis-auto-voice" aria-label="Automatic voice responses enabled">AUTO VOICE · ACTIVE</span></div>
  </div>
+</section>
+
+
+<section class="real-workspaces" aria-labelledby="realWorkspaceHeading">
+ <div class="real-workspaces-head">
+  <div><div class="guide-label">REAL CLOUD LINUX · NEXT IMPLEMENTATION PHASE</div><h3 id="realWorkspaceHeading">Your Linux Workspaces</h3><p>Separate Kali and Ubuntu environments are planned. Each will provide a real terminal and a full remote desktop, isolated per signed-in user.</p></div>
+ </div>
+ <div class="real-workspace-grid">
+  <article class="real-os-card kali">
+   <div class="real-os-top"><div class="real-os-logo" aria-label="Kali Linux">KALI</div><div><div class="real-os-title">Kali Linux</div><div class="real-os-sub">SECURITY LEARNING WORKSPACE</div></div><span class="real-os-status">NOT DEPLOYED</span></div>
+   <div class="real-os-features"><div class="real-os-feature"><b>01 · REAL TERMINAL</b><span>Linux shell in an isolated cloud session</span></div><div class="real-os-feature"><b>02 · FULL DESKTOP</b><span>Remote graphical Linux desktop</span></div></div>
+   <div class="real-os-foot"><strong>Provisioning required.</strong> No live Kali machine is connected yet.</div>
+   <button type="button" disabled aria-disabled="true">Real Kali workspace · Not connected</button>
+  </article>
+  <article class="real-os-card ubuntu">
+   <div class="real-os-top"><div class="real-os-logo" aria-label="Ubuntu Linux">UBUNTU</div><div><div class="real-os-title">Ubuntu Linux</div><div class="real-os-sub">GENERAL LINUX WORKSPACE</div></div><span class="real-os-status">NOT DEPLOYED</span></div>
+   <div class="real-os-features"><div class="real-os-feature"><b>01 · REAL TERMINAL</b><span>Independent Ubuntu shell session</span></div><div class="real-os-feature"><b>02 · FULL DESKTOP</b><span>Remote graphical Linux desktop</span></div></div>
+   <div class="real-os-foot"><strong>Provisioning required.</strong> No live Ubuntu machine is connected yet.</div>
+   <button type="button" disabled aria-disabled="true">Real Ubuntu workspace · Not connected</button>
+  </article>
+ </div>
+ <div class="real-workspaces-note">HONEST STATUS: the terminal below is still a local command simulator. These cards are the real-workspace roadmap, not a working remote machine. Start buttons will only be enabled after the isolated Linux service is deployed and security-tested.</div>
 </section>
 
 <div class="guide-label">START HERE · YOUR FIRST 3 STEPS</div>
