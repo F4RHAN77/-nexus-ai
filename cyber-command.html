@@ -692,7 +692,9 @@ body{font-weight:500}
 @keyframes nxLogoGlow{50%{filter:brightness(1.5);transform:translateY(-3px)}}
 @media(max-width:600px){#nexusAssistant .nx-center{padding-top:26px}#nexusAssistant .nx-reactor{transform:scale(.88);margin-bottom:2px}#nxWorkspace .nx-os-screen{min-height:310px;padding:25px 14px}}
 @media(prefers-reduced-motion:reduce){#nexusAssistant .nx-core,#nexusAssistant .nx-ring,#nxWorkspace .nx-os-logo{animation:none}}
-\n#jarvisMic.voice-active{display:none!important}\n</style>
+
+#jarvisMic.voice-active{display:none!important}
+</style>
 </head>
 <body>
 
@@ -850,7 +852,7 @@ function startJarvisWakeListener(){
   for(let i=e.resultIndex;i<e.results.length;i++){
    if(!e.results[i].isFinal)continue;
    const phrase=(e.results[i][0]?.transcript||"").trim();
-   if(!jarvisWaitingForCommand&&/\\b(hey\\s+nexus(\\s+ai)?|hello\\s+nexus(\\s+ai)?|hello)\\b/i.test(phrase)){
+   if(!jarvisWaitingForCommand&&/\b(hey\s+nexus(\s+ai)?|hello\s+nexus(\s+ai)?|hello)\b/i.test(phrase)){
     jarvisWaitingForCommand=true;rec.stop();
     if(/\bhello\b/i.test(phrase)){jarvisWaitingForCommand=false;jarvisSpeak("Hello! Main Nexus hoon. Bataiye, aaj kya karna hai?");return;}
     const ask=new SpeechSynthesisUtterance("Yes, I'm listening.");ask.lang=speechLocale();ask.rate=1;ask.onend=()=>captureJarvisCommand();window.speechSynthesis.speak(ask);
