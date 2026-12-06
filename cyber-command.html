@@ -830,6 +830,7 @@ if(voiceStatus)voiceStatus.style.display="none";
 if(legacyShell)legacyShell.style.display="none";
 document.getElementById("nxWorkspaceClose")?.addEventListener("click",()=>{document.getElementById("nxWorkspace").hidden=true;document.getElementById("nexusAssistant").scrollIntoView({behavior:"smooth"});});
 /* Multilingual voice input and language preference */
+/* Automatic locale and regional voice selection */
 const languageNames={en:"English",hi:"Hindi",ur:"Urdu",ar:"Arabic",zh:"Chinese",es:"Spanish",fr:"French",pt:"Portuguese",bn:"Bengali",id:"Indonesian",ru:"Russian",ja:"Japanese"};
 const micButton=document.getElementById("jarvisMic");
 const languageLabel=document.getElementById("jarvisLanguageLabel");
@@ -837,13 +838,40 @@ const detectedLocale=(navigator.languages?.[0]||navigator.language||"en-US").toL
 const localeParts=detectedLocale.split("-");
 const localeLanguage=localeParts[0];
 const localeRegion=(localeParts[1]||"").toUpperCase();
-const countryLanguage={IN:"hi",PK:"ur",BD:"bn",SA:"ar",AE:"ar",EG:"ar",CN:"zh",TW:"zh",JP:"ja",ID:"id",BR:"pt",PT:"pt",ES:"es",FR:"fr",RU:"ru"};
-const detectedLanguage=languageNames[localeLanguage]?localeLanguage:(countryLanguage[localeRegion]||"en");
-let activeJarvisLanguage="en";
+const timeZone=Intl.DateTimeFormat().resolvedOptions().timeZone||"";
+const zoneCountry={
+ "Asia/Kolkata":"IN","Asia/Calcutta":"IN","Asia/Karachi":"PK","Asia/Dhaka":"BD",
+ "Asia/Riyadh":"SA","Asia/Dubai":"AE","Asia/Kuwait":"KW","Asia/Qatar":"QA",
+ "Africa/Cairo":"EG","Asia/Shanghai":"CN","Asia/Taipei":"TW","Asia/Tokyo":"JP",
+ "Asia/Jakarta":"ID","America/Sao_Paulo":"BR","Europe/Lisbon":"PT","Europe/Madrid":"ES",
+ "Europe/Paris":"FR","Europe/London":"GB","Europe/Berlin":"DE","Europe/Moscow":"RU",
+ "America/New_York":"US","America/Los_Angeles":"US","America/Chicago":"US",
+ "America/Toronto":"CA","Australia/Sydney":"AU"
+};
+const detectedCountry=localeRegion.length===2?localeRegion:(zoneCountry[timeZone]||"");
+const countryLanguage={IN:"hi",PK:"ur",BD:"bn",SA:"ar",AE:"ar",KW:"ar",QA:"ar",EG:"ar",CN:"zh",TW:"zh",JP:"ja",ID:"id",BR:"pt",PT:"pt",ES:"es",FR:"fr",RU:"ru"};
+const detectedLanguage=languageNames[localeLanguage]?localeLanguage:(countryLanguage[detectedCountry]||"en");
+const regionalLocales={en:{IN:"en-IN",GB:"en-GB",US:"en-US",CA:"en-CA",AU:"en-AU"},hi:"hi-IN",ur:"ur-PK",ar:{SA:"ar-SA",AE:"ar-AE",EG:"ar-EG",QA:"ar-QA"},zh:{CN:"zh-CN",TW:"zh-TW"},es:{ES:"es-ES"},fr:{FR:"fr-FR"},pt:{BR:"pt-BR",PT:"pt-PT"},bn:"bn-BD",id:"id-ID",ru:"ru-RU",ja:"ja-JP"};
+let activeJarvisLanguage=detectedLanguage;
+let activeSpeechLocale="";
 function preferredJarvisLanguage(){return activeJarvisLanguage;}
-function applyJarvisLanguage(code){activeJarvisLanguage=languageNames[code]?code:"en";document.documentElement.lang=activeJarvisLanguage;document.documentElement.dir=activeJarvisLanguage==="ar"||activeJarvisLanguage==="ur"?"rtl":"ltr";if(languageLabel)languageLabel.textContent="LANGUAGE · "+languageNames[activeJarvisLanguage].toUpperCase();try{localStorage.setItem("nexus_jarvis_language",activeJarvisLanguage);}catch(e){}}
-function speechLocale(){const code=preferredJarvisLanguage();const locales={en:"en-US",hi:"hi-IN",ur:"ur-PK",ar:"ar-SA",zh:"zh-CN",es:"es-ES",fr:"fr-FR",pt:"pt-BR",bn:"bn-BD",id:"id-ID",ru:"ru-RU",ja:"ja-JP"};return locales[code]||navigator.language||"en-US";}
-function setupJarvisLanguage(){let saved=null;try{saved=localStorage.getItem("nexus_jarvis_language");}catch(e){}if(saved&&languageNames[saved]){applyJarvisLanguage(saved);return;}if(detectedLanguage==="en"){applyJarvisLanguage("en");return;}const dialog=document.getElementById("languageConsent");const title=document.getElementById("languageConsentTitle");const copy=document.getElementById("languageConsentText");if(title)title.textContent="Keep English?";if(copy)copy.textContent="NEXUS detected "+languageNames[detectedLanguage]+" from your device's language and region settings. Would you like to keep English, or use "+languageNames[detectedLanguage]+"?";if(dialog)dialog.hidden=false;document.getElementById("keepEnglish")?.addEventListener("click",()=>{applyJarvisLanguage("en");dialog.hidden=true;});document.getElementById("useDetectedLanguage")?.addEventListener("click",()=>{applyJarvisLanguage(detectedLanguage);dialog.hidden=true;});}
+function applyJarvisLanguage(code){
+ activeJarvisLanguage=languageNames[code]?code:detectedLanguage;
+ const regional=regionalLocales[activeJarvisLanguage];
+ activeSpeechLocale=typeof regional==="string"?regional:(regional?.[detectedCountry]||regional?.[localeRegion]||"");
+ if(!activeSpeechLocale)activeSpeechLocale=localeLanguage===activeJarvisLanguage&&detectedLocale.includes("-")?detectedLocale:({en:"en-GB",hi:"hi-IN",ur:"ur-PK",ar:"ar-SA",zh:"zh-CN",es:"es-ES",fr:"fr-FR",pt:"pt-PT",bn:"bn-BD",id:"id-ID",ru:"ru-RU",ja:"ja-JP"}[activeJarvisLanguage]||"en-GB");
+ document.documentElement.lang=activeJarvisLanguage;
+ document.documentElement.dir=activeJarvisLanguage==="ar"||activeJarvisLanguage==="ur"?"rtl":"ltr";
+ if(languageLabel)languageLabel.textContent="AUTO LANGUAGE · "+languageNames[activeJarvisLanguage].toUpperCase();
+ try{localStorage.setItem("nexus_jarvis_language",activeJarvisLanguage);}catch(e){}
+}
+function speechLocale(){return activeSpeechLocale||detectedLocale||"en-GB";}
+function setupJarvisLanguage(){
+ let saved=null;try{saved=localStorage.getItem("nexus_jarvis_language");}catch(e){}
+ // Existing explicit language choice is respected; otherwise use this device's locale/region automatically.
+ applyJarvisLanguage(saved&&languageNames[saved]?saved:detectedLanguage);
+ const dialog=document.getElementById("languageConsent");if(dialog)dialog.hidden=true;
+}
 setupJarvisLanguage();
 let jarvisWakeRecognition=null,jarvisWakeActive=false,jarvisWaitingForCommand=false;
 function startJarvisWakeListener(){
@@ -862,7 +890,7 @@ function startJarvisWakeListener(){
     if(command.length>1){
      const field=document.getElementById("aiInput");field.value=command;jarvisWaitingForCommand=false;document.getElementById("aiForm").requestSubmit();return;
     }
-    const ask=new SpeechSynthesisUtterance("Yes. I'm listening.");ask.lang=speechLocale();ask.rate=0.88;ask.pitch=0.45;
+    const ask=new SpeechSynthesisUtterance("Yes. I'm listening.");ask.lang=speechLocale();ask.rate=0.96;ask.pitch=1;
     ask.voice=preferredJarvisVoice();ask.onend=()=>captureJarvisCommand();window.speechSynthesis.speak(ask);
    }
   }
@@ -906,16 +934,18 @@ function preferredJarvisVoice(){
  const voices=window.speechSynthesis?.getVoices?.()||[];
  const locale=speechLocale().toLowerCase();
  const lang=locale.split("-")[0];
- const matching=voices.filter(v=>String(v.lang||"").toLowerCase().startsWith(lang));
- const pool=matching.length?matching:voices;
- const maleHints=/\b(male|david|mark|guy|daniel|alex|james|george|richard|thomas|aaron|madhur|hemant|ravi|arjun|prabhat)\b/i;
- return pool.find(v=>maleHints.test(v.name||""))||pool.find(v=>/google|microsoft/i.test(v.name||""))||pool[0]||null;
+ const exact=voices.filter(v=>String(v.lang||"").toLowerCase()===locale);
+ const matching=voices.filter(v=>String(v.lang||"").toLowerCase().startsWith(lang+"-"));
+ // Prefer the exact regional voice; do not force a US voice or a gender stereotype.
+ return exact.find(v=>/natural|online|neural/i.test(v.name||""))||exact[0]||
+        matching.find(v=>/natural|online|neural/i.test(v.name||""))||matching[0]||
+        voices.find(v=>String(v.lang||"").toLowerCase().startsWith("en-"))||null;
 }
 function jarvisSpeak(text){
  if(!("speechSynthesis" in window)||!text)return;
  window.speechSynthesis.cancel();
  const utterance=new SpeechSynthesisUtterance(String(text).slice(0,1200));
- utterance.lang=speechLocale();utterance.voice=preferredJarvisVoice();utterance.rate=0.86;utterance.pitch=0.42;utterance.volume=1;
+ utterance.lang=speechLocale();utterance.voice=preferredJarvisVoice();utterance.rate=0.96;utterance.pitch=1;utterance.volume=1;
  utterance.onstart=()=>setJarvisState("speaking","JARVIS SPEAKING · LIVE");
  utterance.onend=()=>{setJarvisState("idle","CORE STANDBY · READY");if(jarvisWakeActive&&!jarvisWaitingForCommand)startJarvisWakeListener();};
  window.speechSynthesis.speak(utterance);
