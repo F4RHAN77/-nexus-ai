@@ -658,6 +658,9 @@ body{font-weight:500}
 #nexusAssistant .nx-live i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#55e6a5;box-shadow:0 0 10px #55e6a5;margin-right:6px}
 #nexusAssistant .nx-center{text-align:center;padding:34px 8px 26px}
 #nexusAssistant .nx-reactor{height:205px;width:205px;margin:0 auto 20px;position:relative;display:grid;place-items:center}
+#nexusAssistant .nx-reactor[data-state="listening"] .nx-core{box-shadow:0 0 0 10px #22c55e22,0 0 48px #22c55e99,inset 0 0 28px #22c55e88}
+#nexusAssistant .nx-reactor[data-state="speaking"] .nx-core{box-shadow:0 0 0 10px #22d3ee22,0 0 48px #22d3ee99,inset 0 0 28px #22d3ee88}
+#nexusAssistant .nx-reactor[data-state="thinking"] .nx-core{animation:nxCoreBeat .8s ease-in-out infinite}
 #nexusAssistant .nx-core{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#55418b,#17152e 68%,#080b17);border:1px solid #b9a4ff;box-shadow:0 0 0 8px #8b5cf61a,0 0 42px #8059ff66,inset 0 0 25px #8b5cf688;font-size:36px;font-weight:900;animation:nxCoreBeat 3.5s ease-in-out infinite}
 #nexusAssistant .nx-ring{position:absolute;inset:5px;border:1px solid #9a80ee77;border-radius:50%;transform:scaleY(.48);animation:nxRing 12s linear infinite}
 #nexusAssistant .nx-ring.r2{inset:18px;border-color:#35d8ed88;animation-duration:17s;animation-direction:reverse}
@@ -818,6 +821,7 @@ const voiceLanguage=document.getElementById("jarvisLanguageLabel");
 const voiceState=document.getElementById("jarvisStateText");
 const voiceStatus=document.getElementById("jarvisState");
 if(legacyChat)document.getElementById("assistantChatSlot").appendChild(legacyChat);
+ const languageConsentPanel=document.getElementById("languageConsent");if(languageConsentPanel)document.body.appendChild(languageConsentPanel);
 if(voiceButton)document.querySelector("#nexusAssistant .nx-controls").appendChild(voiceButton);
  document.querySelector(".lang-tools")?.remove();
 if(voiceLanguage)document.querySelector("#nexusAssistant .nx-controls").prepend(voiceLanguage);
