@@ -856,10 +856,14 @@ function startJarvisWakeListener(){
   for(let i=e.resultIndex;i<e.results.length;i++){
    if(!e.results[i].isFinal)continue;
    const phrase=(e.results[i][0]?.transcript||"").trim();
-   if(!jarvisWaitingForCommand&&/\b(hey\s+nexus(\s+ai)?|hello\s+nexus(\s+ai)?|hello)\b/i.test(phrase)){
+   if(!jarvisWaitingForCommand&&/\b(hey\s+nexus(\s+ai)?|hello\s+nexus(\s+ai)?)\b/i.test(phrase)){
     jarvisWaitingForCommand=true;rec.stop();
-    if(/\bhello\b/i.test(phrase)){jarvisWaitingForCommand=false;jarvisSpeak("Hello! Main Nexus hoon. Bataiye, aaj kya karna hai?");return;}
-    const ask=new SpeechSynthesisUtterance("Yes, I'm listening.");ask.lang=speechLocale();ask.rate=1;ask.onend=()=>captureJarvisCommand();window.speechSynthesis.speak(ask);
+    const command=phrase.replace(/^.*?\b(?:hey\s+nexus(?:\s+ai)?|hello\s+nexus(?:\s+ai)?)\b/i,"").trim();
+    if(command.length>1){
+     const field=document.getElementById("aiInput");field.value=command;jarvisWaitingForCommand=false;document.getElementById("aiForm").requestSubmit();return;
+    }
+    const ask=new SpeechSynthesisUtterance("Yes. I'm listening.");ask.lang=speechLocale();ask.rate=0.88;ask.pitch=0.45;
+    ask.voice=preferredJarvisVoice();ask.onend=()=>captureJarvisCommand();window.speechSynthesis.speak(ask);
    }
   }
  };
@@ -898,11 +902,20 @@ document.getElementById("jarvisDemo")?.addEventListener("click",()=>{
  setJarvisState("thinking","NEURAL CORE · CALIBRATING");
  setTimeout(()=>setJarvisState("speaking","VOICE RESPONSE · ACTIVE"),1000);
 });
+function preferredJarvisVoice(){
+ const voices=window.speechSynthesis?.getVoices?.()||[];
+ const locale=speechLocale().toLowerCase();
+ const lang=locale.split("-")[0];
+ const matching=voices.filter(v=>String(v.lang||"").toLowerCase().startsWith(lang));
+ const pool=matching.length?matching:voices;
+ const maleHints=/\b(male|david|mark|guy|daniel|alex|james|george|richard|thomas|aaron|madhur|hemant|ravi|arjun|prabhat)\b/i;
+ return pool.find(v=>maleHints.test(v.name||""))||pool.find(v=>/google|microsoft/i.test(v.name||""))||pool[0]||null;
+}
 function jarvisSpeak(text){
  if(!("speechSynthesis" in window)||!text)return;
  window.speechSynthesis.cancel();
  const utterance=new SpeechSynthesisUtterance(String(text).slice(0,1200));
- utterance.lang=speechLocale();utterance.rate=0.94;utterance.pitch=0.68;
+ utterance.lang=speechLocale();utterance.voice=preferredJarvisVoice();utterance.rate=0.86;utterance.pitch=0.42;utterance.volume=1;
  utterance.onstart=()=>setJarvisState("speaking","JARVIS SPEAKING · LIVE");
  utterance.onend=()=>{setJarvisState("idle","CORE STANDBY · READY");if(jarvisWakeActive&&!jarvisWaitingForCommand)startJarvisWakeListener();};
  window.speechSynthesis.speak(utterance);
@@ -966,7 +979,7 @@ function normalizeJarvisText(value){return String(value||"").toLowerCase().norma
 function detectJarvisIntent(raw){
  const t=normalizeJarvisText(raw);
  const has=(arr)=>arr.some(x=>t.includes(x));
- if(has(["hello","hello nexus","hello nexus ai","hi nexus","hey nexus","salaam nexus","namaste nexus"]))return "greeting";
+ if(/^(hello|hi|hey|salaam|namaste)( nexus( ai)?)?$/.test(t))return "greeting";
  if(has(["normal mode","normal ho jao","normal kar do","default mode","back to normal","обычный режим","الوضع العادي","الوضع الطبيعي","सामान्य मोड","नॉर्मल कर दो","normal karo","pehle jaisa kar do","restore original look"]))return "normal";
  if(has(["hacker mood","hacker mode","cyberpunk mode","hacker look","hacker jaisa","hacker wala look","dark hacker","هاكر مود","وضع الهاكر","هاكر जैसा","ہیکر موڈ","make it look cyber","cyber theme"]))return "hacker";
  if(has(["malware lab","malware analysis","virus analysis lab","malware sandbox","تحليل البرمجيات الخبيثة","مختبر البرمجيات الخبيثة","मैलवेयर लैब","मालवेयर लैब","malware ka study","virus ko analyze"]))return "malware";
