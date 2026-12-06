@@ -612,3 +612,9 @@ body{background:radial-gradient(ellipse at 52% 22%,rgba(67,45,164,.22),transpare
 }
 @media(max-height:720px) and (max-width:700px){.classic-orb-stage{height:155px}.classic-bento .nexus-card{min-height:106px}}
 @media(prefers-reduced-motion:reduce){.classic-orb,.classic-orbit,.classic-orb:before,.classic-orb:after,.classic-orb-spark{animation:none!important}}
+
+
+/* Smooth NEXUS streaming replies: keep the live cursor crisp without repaint flicker. */
+.message-text.streaming{contain:layout style;}
+.message-text.streaming:after{width:6px;margin-left:5px;border-radius:2px;box-shadow:0 0 9px rgba(142,231,237,.55);animation:nexusBlink 1s steps(2,start) infinite}
+@media(prefers-reduced-motion:reduce){.message-text.streaming:after{animation:none;opacity:1}}
