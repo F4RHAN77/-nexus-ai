@@ -102,3 +102,21 @@ Last audited: 2026-12-03
 8. A true over-the-air web update mechanism is not configured. Bundled frontend changes require a new APK build/install; Worker-side changes require Worker deployment.
 
 Do not mark the project production-ready until the remaining authentication, API, APK, and sandbox checks are completed.
+
+
+## Update — 2026-12-07
+
+### Completed in GitHub
+- Merged PR #22 (commit `497fe13d94b08261f2e9e2b83f9218a80a3114bb`).
+- Updated the service-worker app shell to cache `styles.css`, the versioned `app.js`, `cyber-command.html`, and `video-studio.html` in addition to the existing shell files.
+- Updated cache lookups to ignore query strings for versioned static assets.
+- Successful navigations are now cached under their own URL; offline navigation tries the matching cached page before falling back to the home page.
+- Updated the home headline to “Your AI Co-Pilot. Engineered for Edge.”
+
+### Still pending / not verified
+- The GitHub connector did not return a workflow run for the merge commit, so the latest Pages deployment is not yet independently confirmed.
+- Cloudflare Worker deployment and live authenticated AI/image-search tests remain pending. The Worker source in GitHub is not proof of the deployed Worker version.
+- Real signup/OTP/login/recovery tests and two-account chat-isolation tests still require a real test inbox and separate test accounts.
+- Mobile/desktop browser testing and offline behavior testing on a real device remain pending. The app shell can be cached, but AI/authentication and third-party CDN-dependent features still need connectivity.
+- Draft PR #2 remains open and unmerged. It depends on a Cloudflare Queue, additional Supabase schema, and a private service-role secret; it needs a separate security/configuration review before any merge.
+- A real isolated Kali/Ubuntu host and production Android signing key are still not configured. The current practice terminal remains a simulator.
