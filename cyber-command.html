@@ -558,6 +558,42 @@ footer{font:10px/1.7 Inter,system-ui,sans-serif!important;color:#7d879f!importan
 }
 @media(prefers-reduced-motion:reduce){.jarvis-holo:after,.jarvis-orbit,.jarvis-stage .jarvis-hud-core,.jarvis-stage .jarvis-hud-core:before{animation:none!important}}
 
+
+/* NEXUS CYBER MOTION PASS — lightweight, GPU-friendly */
+@keyframes nxCoreFloat{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(0,-7px,0) scale(1.035)}}
+@keyframes nxRingSpin{to{transform:rotate(360deg)}}
+@keyframes nxRingReverse{to{transform:rotate(-360deg)}}
+@keyframes nxAuraPulse{0%,100%{opacity:.48;transform:scale(.92)}50%{opacity:.95;transform:scale(1.12)}}
+@keyframes nxOrbitGlow{0%,100%{opacity:.48}50%{opacity:1}}
+@keyframes nxGridDrift{0%{background-position:0 0,0 0}100%{background-position:44px 44px,-44px -44px}}
+@keyframes nxCardRise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes nxStatusPulse{0%,100%{opacity:1;box-shadow:0 0 0 0 #76dfbd33}50%{opacity:.62;box-shadow:0 0 0 6px #76dfbd00}}
+body:before{animation:nxGridDrift 28s linear infinite!important;will-change:background-position}
+.jarvis-visual{filter:drop-shadow(0 0 22px #7860d522)!important}
+.jarvis-holo{animation:nxCoreFloat 6s ease-in-out infinite!important;transform-origin:50% 50%}
+.jarvis-holo:before{animation:nxAuraPulse 4.5s ease-in-out infinite!important}
+.jarvis-holo:after{animation:nxRingSpin 24s linear infinite!important}
+.jarvis-orbit{animation:nxRingSpin 18s linear infinite!important;will-change:transform}
+.jarvis-orbit.two{animation:nxRingReverse 25s linear infinite!important}
+.jarvis-orbit.three{animation:nxRingSpin 34s linear infinite!important}
+.jarvis-hud-core{animation:nxCoreFloat 4.8s ease-in-out infinite!important;will-change:transform}
+.jarvis-hud-core:before{animation:nxRingSpin 7s linear infinite!important}
+.jarvis-hud-core:after{animation:nxRingReverse 5s linear infinite!important}
+.jarvis-hud-tick{animation:nxOrbitGlow 2.4s ease-in-out infinite!important}
+.jarvis-hud-tick.b{animation-delay:.6s!important}.jarvis-hud-tick.c{animation-delay:1.2s!important}.jarvis-hud-tick.d{animation-delay:1.8s!important}
+.jarvis-hud-mark{text-shadow:0 0 10px #b9a8ff66,0 0 26px #8b7be955!important;animation:nxOrbitGlow 3.5s ease-in-out infinite!important}
+.dot,.jarvis-state i{animation:nxStatusPulse 2.2s ease-in-out infinite!important}
+.panel,.guide-step,.ai-chat{animation:nxCardRise .65s ease both}
+.mode{transition:transform .22s ease,border-color .22s ease,background .22s ease!important}
+.mode:hover{transform:translateY(-3px)!important}
+.btn,.quick-commands button,.jarvis-tools button,.lang-tools button{transition:transform .18s ease,border-color .18s ease,background .18s ease!important}
+.btn:active,.quick-commands button:active,.jarvis-tools button:active,.lang-tools button:active{transform:scale(.97)!important}
+@media(max-width:700px){body:before{animation-duration:42s!important}.jarvis-holo{animation-duration:7s!important}.panel,.guide-step,.ai-chat{animation-duration:.45s}}
+@media(prefers-reduced-motion:reduce){
+ body:before,.jarvis-holo,.jarvis-holo:before,.jarvis-holo:after,.jarvis-orbit,.jarvis-hud-core,.jarvis-hud-core:before,.jarvis-hud-core:after,.jarvis-hud-tick,.jarvis-hud-mark,.dot,.jarvis-state i,.panel,.guide-step,.ai-chat{animation:none!important}
+ .mode,.btn,.quick-commands button,.jarvis-tools button,.lang-tools button{transition:none!important}
+}
+
 </style>
 </head>
 <body>
