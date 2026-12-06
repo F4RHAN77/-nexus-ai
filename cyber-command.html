@@ -632,6 +632,17 @@ body:before{animation:nxGridDrift 28s linear infinite!important;will-change:back
 .cyber-console.motion-enabled .console-divider{background-size:200% 100%;animation:nxDividerSweep 2.1s linear infinite!important}
 .cyber-console.motion-disabled *,.cyber-console.motion-disabled *:before,.cyber-console.motion-disabled *:after{animation:none!important;transition:none!important}
 @media(max-width:700px){.cyber-console.motion-enabled .console-visual{animation-duration:4.2s!important}.cyber-console.motion-enabled .console-visual:after{animation-duration:3.2s!important}}
+
+/* Typography clarity: slightly stronger text without making the interface heavy */
+body{font-weight:500}
+.hero p,.guide-step span,.mode span,.notice,.realbox p,.metric,.ai-msg,
+.language-consent-card p{font-weight:500}
+.panel-title,.guide-step b,.mode strong,.realbox strong,
+.jarvis-copy h3,.jarvis-kicker,.eyebrow{font-weight:700}
+.sub,.status,.termbar,.prompt-label,.btn,.select,
+.quick-commands button,.jarvis-tools button,.lang-tools button{font-weight:600}
+.output,.command,.ai-compose textarea{font-weight:500}
+
 </style>
 </head>
 <body>
