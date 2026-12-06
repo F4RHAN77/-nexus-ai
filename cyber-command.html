@@ -692,7 +692,7 @@ body{font-weight:500}
 @keyframes nxLogoGlow{50%{filter:brightness(1.5);transform:translateY(-3px)}}
 @media(max-width:600px){#nexusAssistant .nx-center{padding-top:26px}#nexusAssistant .nx-reactor{transform:scale(.88);margin-bottom:2px}#nxWorkspace .nx-os-screen{min-height:310px;padding:25px 14px}}
 @media(prefers-reduced-motion:reduce){#nexusAssistant .nx-core,#nexusAssistant .nx-ring,#nxWorkspace .nx-os-logo{animation:none}}
-</style>
+\n#jarvisMic.voice-active{display:none!important}\n</style>
 </head>
 <body>
 
@@ -845,7 +845,7 @@ function startJarvisWakeListener(){
  if(!Recognition){setJarvisState("idle","WAKE WORD NOT SUPPORTED · USE TEXT CHAT");return;}
  if(jarvisWakeRecognition){try{jarvisWakeRecognition.stop();}catch(e){}}
  const rec=new Recognition();jarvisWakeRecognition=rec;rec.lang=speechLocale();rec.continuous=true;rec.interimResults=false;rec.maxAlternatives=1;
- rec.onstart=()=>setJarvisState("listening","WAKE WORD ACTIVE · SAY HEY NEXUS");
+ rec.onstart=()=>{setJarvisState("listening","WAKE WORD ACTIVE · SAY HEY NEXUS");const b=document.getElementById("jarvisMic");if(b){b.textContent="VOICE ACTIVE";b.disabled=true;b.setAttribute("aria-label","Voice assistant is active");b.classList.add("voice-active");}};
  rec.onresult=e=>{
   for(let i=e.resultIndex;i<e.results.length;i++){
    if(!e.results[i].isFinal)continue;
