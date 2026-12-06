@@ -403,6 +403,39 @@ footer{color:#777d9d;border-top:1px solid rgba(0,243,255,.16);margin-top:20px}
 @media(max-width:380px){.status{display:none}.jarvis-visual{height:215px}.jarvis-holo{transform:scale(.88)}.hero h2{font-size:25px}}
 @media(prefers-reduced-motion:reduce){body:after,.jarvis-holo:before,.jarvis-holo:after,.jarvis-orbit,.jarvis-hud-core,.world-globe{animation:none!important}}
 
+
+/* NEXUS CYBER redesign: restrained operator-console UI, no cartoon / hologram art */
+.cyber-console{display:grid!important;grid-template-columns:minmax(260px,.9fr) minmax(0,1.1fr)!important;gap:clamp(20px,4vw,42px)!important;align-items:center!important;max-width:1000px!important;padding:clamp(18px,3vw,30px)!important;border:1px solid rgba(167,139,250,.28)!important;border-radius:14px!important;background:linear-gradient(135deg,rgba(15,13,31,.98),rgba(7,10,20,.98) 68%,rgba(17,10,32,.98))!important;box-shadow:0 18px 55px #0008,inset 0 1px #ffffff0b!important;overflow:hidden}
+.cyber-console:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 0 49.8%,rgba(167,139,250,.045) 50%,transparent 50.2%);opacity:.8}
+.console-visual{position:relative;z-index:1;min-width:0;padding:14px;border:1px solid rgba(167,139,250,.3);border-radius:10px;background:linear-gradient(160deg,#090b16,#111022);box-shadow:0 12px 32px #0007}
+.console-topline,.console-bottomline{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#9691ad;font:9px 'JetBrains Mono';letter-spacing:1px}
+.console-live{color:#b6a1ff}.console-live i{display:inline-block;width:6px;height:6px;margin-right:5px;border-radius:50%;background:#a78bfa;box-shadow:0 0 9px #a78bfa}
+.console-screen{margin:14px 0;padding:clamp(16px,3vw,24px);border:1px solid #a78bfa28;border-radius:7px;background:radial-gradient(ellipse at 50% 0%,#54359a24,transparent 65%),#070812}
+.console-mark{font:800 clamp(34px,6vw,52px)/1 'JetBrains Mono';letter-spacing:-5px;color:#f4f0ff;text-align:center;text-shadow:0 0 24px #8b5cf644}
+.console-mark span{color:#a78bfa}
+.console-screen-title{text-align:center;margin-top:12px;color:#eee9ff;font:700 11px 'JetBrains Mono';letter-spacing:2px}
+.console-screen-sub{text-align:center;margin-top:6px;color:#89839f;font:9px 'JetBrains Mono';letter-spacing:1.5px}
+.console-divider{height:1px;background:linear-gradient(90deg,transparent,#a78bfa55,transparent);margin:18px 0 10px}
+.console-readout{display:flex;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid #ffffff0c;font:9px 'JetBrains Mono'}
+.console-readout span{color:#817b97}.console-readout b{color:#d8d1ed;font-weight:600;text-align:right}.console-readout .console-safe{color:#c5a7ff}
+.console-bottomline{color:#756f8a}
+.cyber-console .jarvis-copy{min-width:0;text-align:left}
+.cyber-console .jarvis-kicker{color:#b99aff;font-size:9px;letter-spacing:1.5px}
+.cyber-console .jarvis-copy h3{font:700 clamp(21px,3vw,29px)/1.25 'JetBrains Mono';letter-spacing:-.7px;color:#f5f1ff;text-shadow:none;margin:12px 0}
+.cyber-console .jarvis-copy p{font:11px/1.8 Inter,system-ui,sans-serif;color:#a7a1b9;max-width:500px}
+.console-status-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0}
+.console-status-grid>div{min-width:0;padding:10px;border:1px solid #a78bfa24;border-radius:7px;background:#a78bfa09}
+.console-status-grid span,.console-status-grid b{display:block;font-family:'JetBrains Mono';font-size:8px;line-height:1.5;overflow-wrap:anywhere}
+.console-status-grid span{color:#8c85a2;margin-bottom:5px}.console-status-grid b{color:#d9caff;font-weight:600}
+.cyber-console .jarvis-state{font:9px 'JetBrains Mono';color:#c2a9ff;letter-spacing:.4px}
+.cyber-console .jarvis-state i{width:7px;height:7px;border-radius:50%;background:#b48aff;box-shadow:0 0 10px #a78bfa}
+.cyber-console .jarvis-tools button,.cyber-console .lang-tools button{border:1px solid #a78bfa55;background:#171129;color:#e8ddff;border-radius:6px;padding:9px 11px;font:10px 'JetBrains Mono'}
+.cyber-console .jarvis-tools button:hover,.cyber-console .lang-tools button:hover{border-color:#d2baff;background:#21173a}
+.cyber-console[data-state="thinking"] .console-screen{border-color:#b48aff88;box-shadow:0 0 22px #a78bfa18}
+.cyber-console[data-state="speaking"] .console-screen{border-color:#c6a4ff88}
+@media(max-width:700px){.cyber-console{grid-template-columns:minmax(0,1fr)!important;gap:18px!important;padding:14px!important}.console-visual{max-width:100%}.console-status-grid{grid-template-columns:1fr}.console-status-grid>div{display:flex;justify-content:space-between;gap:8px}.console-status-grid span{margin:0}.cyber-console .jarvis-copy{text-align:left}.cyber-console .jarvis-tools{justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){.cyber-console *{animation:none!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -414,32 +447,34 @@ footer{color:#777d9d;border-top:1px solid rgba(0,243,255,.16);margin-top:20px}
 <section class="hero"><div class="eyebrow">SECURE LEARNING ENVIRONMENT / 01</div><h2>Think. Learn. <span style="color:var(--purple)">Defend.</span></h2><p>Learn cybersecurity step by step. Start with the safe practice terminal, choose your learning level, or ask NEXUS Cyber AI for help. The terminal is simulated; real Kali and Ubuntu sessions are not connected yet.</p></section>
 
 
-<section class="jarvis-stage" id="jarvisStage" data-state="idle" aria-label="NEXUS JARVIS animated assistant">
- <div class="jarvis-visual" aria-hidden="true"><div class="jarvis-holo"><div class="jarvis-orbit"></div><div class="jarvis-orbit two"></div><div class="jarvis-orbit three"></div><span class="jarvis-hud-tick a"></span><span class="jarvis-hud-tick b"></span><span class="jarvis-hud-tick c"></span><span class="jarvis-hud-tick d"></span><div class="jarvis-hud-core"><svg class="world-hand-art" viewBox="0 0 320 320" role="img" aria-label="A glowing world globe resting in an elegant robotic hand">
- <defs>
-  <radialGradient id="wg" cx="35%" cy="28%"><stop stop-color="#e7fdff"/><stop offset=".22" stop-color="#74eaff"/><stop offset=".62" stop-color="#2878e8"/><stop offset="1" stop-color="#11134e"/></radialGradient>
-  <linearGradient id="land" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b9ffed"/><stop offset="1" stop-color="#53d6c6"/></linearGradient>
-  <linearGradient id="hand" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4d7ff"/><stop offset=".35" stop-color="#a86bff"/><stop offset=".7" stop-color="#4359c9"/><stop offset="1" stop-color="#151b55"/></linearGradient>
-  <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-  <clipPath id="globeClip"><circle cx="160" cy="119" r="76"/></clipPath>
- </defs>
- <g class="world-globe"> <circle cx="160" cy="119" r="91" fill="#7c3cff" opacity=".13" filter="url(#glow)"/>
- <circle cx="160" cy="119" r="78" fill="url(#wg)" stroke="#a8f8ff" stroke-width="3" filter="url(#glow)"/>
- <g clip-path="url(#globeClip)" fill="none" stroke="#9df8ff" opacity=".34"><ellipse cx="160" cy="119" rx="34" ry="76"/><ellipse cx="160" cy="119" rx="62" ry="76"/><path d="M82 119h156M94 83q66 24 132 0M94 155q66-24 132 0"/></g>
- <g clip-path="url(#globeClip)" fill="url(#land)" stroke="#c4fff1" stroke-width="1.2">
-  <path d="M116 70l16-9 14 5 8 13-9 8-2 14-12 7-8-12-12-4-5-12z"/>
-  <path d="M148 112l15 2 11 13-5 17-9 11-4 22-12-9-5-21-8-14z"/>
-  <path d="M180 72l18-8 22 8 10 14-8 11-16-4-8 13-13-7-8-12z"/>
-  <path d="M196 125l20-7 16 11-4 18-18 13-13-8-8-15z"/>
- </g>
-</g>
- <path d="M45 238c18-17 35-28 53-32 16-4 26 3 39 12l23 16c10 7 21 8 32 2l34-18c11-6 24-4 31 5 6 8 3 18-6 24l-46 30c-17 11-35 15-55 13l-44-5c-19-2-36 2-52 11l-24-30z" fill="url(#hand)" stroke="#c6b5ff" stroke-width="3" stroke-linejoin="round" filter="url(#glow)"/>
- <path d="M53 235c-10-13-21-29-25-43-3-11 3-19 13-19 8 0 14 8 20 18l23 34M75 223c-9-20-17-40-18-53-1-10 5-17 14-16 8 1 12 9 16 19l18 45M101 218c-5-22-8-43-5-55 2-9 10-13 18-9 7 4 8 13 9 23l9 44M222 218c10-18 20-37 31-48 8-8 18-7 23 1 4 8 0 16-7 25l-26 34" fill="none" stroke="url(#hand)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
- <path d="M45 237l25 18m14-32 23 13m12-18 23 14m80-13 19 13" stroke="#c7f8ff" stroke-width="2" opacity=".75" fill="none"/>
- <path d="M160 204v15m-9-8h18" stroke="#e9d5ff" stroke-width="2" opacity=".8"/>
- <circle cx="160" cy="119" r="88" fill="none" stroke="#dc8cff" stroke-width="1.5" stroke-dasharray="3 8" opacity=".85"/>
-</svg></div><div class="jarvis-hud-caption">WORLD IN YOUR HAND</div></div></div></div>
- <div class="jarvis-copy"><div class="jarvis-kicker">HOLOGRAPHIC INTELLIGENCE CORE / J.A.R.V.I.S.</div><h3>NEXUS JARVIS</h3><p>Your cyber learning co-pilot. The core reacts while the assistant is thinking, responding, or preparing a workspace. Voice output can be enabled when your device supports it.</p><div class="jarvis-state" id="jarvisState"><i></i><span id="jarvisStateText">CORE STANDBY · READY</span></div><div class="lang-tools" id="jarvisLangTools"><span id="jarvisLanguageLabel" aria-live="polite">LANGUAGE · AUTO</span><button type="button" id="jarvisMic">🎙 Speak</button></div><div class="language-consent" id="languageConsent" hidden role="dialog" aria-modal="true" aria-labelledby="languageConsentTitle"><div class="language-consent-card"><div class="language-consent-kicker">NEXUS JARVIS · LANGUAGE SETUP</div><h3 id="languageConsentTitle">Keep English?</h3><p id="languageConsentText">We detected your preferred language. Choose how JARVIS should talk to you. You can change this later by asking JARVIS.</p><div class="language-consent-actions"><button type="button" class="btn" id="keepEnglish">Keep English</button><button type="button" class="btn primary" id="useDetectedLanguage">Use detected language</button></div></div></div><div class="jarvis-tools"><button type="button" id="jarvisDemo">▶ Test animation</button><button type="button" id="jarvisVoice">Voice: OFF</button></div></div>
+<section class="jarvis-stage cyber-console" id="jarvisStage" data-state="idle" aria-label="NEXUS Cyber operator console">
+ <div class="console-visual" aria-hidden="true">
+  <div class="console-topline"><span>NX / SYSTEM CONSOLE</span><span class="console-live"><i></i> PRACTICE ENVIRONMENT</span></div>
+  <div class="console-screen">
+   <div class="console-mark">N<span>X</span></div>
+   <div class="console-screen-title">CYBER OPERATIONS</div>
+   <div class="console-screen-sub">LEARN · ANALYZE · DEFEND</div>
+   <div class="console-divider"></div>
+   <div class="console-readout"><span>SESSION</span><b>LOCAL PRACTICE</b></div>
+   <div class="console-readout"><span>LINUX HOST</span><b>SIMULATED</b></div>
+   <div class="console-readout"><span>ACCESS</span><b class="console-safe">AUTHORIZED LAB ONLY</b></div>
+  </div>
+  <div class="console-bottomline"><span>SECURE LEARNING WORKSPACE</span><span>NX-01</span></div>
+ </div>
+ <div class="jarvis-copy">
+  <div class="jarvis-kicker">NEXUS CYBER / OPERATOR WORKSPACE</div>
+  <h3>Command. Learn. Defend.</h3>
+  <p>A focused cybersecurity learning workspace with a safe command simulator, guided practice modes, and NEXUS AI assistance. No cartoon graphics or fake live-system telemetry.</p>
+  <div class="console-status-grid">
+   <div><span>ENVIRONMENT</span><b>SIMULATED</b></div>
+   <div><span>NETWORK ACCESS</span><b>NOT CONNECTED</b></div>
+   <div><span>LEARNING MODE</span><b>READY</b></div>
+  </div>
+  <div class="jarvis-state" id="jarvisState"><i></i><span id="jarvisStateText">WORKSPACE READY · PRACTICE MODE</span></div>
+  <div class="lang-tools" id="jarvisLangTools"><span id="jarvisLanguageLabel" aria-live="polite">LANGUAGE · AUTO</span><button type="button" id="jarvisMic">Speak</button></div>
+  <div class="language-consent" id="languageConsent" hidden role="dialog" aria-modal="true" aria-labelledby="languageConsentTitle"><div class="language-consent-card"><div class="language-consent-kicker">NEXUS CYBER · LANGUAGE SETUP</div><h3 id="languageConsentTitle">Keep English?</h3><p id="languageConsentText">We detected your preferred language. Choose how NEXUS should talk to you. You can change this later by asking the assistant.</p><div class="language-consent-actions"><button type="button" class="btn" id="keepEnglish">Keep English</button><button type="button" class="btn primary" id="useDetectedLanguage">Use detected language</button></div></div></div>
+  <div class="jarvis-tools"><button type="button" id="jarvisDemo">Run interface check</button><button type="button" id="jarvisVoice">Voice: OFF</button></div>
+ </div>
 </section>
 
 <div class="guide-label">START HERE · YOUR FIRST 3 STEPS</div>
