@@ -1069,7 +1069,7 @@ function detectWorkspaceLaunchIntent(text){
 
   const hasKali=/(^|[^a-z0-9])kali(\s+linux)?([^a-z0-9]|$)|کالی|كالي|काली/i.test(t);
   const hasUbuntu=/(^|[^a-z0-9])ubuntu([^a-z0-9]|$)|اوبونتو|أوبونتو|उबंटू/i.test(t);
-  const hasOpenIntent=/\b(open|start|launch|kholo|khol|kholna|khol do|khol kar|open karo|chalao|shuru karo)\b|खोल|चालू|ओपन/i.test(t);
+  const hasOpenIntent=/\b(open|start|launch|kholo|khol|kholna|khol do|khol kar|open karo|karo|kar do|chalao|shuru karo|start karo)\b|खोल|चालू|ओपन/i.test(t);
 
   if(hasKali && hasOpenIntent) return "kali";
   if(hasUbuntu && hasOpenIntent) return "ubuntu";
