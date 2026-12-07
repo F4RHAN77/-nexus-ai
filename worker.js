@@ -339,8 +339,9 @@ export default {
         /\b(make|create|prepare|generate|build|bana|banao|banado|taiyar|tayyar)\b/i.test(message);
       const aiRun = env.AI.run(MODEL, {
         messages,
-        max_tokens: artifactRequest ? 3000 : 1800,
-        stream: true
+        max_tokens: artifactRequest ? 3000 : 2200,
+        stream: true,
+        chat_template_kwargs: { enable_thinking: false }
       });
       const stream = await Promise.race([
         aiRun,
