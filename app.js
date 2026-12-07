@@ -674,8 +674,8 @@ function renderMessages() {
         <div class="classic-orb-spark spark-a"></div><div class="classic-orb-spark spark-b"></div>
       </div>
       <div class="nexus-home-copy classic-home-copy">
-        <h1>What would you like to <span>do today?</span></h1>
-        <p>Ask questions, learn a topic, write code, understand a PDF or translate text. Choose a tool or simply type below.</p>
+        <h1>Intelligence <span>Without Limits.</span></h1>
+        <p>Your personal AI workspace for learning, creating, coding and exploring ideas.</p>
       </div>
       <div class="nexus-bento classic-bento">
         <button class="nexus-card exam-card" type="button" data-prompt="Help me prepare for my exam. Explain the important topics, make a revision plan and test my understanding.">
@@ -684,17 +684,8 @@ function renderMessages() {
         <button class="nexus-card code-card" type="button" data-prompt="Act as my coding mentor. Help me plan, write, understand and debug code step by step.">
           <span class="card-status"></span><span class="card-icon">⌘</span><strong>Code Architect</strong><small>BUILD WITH AI</small><span class="mini-code" aria-hidden="true"><em>const</em> idea = <b>create()</b><br><i>// build something great</i></span><span class="card-accent"></span>
         </button>
-        <button class="nexus-card cyber-card" type="button" data-cyber="true">
-          <span class="card-status"></span><span class="card-icon">⌁</span><strong>Kali / Ubuntu Cyber Lab</strong><small>PRACTICE &amp; LEARN</small><span class="mini-terminal" aria-hidden="true"><b>nexus@lab</b>:~$ <i>help</i><br><span>Explore safe practice tools_</span></span><span class="card-accent"></span>
-        </button>
         <button class="nexus-card flash-card" type="button" data-prompt="Create a set of useful study flashcards from the topic I provide. Ask me for the topic if needed.">
           <span class="card-status"></span><span class="card-icon">▣</span><strong>Smart Flashcards</strong><small>REMEMBER MORE</small><span class="mini-flash" aria-hidden="true"><b>Q</b><b>A</b><span>Quick revision</span></span><span class="card-accent"></span>
-        </button>
-        <button class="nexus-card pdf-card" type="button" data-prompt="I want help with a PDF. Please guide me to attach it using the + button, then summarize it in simple language and answer questions using the document.">
-          <span class="card-status"></span><span class="card-icon">▤</span><strong>PDF Assistant</strong><small>READ &amp; UNDERSTAND</small><span class="mini-document" aria-hidden="true"><i></i><i></i><i></i><b>PDF</b></span><span class="card-accent"></span>
-        </button>
-        <button class="nexus-card translate-card" type="button" data-prompt="Act as my translator. Ask me for the text and target language if I have not provided them, then translate clearly and preserve the original meaning.">
-          <span class="card-status"></span><span class="card-icon">文</span><strong>Smart Translator</strong><small>LANGUAGE MADE EASY</small><span class="mini-translate" aria-hidden="true"><b>HI</b><span>↔</span><b>EN</b></span><span class="card-accent"></span>
         </button>
       </div>`
     welcome.querySelectorAll("[data-prompt]").forEach(card => card.addEventListener("click", () => {
@@ -702,9 +693,6 @@ function renderMessages() {
       input.dispatchEvent(new Event("input"));
       input.focus();
     }));
-    welcome.querySelector("[data-cyber]")?.addEventListener("click", () => {
-      window.location.href = "./cyber-command.html";
-    });
     messagesEl.appendChild(welcome);
     return;
   }
@@ -1009,8 +997,7 @@ async function exportArtifactPPT(markdown, title, visuals) {
       slide.addText(cleanArtifactText(section.title || "Key points"),{x:0.65,y:0.45,w:11.9,h:0.65,fontSize:25,bold:true,color:"B8A7FF",fit:"shrink"});
       slide.addShape(pptx.ShapeType.line,{x:0.68,y:1.22,w:11.9,h:0,line:{color:"3A4771",width:1.2}});
       slide.addText(section.body.filter(Boolean).join("\n") || " ",{x:0.8,y:1.55,w:image?6.1:11.6,h:5.1,fontSize:17,color:"E8ECFA",breakLine:false,paraSpaceAfterPt:10,fit:"shrink",valign:"top",margin:0.08});
-      if (image) {
-        slide.addImage({data:image.data,x:7.25,y:1.65,w:5.25,h:4.55,sizingCrop:true});
+      if (image) {        slide.addImage({data:image.data,x:7.25,y:1.65,w:5.25,h:4.55,sizingCrop:true});
         slide.addText(("Image: "+(image.author || "Wikimedia Commons")+" · "+image.license).slice(0,120),{x:7.25,y:6.3,w:5.25,h:0.3,fontSize:7,color:"AAB4D0",fit:"shrink"});
       } else if (visuals && section.visual) {
         slide.addShape(pptx.ShapeType.roundRect,{x:7.25,y:1.8,w:5.25,h:4.3,rectRadius:0.16,line:{color:"46568B",width:1},fill:{color:"172342"}});
@@ -1174,7 +1161,6 @@ async function sendMessage() {
     return;
   }
 
-  let fullReply = "";
   try {
     const history = chat.messages.slice(-16,-1).map(msg => ({role:msg.role,content:msg.content || ""}));
     if (history.length) history[history.length-1] = {role:"user",content:messageText};
@@ -1199,19 +1185,9 @@ async function sendMessage() {
     const reader = response.body?.getReader();
     if (!reader) throw new Error("Streaming is not supported by this browser.");
     const decoder = new TextDecoder();
-    let buffer = "", renderQueued = false;
-    const scheduleStreamPaint = () => {
-      if (!messageNode || !fullReply || renderQueued) return;
-      renderQueued = true;
-      requestAnimationFrame(() => {
-        renderQueued = false;
-        if (!messageNode || !fullReply) return;
-        messageNode.innerHTML = renderMarkdown(fullReply);
-        scrollToBottom();
-      });
-    };
+    let buffer = "", fullReply = "", lastPaint = 0;
     while (true) {
-      const {done,value:chunk} = await readStreamChunk(reader);
+      const {done,value:chunk} = await reader.read();
       if (done) break;
       buffer += decoder.decode(chunk,{stream:true});
       const events = buffer.split("\n\n");
@@ -1228,7 +1204,12 @@ async function sendMessage() {
           } catch {}
         }
       }
-      scheduleStreamPaint();
+      const now = Date.now();
+      if (messageNode && fullReply && (now-lastPaint > 45 || lastPaint === 0)) {
+        messageNode.innerHTML = renderMarkdown(fullReply);
+        scrollToBottom();
+        lastPaint = now;
+      }
     }
     buffer += decoder.decode();
     if (buffer.trim()) {
@@ -1256,13 +1237,7 @@ async function sendMessage() {
     }
   } catch(error) {
     console.error("NEXUS AI error:",error);
-    if (fullReply.trim()) {
-      liveReply.content = fullReply.trim() + "\n\n[Connection paused before the full reply arrived. Your partial answer is saved. Send “continue” to resume.]";
-    } else if (error?.message === "STREAM_IDLE_TIMEOUT") {
-      liveReply.content = "NEXUS AI ka reply 45 seconds se ruk gaya. Dobara try karein; aapka message yahin hai.";
-    } else {
-      liveReply.content = "Abhi main jawab nahi de paaya. Thodi der baad dobara try karein. Aapka message yahin hai.";
-    }
+    liveReply.content = "Abhi main jawab nahi de paaya. Thodi der baad dobara try karein. Aapka message yahin hai.";
   }
 
   chat.updatedAt = Date.now();
@@ -1411,25 +1386,6 @@ async function handleDocumentSelection(event){
   }catch(error){console.error("Document read error:",error);alert("File read nahi ho paayi. Doosri file try karein.");}
 }
 document.getElementById("documentInput").addEventListener("change",handleDocumentSelection);
-
-async function readStreamChunk(reader, timeoutMs = 45000) {
-  let timeoutId;
-  try {
-    return await Promise.race([
-      reader.read(),
-      new Promise((_, reject) => {
-        timeoutId = setTimeout(() => reject(new Error("STREAM_IDLE_TIMEOUT")), timeoutMs);
-      })
-    ]);
-  } catch (error) {
-    if (error?.message === "STREAM_IDLE_TIMEOUT") {
-      try { await reader.cancel(); } catch (cancelError) {}
-    }
-    throw error;
-  } finally {
-    clearTimeout(timeoutId);
-  }
-}
 
 async function fetchWithRetry(url,options) {
   let lastError;
@@ -1661,4 +1617,3 @@ if ("serviceWorker" in navigator && location.protocol === "https:") {
     }
   });
 }
-
