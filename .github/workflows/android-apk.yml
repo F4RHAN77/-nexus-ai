@@ -60,12 +60,22 @@ jobs:
         run: |
           for attempt in 1 2 3 4; do
             echo "Gradle build attempt $attempt/4"
-            if ./gradlew --no-daemon --max-workers=2 assembleDebug; then
+            extra_flags=()
+            if [ "$attempt" -gt 1 ]; then
+              # A download interrupted by a 429 can leave a partial/corrupt entry in
+              # Gradle's dependency cache, which a plain retry will keep reusing
+              # instead of re-fetching. Force it to revalidate from attempt 2 on.
+              extra_flags+=("--refresh-dependencies")
+            fi
+            if ./gradlew --no-daemon --max-workers=2 \
+                -Dorg.gradle.internal.repository.max.tentatives=6 \
+                -Dorg.gradle.internal.repository.initial.backoff=2000 \
+                "${extra_flags[@]}" assembleDebug; then
               exit 0
             fi
             if [ "$attempt" -lt 4 ]; then
-              delay=$((attempt * 20))
-              echo "Build failed; waiting ${delay}s before retry (Maven Central may be rate-limiting requests)."
+              delay=$((attempt * 30))
+              echo "Build failed; waiting ${delay}s before retry (Maven Central / Google's Maven repo may be rate-limiting requests)."
               sleep "$delay"
             fi
           done
