@@ -850,7 +850,11 @@ const zoneCountry={
 };
 const detectedCountry=zoneCountry[timeZone]||(localeRegion.length===2?localeRegion:"");
 const countryLanguage={IN:"hi",PK:"ur",BD:"bn",SA:"ar",AE:"ar",KW:"ar",QA:"ar",EG:"ar",CN:"zh",TW:"zh",JP:"ja",ID:"id",BR:"pt",PT:"pt",ES:"es",FR:"fr",RU:"ru"};
-const detectedLanguage=languageNames[localeLanguage]?localeLanguage:(countryLanguage[detectedCountry]||"en");
+/* An explicit non-English browser language always wins. Otherwise "en" is treated as the
+   generic default most phones ship with, not a real signal - so a known country's own
+   majority language takes over automatically (Saudi Arabia -> Arabic, India -> Hindi, etc.),
+   and only falls back to plain English when neither says anything more specific. */
+const detectedLanguage=(languageNames[localeLanguage]&&localeLanguage!=="en")?localeLanguage:(countryLanguage[detectedCountry]||(languageNames[localeLanguage]?localeLanguage:"en"));
 const regionalLocales={en:{IN:"en-IN",GB:"en-GB",US:"en-US",CA:"en-CA",AU:"en-AU"},hi:"hi-IN",ur:"ur-PK",ar:{SA:"ar-SA",AE:"ar-AE",EG:"ar-EG",QA:"ar-QA"},zh:{CN:"zh-CN",TW:"zh-TW"},es:{ES:"es-ES"},fr:{FR:"fr-FR"},pt:{BR:"pt-BR",PT:"pt-PT"},bn:"bn-BD",id:"id-ID",ru:"ru-RU",ja:"ja-JP"};
 let activeJarvisLanguage=detectedLanguage;
 let activeSpeechLocale="";
@@ -890,7 +894,7 @@ function startJarvisWakeListener(){
     if(command.length>1){
      const field=document.getElementById("aiInput");field.value=command;jarvisWaitingForCommand=false;document.getElementById("aiForm").requestSubmit();return;
     }
-    const ask=new SpeechSynthesisUtterance("Yes. I'm listening.");ask.lang=speechLocale();ask.rate=0.94;ask.pitch=0.88;
+    const ask=new SpeechSynthesisUtterance("Yes. I'm listening.");ask.lang=speechLocale();ask.rate=NEXUS_VOICE_RATE;ask.pitch=NEXUS_VOICE_PITCH;
     ask.voice=preferredJarvisVoice();ask.onend=()=>captureJarvisCommand();window.speechSynthesis.speak(ask);
    }
   }
@@ -938,17 +942,20 @@ function preferredJarvisVoice(){
  const matching=voices.filter(v=>String(v.lang||"").toLowerCase().startsWith(lang+"-"));
  const regional=[...exact,...matching.filter(v=>!exact.includes(v))];
  // Prefer recognizably masculine voice names, while keeping the detected regional language.
- const male=regional.filter(v=>/male|masculine|man\b|david|mark|daniel|james|alex|aaron|george|rishi|madhur|hemant|aditya|prabhat/i.test(v.name||""));
+ const male=regional.filter(v=>/male|masculine|deep|man\b|david|mark|daniel|james|alex|aaron|george|ravi|rishi|madhur|hemant|aditya|prabhat/i.test(v.name||""));
  const notFemale=regional.filter(v=>!/female|woman|zira|samantha|victoria|karen|moira|tessa|susan|veena|heera|lekha/i.test(v.name||""));
  return male.find(v=>/natural|online|neural/i.test(v.name||""))||male[0]||
         notFemale.find(v=>/natural|online|neural/i.test(v.name||""))||notFemale[0]||
         voices.find(v=>String(v.lang||"").toLowerCase().startsWith("en-")&&!/female|woman|zira|samantha|victoria|karen|moira|tessa|susan|veena|heera|lekha/i.test(v.name||""))||null;
 }
+/* JARVIS voice character: calm, deep, unhurried delivery. Tune these two numbers to taste -
+   lower NEXUS_VOICE_PITCH for a deeper tone, raise NEXUS_VOICE_RATE for faster speech. */
+const NEXUS_VOICE_RATE=0.9, NEXUS_VOICE_PITCH=0.7;
 function jarvisSpeak(text){
  if(!("speechSynthesis" in window)||!text)return;
  window.speechSynthesis.cancel();
  const utterance=new SpeechSynthesisUtterance(String(text).slice(0,1200));
- utterance.lang=speechLocale();utterance.voice=preferredJarvisVoice();utterance.rate=0.94;utterance.pitch=0.88;utterance.volume=1;
+ utterance.lang=speechLocale();utterance.voice=preferredJarvisVoice();utterance.rate=NEXUS_VOICE_RATE;utterance.pitch=NEXUS_VOICE_PITCH;utterance.volume=1;
  utterance.onstart=()=>setJarvisState("speaking","JARVIS SPEAKING · LIVE");
  utterance.onend=()=>{setJarvisState("idle","CORE STANDBY · READY");if(jarvisWakeActive&&!jarvisWaitingForCommand)startJarvisWakeListener();};
  window.speechSynthesis.speak(utterance);
@@ -990,8 +997,7 @@ const cyberHistory=[];let cyberSending=false;
 function escapeCyberHtml(value){return String(value).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));}
 function renderCyberMarkdown(value){
  const safe=escapeCyberHtml(value);
- const code=[];
- let source=safe.replace(/`{3}([\w-]*)\n([\s\S]*?)`{3}/g,(_,lang,body)=>{const id=code.length;code.push('<pre><code>'+body+'</code></pre>');return ' NEXUSCYBERCODE'+id+'TOKEN ';});
+ const code=[]; let source=safe.replace(/`{3}([\w-]*)\n([\s\S]*?)`{3}/g,(_,lang,body)=>{const id=code.length;code.push('<pre><code>'+body+'</code></pre>');return ' NEXUSCYBERCODE'+id+'TOKEN ';});
  const inline=t=>t.replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/__(.+?)__/g,'<strong>$1</strong>').replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g,'$1<em>$2</em>').replace(/~~(.+?)~~/g,'<del>$1</del>');
  const lines=source.split(/\r?\n/),out=[];let list="";
  const close=()=>{if(list){out.push(list==="ul"?"</ul>":"</ol>");list="";}};
