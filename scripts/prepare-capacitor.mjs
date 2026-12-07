@@ -5,7 +5,7 @@ const root = process.cwd();
 const webDir = resolve(root, "www");
 await mkdir(webDir, { recursive: true });
 
-const required = ["index.html", "cyber-command.html", "video-studio.html", "manifest.json", "sw.js"];
+const required = ["index.html", "app.js", "styles.css", "cyber-command.html", "video-studio.html", "manifest.json", "sw.js"];
 for (const file of required) {
   const source = resolve(root, file);
   await access(source);
