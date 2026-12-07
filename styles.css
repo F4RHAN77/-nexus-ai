@@ -669,3 +669,121 @@ body{background:radial-gradient(ellipse at 52% 22%,rgba(67,45,164,.22),transpare
  .classic-orb,.classic-orbit,.classic-orb:before,.classic-orb:after,.classic-orb-spark,.message{animation:none!important}
  .classic-bento .nexus-card,.composer,.send-btn{transition:none!important}
 }
+
+
+/* NEXUS Premium visual layer — lightweight CSS, no external animation runtime. */
+:root{
+ --bg:#070914;--sidebar:#090d1b;--panel:#10172b;--panel2:#151d36;
+ --line:rgba(163,174,255,.17);--text:#f7f7ff;--muted:#9ba8c8;
+ --purple:#9b70ff;--blue:#5b83ff;--cyan:#48dce8;--green:#58e3b5;
+ --nexus-glow:rgba(125,91,255,.22);
+}
+html{scroll-behavior:smooth}
+body{
+ background:
+  radial-gradient(ellipse at 78% -15%,rgba(107,76,255,.20),transparent 42%),
+  radial-gradient(ellipse at 4% 95%,rgba(22,178,204,.10),transparent 38%),
+  #070914;
+}
+button{
+ -webkit-tap-highlight-color:transparent;
+ transition:transform .18s ease,border-color .2s ease,background .2s ease,box-shadow .2s ease,filter .2s ease;
+}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{
+ outline:2px solid #9b86ff;outline-offset:3px;
+}
+.sidebar{
+ background:linear-gradient(180deg,rgba(12,16,34,.98),rgba(7,10,21,.99));
+ border-right-color:rgba(145,133,255,.19);
+ box-shadow:12px 0 42px rgba(0,0,0,.16);
+}
+.brand .logo,.top-brand .logo,.auth-card .logo{
+ background:linear-gradient(135deg,#b16cff 0%,#655cff 48%,#28c9dc 100%);
+ box-shadow:0 0 0 1px rgba(255,255,255,.15),0 8px 28px rgba(107,83,255,.35),inset 0 1px rgba(255,255,255,.4);
+}
+.new-chat,.send-btn,.auth-card .auth-actions button{
+ background:linear-gradient(112deg,#8b5cf6 0%,#5968ef 58%,#258fae 100%);
+ box-shadow:0 8px 24px rgba(92,83,238,.22),inset 0 1px rgba(255,255,255,.22);
+}
+.new-chat:hover,.send-btn:hover,.auth-card .auth-actions button:hover{
+ filter:brightness(1.12);box-shadow:0 10px 30px rgba(92,83,238,.32),inset 0 1px rgba(255,255,255,.25);
+}
+.topbar{
+ background:linear-gradient(180deg,rgba(11,14,29,.88),rgba(11,14,29,.55));
+ border-bottom:1px solid rgba(157,151,255,.10);
+ backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+}
+.messages{
+ scrollbar-color:rgba(139,116,255,.35) transparent;
+}
+.message{
+ filter:drop-shadow(0 5px 14px rgba(0,0,0,.10));
+}
+.message.user .message-text,.user-message{
+ background:linear-gradient(135deg,rgba(83,72,166,.94),rgba(43,74,151,.94));
+ border:1px solid rgba(178,164,255,.23);
+ box-shadow:0 8px 24px rgba(40,48,112,.18),inset 0 1px rgba(255,255,255,.09);
+}
+.message.assistant .message-text,.assistant-message{
+ border-color:rgba(132,150,220,.15);
+}
+.composer-area{
+ background:linear-gradient(180deg,transparent 0%,rgba(7,9,20,.92) 28%,#070914 100%);
+}
+.composer{
+ border-color:rgba(151,125,255,.45)!important;
+ background:linear-gradient(120deg,rgba(19,17,43,.98),rgba(10,19,42,.98))!important;
+ box-shadow:0 12px 34px rgba(0,0,0,.25),0 0 26px rgba(112,83,255,.14),inset 0 1px rgba(255,255,255,.07)!important;
+}
+.composer:focus-within{
+ border-color:rgba(173,150,255,.88)!important;
+ box-shadow:0 0 0 3px rgba(139,92,246,.12),0 14px 38px rgba(0,0,0,.3),0 0 30px rgba(112,83,255,.2)!important;
+}
+.auth-screen{
+ background:
+  radial-gradient(ellipse at 50% 8%,rgba(114,77,255,.31),transparent 43%),
+  radial-gradient(ellipse at 88% 90%,rgba(19,174,202,.12),transparent 35%),
+  #070914!important;
+}
+.auth-card{
+ border-color:rgba(172,157,255,.28)!important;
+ background:linear-gradient(155deg,rgba(22,27,53,.98),rgba(9,14,29,.99))!important;
+ box-shadow:0 28px 90px rgba(0,0,0,.58),0 0 55px rgba(105,78,255,.12),inset 0 1px rgba(255,255,255,.08)!important;
+}
+.classic-orb-stage:after{
+ content:"";position:absolute;width:min(74vw,470px);height:1px;bottom:12%;
+ background:linear-gradient(90deg,transparent,rgba(116,128,255,.35),rgba(71,220,232,.3),transparent);
+ filter:blur(.3px);pointer-events:none;
+}
+.classic-orb{
+ box-shadow:0 0 22px rgba(139,92,246,.72),0 0 64px rgba(67,91,255,.44),0 0 115px rgba(110,47,255,.2),inset 0 0 36px rgba(160,124,255,.68);
+}
+.classic-bento .nexus-card{
+ background:linear-gradient(145deg,rgba(24,27,57,.96),rgba(10,14,31,.97));
+ border-color:rgba(158,146,255,.26);
+ box-shadow:inset 0 1px rgba(255,255,255,.07),0 14px 34px rgba(0,0,0,.26);
+}
+.classic-bento .nexus-card:after{
+ content:"";position:absolute;inset:auto 14px 0;height:1px;
+ background:linear-gradient(90deg,transparent,var(--card-accent),transparent);opacity:.55;
+}
+.classic-bento .nexus-card:hover{
+ transform:translateY(-4px);
+ box-shadow:0 0 0 1px color-mix(in srgb,var(--card-accent) 35%,transparent),0 16px 36px rgba(0,0,0,.35),0 0 25px color-mix(in srgb,var(--card-accent) 16%,transparent);
+}
+.header-menu,.file-menu,.scan-card{
+ border:1px solid rgba(157,145,255,.22);
+ background:linear-gradient(150deg,rgba(23,28,55,.98),rgba(9,14,29,.99));
+ box-shadow:0 20px 60px rgba(0,0,0,.42);
+}
+.attachment-preview img,.message img{
+ border-radius:14px;border:1px solid rgba(155,145,255,.2);
+}
+@media(max-width:700px){
+ .topbar{background:linear-gradient(180deg,rgba(11,14,29,.5),transparent)}
+ .composer-area{background:linear-gradient(180deg,transparent,rgba(7,9,20,.96) 22%,#070914)}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
