@@ -31,5 +31,5 @@ Capacitor Android uses the `https://localhost` WebView origin by default. The Wo
 
 ## Scope and known blockers
 - Existing login, chat, history, and Worker code are reused; they still need end-to-end testing inside Android WebView.
-- The real Kali/Ubuntu terminal is not deployed. Cyber Command's browser practice terminal remains a clearly labelled simulator.
+- Kali Linux and Ubuntu launchers/workspaces have been removed. Cyber Command keeps only a clearly labelled, non-executing practice simulator and its authenticated learning assistant.
 - The background-AI/OTP persistence pull request is not merged. It depends on a Cloudflare Queue and private Supabase service credentials; its branch also contains broader Worker changes that need security review before use.
