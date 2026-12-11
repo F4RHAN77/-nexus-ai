@@ -127,3 +127,12 @@ Do not mark the project production-ready until the remaining authentication, API
 - The frontend now applies a 45-second inactivity timeout while reading the AI response stream and cancels a stalled reader.
 - If a stream is interrupted after partial text arrives, the partial answer is kept and saved instead of being overwritten by the generic failure message.
 - This is a source-code fix; live signed-in testing is still required to confirm behavior against the deployed Worker and on real devices.
+
+
+## Update — 2026-12-11: Linux workspace removal
+- Removed Kali Linux and Ubuntu launch phrases from the main NEXUS voice/text workspace router.
+- Removed Kali/Ubuntu desktop previews, distro selector, simulated distro prompts, and sandbox status placeholders from Cyber Command.
+- Kept Cyber Command's generic non-executing practice console and authenticated Cyber AI learning panel.
+- Removed the obsolete Kali/Ubuntu sandbox specification and updated the current Cyber Command plan.
+- Updated the service-worker cache version so returning web clients fetch the revised frontend.
+- The standard NEXUS AI chat, authentication, history, and Worker integration were not intentionally changed.
