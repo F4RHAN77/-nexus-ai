@@ -1059,15 +1059,6 @@ function detectWorkspaceLaunchIntent(text){
     .replace(/[؟?!.,،؛:]/g," ")
     .replace(/\s+/g," ")
     .trim();
-
-  const hasKali=/(^|[^a-z0-9])kali(\s+linux)?([^a-z0-9]|$)|کالی|كالي|काली/i.test(t);
-  const hasUbuntu=/(^|[^a-z0-9])ubuntu([^a-z0-9]|$)|اوبونتو|أوبونتو|उबंटू/i.test(t);
-  // Accept natural Hinglish orderings such as "Kali open karo", "open Kali",
-  // "Kali kholo", "Kali chalao" and Hindi-script equivalents.
-  const hasOpenIntent=/\b(open|start|launch|khol(?:o|na)?|khol\s+do|karo|kar\s+do|chalao|shuru\s+karo)\b|खोल|चालू|ओपन/i.test(t);
-
-  if(hasKali && hasOpenIntent) return "kali";
-  if(hasUbuntu && hasOpenIntent) return "ubuntu";
   if(/\b(open|launch|start)\s+(nexus\s+)?cyber(\s+command)?\b|cyber mode|cyber command kholo|साइबर मोड खोल/i.test(t)) return "cyber";
   return null;
 }
