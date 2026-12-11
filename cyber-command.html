@@ -670,7 +670,7 @@ body{font-weight:500}
 #nexusAssistant .nx-state{font:10px 'JetBrains Mono';letter-spacing:1.2px;color:#9f8bff;margin:18px 0}
 #nexusAssistant .nx-controls{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
 #nexusAssistant .nx-controls span{font:10px 'JetBrains Mono';color:#a99aff}
-#nexusAssistant .nx-controls button,#nxWorkspaceClose{border:1px solid #8e75df;background:#211b3c;color:#f5f0ff;border-radius:8px;padding:11px 17px;font-weight:750;font-size:11px;letter-spacing:1px}
+#nexusAssistant .nx-controls button{border:1px solid #8e75df;background:#211b3c;color:#f5f0ff;border-radius:8px;padding:11px 17px;font-weight:750;font-size:11px;letter-spacing:1px}
 #nexusAssistant .nx-note{font-size:10px;color:#89839d;line-height:1.6;margin:12px auto;max-width:450px}
 #assistantChatSlot .ai-chat{margin:12px auto 0;max-width:760px;border-color:#9d85ef44;border-radius:14px;background:#0c0b17}
 #assistantChatSlot .ai-chat-head{font-size:11px;color:#c3afff;padding:14px}
@@ -802,7 +802,6 @@ if(voiceLanguage)document.querySelector("#nexusAssistant .nx-controls").prepend(
 if(voiceState)document.getElementById("nxVoiceState").textContent=voiceState.textContent;
 if(voiceStatus)voiceStatus.style.display="none";
 if(legacyShell)legacyShell.style.display="none";
-document.getElementById("nxWorkspaceClose")?.addEventListener("click",()=>{document.getElementById("nxWorkspace").hidden=true;document.getElementById("nexusAssistant").scrollIntoView({behavior:"smooth"});});
 /* Multilingual voice input and language preference */
 /* Automatic locale and regional voice selection */
 const languageNames={en:"English",hi:"Hindi",ur:"Urdu",ar:"Arabic",zh:"Chinese",es:"Spanish",fr:"French",pt:"Portuguese",bn:"Bengali",id:"Indonesian",ru:"Russian",ja:"Japanese"};
