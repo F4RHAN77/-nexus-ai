@@ -152,8 +152,9 @@ export default {
       const user = await authenticateRequest(request);
       if (!user) return new Response("Authentication required", { status: 401, headers: corsHeaders });
       if (!env.MY_RATE_LIMITER) return new Response("Service temporarily unavailable", { status: 503, headers: corsHeaders });
-      const rate = await env.MY_RATE_LIMITER.limit({ key: "image:user:" + user.id });
-      if (!rate.success) return new Response("Too many image requests. Try again later.", { status: 429, headers: { ...corsHeaders, "Retry-After": "60" } });
+      const userRate = await env.MY_RATE_LIMITER.limit({ key: "image:user:" + user.id });
+      const ipRate = await env.MY_RATE_LIMITER.limit({ key: "image:ip:" + ip });
+      if (!userRate.success || !ipRate.success) return new Response("Too many image requests. Try again later.", { status: 429, headers: { ...corsHeaders, "Retry-After": "60" } });
       const image = await findRealPhoto(query);
       if (!image) {
         return new Response("No suitable real photo found", { status: 404, headers: corsHeaders });
@@ -210,8 +211,9 @@ export default {
     }
 
     try {
-      const { success } = await env.MY_RATE_LIMITER.limit({ key: "ai:user:" + user.id });
-      if (!success) {
+      const userRate = await env.MY_RATE_LIMITER.limit({ key: "ai:user:" + user.id });
+      const ipRate = await env.MY_RATE_LIMITER.limit({ key: "ai:ip:" + ip });
+      if (!userRate.success || !ipRate.success) {
         return Response.json(
           { error: "Too many requests. Please try again later." },
           {
