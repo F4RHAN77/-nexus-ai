@@ -131,6 +131,51 @@ async function findRealPhoto(query) {
   return null;
 }
 
+
+// NEXUS Multi-AI gateway: OpenRouter is an optional aggregated catalog.
+// Provider credentials are server-side Worker secrets only; never accept keys from browsers.
+async function getOpenRouterModels(env) {
+  if (!env.OPENROUTER_API_KEY) return [];
+  const response = await fetch("https://openrouter.ai/api/v1/models", {
+    headers: { Authorization: "Bearer " + env.OPENROUTER_API_KEY }
+  });
+  if (!response.ok) throw new Error("MODEL_CATALOG_UNAVAILABLE");
+  const data = await response.json();
+  return (Array.isArray(data.data) ? data.data : [])
+    .filter(model => model && model.id && model.pricing &&
+      Number(model.pricing.prompt) === 0 && Number(model.pricing.completion) === 0)
+    .slice(0, 250)
+    .map(model => ({
+      id: String(model.id),
+      name: String(model.name || model.id).slice(0, 120),
+      context_length: Number(model.context_length || 0),
+      free: true,
+      provider: "OpenRouter"
+    }));
+}
+
+async function runOpenRouter(env, messages, model, maxTokens) {
+  const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+    method: "POST",
+    headers: {
+      Authorization: "Bearer " + env.OPENROUTER_API_KEY,
+      "Content-Type": "application/json",
+      "HTTP-Referer": "https://f4rhan77.github.io/-nexus-ai/",
+      "X-Title": "NEXUS AI"
+    },
+    body: JSON.stringify({
+      model,
+      messages,
+      max_tokens: maxTokens,
+      stream: true,
+      provider: { sort: "throughput", allow_fallbacks: true }
+    }),
+    signal: AbortSignal.timeout(20000)
+  });
+  if (!response.ok || !response.body) throw new Error("OPENROUTER_UNAVAILABLE");
+  return response.body;
+}
+
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
@@ -143,6 +188,25 @@ export default {
     }
 
     const requestUrl = new URL(request.url);
+    if (request.method === "GET" && requestUrl.pathname === "/ai-models") {
+      const user = await authenticateRequest(request);
+      if (!user) return Response.json({ error: "Authentication required" }, { status: 401, headers: corsHeaders });
+      try {
+        const models = await getOpenRouterModels(env);
+        return Response.json({
+          providers: [
+            { id: "cloudflare", name: "Cloudflare Workers AI", status: env.AI ? "available" : "unavailable" },
+            { id: "openrouter", name: "OpenRouter", status: env.OPENROUTER_API_KEY ? "connected" : "needs_secret" }
+          ],
+          models,
+          free_model_count: models.length,
+          note: "Only models advertised with zero prompt and completion pricing are listed. Provider rate limits and availability still apply."
+        }, { headers: { ...corsHeaders, "Cache-Control": "public, max-age=300" } });
+      } catch {
+        return Response.json({ error: "AI model catalog temporarily unavailable." }, { status: 503, headers: corsHeaders });
+      }
+    }
+
     if (request.method === "GET" && requestUrl.pathname === "/image-search") {
       const ip = request.headers.get("CF-Connecting-IP");
       const query = requestUrl.searchParams.get("q") || "";
@@ -337,16 +401,38 @@ export default {
 
       const artifactRequest = /\b(pdf|pptx?|powerpoint|presentation|slides?)\b/i.test(message) &&
         /\b(make|create|prepare|generate|build|bana|banao|banado|taiyar|tayyar)\b/i.test(message);
-      const aiRun = env.AI.run(MODEL, {
-        messages,
-        max_tokens: artifactRequest ? 3000 : 2200,
-        stream: true,
-        chat_template_kwargs: { enable_thinking: false }
-      });
-      const stream = await Promise.race([
-        aiRun,
-        new Promise((_, reject) => setTimeout(() => reject(new Error("AI_TIMEOUT")), 15000))
-      ]);
+      const maxTokens = artifactRequest ? 3000 : 2200;
+      // Never route image payloads to text-only catalog entries.
+      // Paid models are blocked here: only openrouter/free or explicitly free IDs are accepted.
+      const requestedModel = typeof body.model === "string" ? body.model.slice(0, 180) : "openrouter/free";
+      const safeFreeModel = requestedModel === "openrouter/free" || requestedModel.endsWith(":free");
+      let stream = null;
+      let selectedProvider = "cloudflare-workers-ai";
+
+      if (env.OPENROUTER_API_KEY && !imageDataUrl && body.aiProvider !== "cloudflare" && safeFreeModel) {
+        try {
+          stream = await runOpenRouter(env, messages, requestedModel, maxTokens);
+          selectedProvider = "openrouter";
+        } catch {
+          // Free gateway unavailable/rate-limited: transparently fall back to existing Cloudflare model.
+        }
+      }
+
+      if (!stream) {
+        if (!env.AI) {
+          return Response.json({ error: "No AI provider is currently available. Configure OpenRouter or Cloudflare Workers AI." }, { status: 503, headers: corsHeaders });
+        }
+        const aiRun = env.AI.run(MODEL, {
+          messages,
+          max_tokens: maxTokens,
+          stream: true,
+          chat_template_kwargs: { enable_thinking: false }
+        });
+        stream = await Promise.race([
+          aiRun,
+          new Promise((_, reject) => setTimeout(() => reject(new Error("AI_TIMEOUT")), 15000))
+        ]);
+      }
 
       return new Response(stream, {
         status: 200,
@@ -354,7 +440,8 @@ export default {
           ...corsHeaders,
           "Content-Type": "text/event-stream; charset=utf-8",
           "Cache-Control": "no-cache, no-transform",
-          "X-Accel-Buffering": "no"
+          "X-Accel-Buffering": "no",
+          "X-NEXUS-Provider": selectedProvider
         }
       });
     } catch (error) {
