@@ -666,26 +666,29 @@ function renderMessages() {
     const welcome = document.createElement("div");
     welcome.className = "welcome nexus-home";
     welcome.innerHTML = `
-      <div class="nexus-home-brand"><span>NEXUS AI</span><i></i><i></i><small>YOUR INTELLIGENT WORKSPACE</small></div>
-      <div class="nexus-orb-stage classic-orb-stage" aria-label="Animated purple and blue NEXUS neural energy orb">
+      <div class="nexus-home-brand"><span>NEXUS AI</span><i></i><i></i><small>YOUR AI CO-PILOT</small></div>
+      <div class="nexus-orb-stage classic-orb-stage" aria-label="Glowing purple and blue NEXUS neural energy orb">
         <div class="orb-halo halo-one"></div><div class="orb-halo halo-two"></div>
         <div class="classic-orbit orbit-a"></div><div class="classic-orbit orbit-b"></div><div class="classic-orbit orbit-c"></div>
-        <div class="classic-orb"><span class="classic-orb-core">N</span><i></i><b></b></div>
+        <div class="classic-orb"><span class="classic-orb-core">✧</span><i></i><b></b></div>
         <div class="classic-orb-spark spark-a"></div><div class="classic-orb-spark spark-b"></div>
       </div>
       <div class="nexus-home-copy classic-home-copy">
-        <h1>Intelligence <span>Without Limits.</span></h1>
-        <p>Your personal AI workspace for learning, creating, coding and exploring ideas.</p>
+        <h1>How can I help?</h1>
+        <p>Your AI Co-Pilot. Engineered for Edge.</p>
       </div>
-      <div class="nexus-bento classic-bento">
-        <button class="nexus-card exam-card" type="button" data-prompt="Help me prepare for my exam. Explain the important topics, make a revision plan and test my understanding.">
-          <span class="card-status"></span><span class="card-icon">✧</span><strong>Exam Decoder</strong><small>LEARN SMARTER</small><span class="mini-chart" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="card-accent"></span>
+      <div class="nexus-bento classic-bento nexus-reference-cards">
+        <button class="nexus-card code-card" type="button" data-prompt="Help me write, understand and debug code step by step.">
+          <span class="card-icon">⌘</span><strong>Write Code</strong><small>Build and debug</small>
         </button>
-        <button class="nexus-card code-card" type="button" data-prompt="Act as my coding mentor. Help me plan, write, understand and debug code step by step.">
-          <span class="card-status"></span><span class="card-icon">⌘</span><strong>Code Architect</strong><small>BUILD WITH AI</small><span class="mini-code" aria-hidden="true"><em>const</em> idea = <b>create()</b><br><i>// build something great</i></span><span class="card-accent"></span>
+        <button class="nexus-card exam-card" type="button" data-prompt="Search the web for reliable information about: ">
+          <span class="card-icon">⌕</span><strong>Web Search</strong><small>Find information</small>
         </button>
-        <button class="nexus-card flash-card" type="button" data-prompt="Create a set of useful study flashcards from the topic I provide. Ask me for the topic if needed.">
-          <span class="card-status"></span><span class="card-icon">▣</span><strong>Smart Flashcards</strong><small>REMEMBER MORE</small><span class="mini-flash" aria-hidden="true"><b>Q</b><b>A</b><span>Quick revision</span></span><span class="card-accent"></span>
+        <button class="nexus-card flash-card" type="button" data-prompt="Help me create an image. Ask me what I want the image to show.">
+          <span class="card-icon">✧</span><strong>Create Image</strong><small>AI image tools</small>
+        </button>
+        <button class="nexus-card pdf-card" type="button" data-prompt="Help me read or create a document.">
+          <span class="card-icon">▤</span><strong>Documents</strong><small>Read and create files</small>
         </button>
       </div>`
     welcome.querySelectorAll("[data-prompt]").forEach(card => card.addEventListener("click", () => {
