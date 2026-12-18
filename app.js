@@ -844,14 +844,19 @@ function addMessageToDOM(msg) {
     copy.onclick = () => copyText(msg.content || "");
 
     tools.appendChild(copy);
-    if (msg.artifactType === "pdf" || msg.artifactType === "ppt") {
+    if (["pdf","ppt","xlsx","docx"].includes(msg.artifactType)) {
       const download = document.createElement("button");
       download.className = "copy-btn";
       download.style.marginLeft = "7px";
-      download.textContent = msg.artifactType === "pdf" ? "⬇ Download PDF" : (msg.artifactType === "xlsx" ? "⬇ Download Excel" : "⬇ Download PPT");
-      download.onclick = () => msg.artifactType === "pdf"
-        ? exportArtifactPDF(msg.content || "", parseArtifactSections(msg.content || "").title || "NEXUS AI Document", !!msg.artifactVisuals)
-        : (msg.artifactType === "xlsx" ? exportArtifactXLSX(msg.content || "", parseArtifactSections(msg.content || "").title || "NEXUS AI Spreadsheet") : exportArtifactPPT(msg.content || "", parseArtifactSections(msg.content || "").title || "NEXUS AI Presentation", !!msg.artifactVisuals));
+      const labels = {pdf:"⬇ Download PDF",ppt:"⬇ Download PPT",xlsx:"⬇ Download Excel",docx:"⬇ Download Word"};
+      download.textContent = labels[msg.artifactType] || "⬇ Download file";
+      download.onclick = () => {
+        const title = parseArtifactSections(msg.content || "").title || "NEXUS AI Document";
+        if (msg.artifactType === "pdf") return exportArtifactPDF(msg.content || "",title,!!msg.artifactVisuals);
+        if (msg.artifactType === "ppt") return exportArtifactPPT(msg.content || "",title,!!msg.artifactVisuals);
+        if (msg.artifactType === "xlsx") return exportArtifactXLSX(msg.content || "",title);
+        return exportArtifactDOCX(msg.content || "",title);
+      };
       tools.appendChild(download);
     }
     content.appendChild(tools);
@@ -906,8 +911,9 @@ function detectArtifactRequest(text) {
   const asksExcel = /\b(excel|xlsx|spreadsheet|workbook)\b/.test(value);
   const asksPDF = /\b(pdf)\b/.test(value);
   const asksPPT = /\b(pptx?|powerpoint|presentation|slides?)\b/.test(value);
-  if (!(asksExcel || asksPDF || asksPPT) || !asksToCreate) return null;
-  return { format: asksExcel ? "xlsx" : (asksPDF ? "pdf" : "ppt"), request: String(text).trim() };
+  const asksWord = /\b(word|docx|ms word|document file)\b/.test(value);
+  if (!(asksExcel || asksPDF || asksPPT || asksWord) || !asksToCreate) return null;
+  return { format: asksExcel ? "xlsx" : (asksPDF ? "pdf" : (asksPPT ? "ppt" : "docx")), request: String(text).trim() };
 }
 
 function saveAndRenderChat(chat) {
@@ -1138,6 +1144,54 @@ async function exportArtifactXLSX(markdown,title) {
     const file=(String(title||"NEXUS-AI-Workbook").replace(/[^a-z0-9-_]+/gi,"-")||"NEXUS-AI-Workbook")+".xlsx";
     XLSX.writeFile(workbook,file);
   } catch(error) { console.error("Excel export error:",error); alert(error.message||"Excel file nahi ban paayi."); }
+}
+
+let docxLibraryPromise = null;
+async function ensureDocxLibrary() {
+  if (window.docx?.Document && window.docx?.Packer) return window.docx;
+  if (!docxLibraryPromise) {
+    docxLibraryPromise = new Promise((resolve,reject) => {
+      const script = document.createElement("script");
+      script.src = "https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js";
+      script.async = true;
+      script.onload = () => window.docx?.Document ? resolve(window.docx) : reject(new Error("Word library loaded but is unavailable."));
+      script.onerror = () => reject(new Error("Word generator could not load. Check internet and retry."));
+      document.head.appendChild(script);
+    });
+  }
+  try { return await docxLibraryPromise; }
+  catch(error) { docxLibraryPromise = null; throw error; }
+}
+async function exportArtifactDOCX(markdown,title) {
+  try {
+    const lib = await ensureDocxLibrary();
+    const {Document,Paragraph,TextRun,HeadingLevel,Packer} = lib;
+    const paragraphs = [];
+    paragraphs.push(new Paragraph({text:cleanArtifactText(title || "NEXUS AI Document"),heading:HeadingLevel.TITLE,spacing:{after:300}}));
+    paragraphs.push(new Paragraph({children:[new TextRun({text:"Prepared with NEXUS AI",italics:true,color:"64748B"})],spacing:{after:260}}));
+    for (const raw of String(markdown || "").split(/\r?\n/)) {
+      const line = raw.trim();
+      if (!line || /^[-*_]{3,}$/.test(line)) { if (!line) paragraphs.push(new Paragraph({text:""})); continue; }
+      const heading = line.match(/^#{1,3}\s+(.+)$/);
+      if (heading) {
+        paragraphs.push(new Paragraph({text:cleanArtifactText(heading[1]),heading:heading[0].startsWith("###")?HeadingLevel.HEADING_3:heading[0].startsWith("##")?HeadingLevel.HEADING_2:HeadingLevel.HEADING_1,spacing:{before:220,after:100}}));
+      } else if (/^[-*+]\s+/.test(line)) {
+        paragraphs.push(new Paragraph({text:cleanArtifactText(line.replace(/^[-*+]\s+/,"")),bullet:{indent:360},spacing:{after:70}}));
+      } else if (/^\d+[.)]\s+/.test(line)) {
+        paragraphs.push(new Paragraph({text:cleanArtifactText(line.replace(/^\d+[.)]\s+/,"")),numbering:{reference:"nexus-numbering",level:0},spacing:{after:70}}));
+      } else {
+        paragraphs.push(new Paragraph({text:cleanArtifactText(line),spacing:{after:100}}));
+      }
+    }
+    const doc = new Document({sections:[{properties:{page:{margin:{top:900,right:900,bottom:900,left:900}}},children:paragraphs}]});
+    const blob = await Packer.toBlob(doc);
+    const url = URL.createObjectURL(blob), link = document.createElement("a");
+    link.href=url; link.download=(String(title||"NEXUS-AI-Document").replace(/[^a-z0-9-_]+/gi,"-")||"NEXUS-AI-Document")+".docx";
+    document.body.appendChild(link); link.click(); link.remove(); setTimeout(()=>URL.revokeObjectURL(url),1500);
+  } catch(error) {
+    console.error("Word export error:",error);
+    alert(error.message || "Word file nahi ban paayi. Please retry.");
+  }
 }
 
 function detectVideoRequest(text, attachment) {
