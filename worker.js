@@ -7,7 +7,7 @@ function corsHeadersFor(origin) {
     "Access-Control-Allow-Origin": ALLOWED_ORIGINS.has(origin) ? origin : "null",
     "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, Authorization",
-    "Access-Control-Expose-Headers": "X-Image-Author, X-Image-License, X-Image-Source, X-Image-Provider",
+    "Access-Control-Expose-Headers": "X-Image-Author, X-Image-License, X-Image-Source, X-Image-Provider, X-NEXUS-Provider",
     "Access-Control-Max-Age": "86400",
     "Vary": "Origin"
   };
