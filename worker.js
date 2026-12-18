@@ -412,10 +412,16 @@ export default {
 
       if (env.OPENROUTER_API_KEY && !imageDataUrl && body.aiProvider !== "cloudflare" && safeFreeModel) {
         try {
-          stream = await runOpenRouter(env, messages, requestedModel, maxTokens);
-          selectedProvider = "openrouter";
+          // For individually selected models, re-check current zero pricing server-side.
+          // The browser's model list is display data, never an authorization boundary.
+          const modelIsCurrentlyFree = requestedModel === "openrouter/free" ||
+            (await getOpenRouterModels(env)).some(model => model.id === requestedModel);
+          if (modelIsCurrentlyFree) {
+            stream = await runOpenRouter(env, messages, requestedModel, maxTokens);
+            selectedProvider = "openrouter";
+          }
         } catch {
-          // Free gateway unavailable/rate-limited: transparently fall back to existing Cloudflare model.
+          // Catalog/provider unavailable or model no longer free: fall back to Cloudflare.
         }
       }
 
