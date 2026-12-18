@@ -496,7 +496,7 @@ supabaseClient.auth.getSession().then(({data})=>applyAuthSession(data.session));
 
 const API_URL = "https://nexus-ai.pagalkudi14447-6d9.workers.dev"; // Cloudflare Worker endpoint
 
-// The selector exposes only server-advertised free models. Keys remain in Worker secrets.
+// Auto uses OpenRouter's free-model router when configured; Worker validates free pricing server-side and falls back to Cloudflare. Keys remain in Worker secrets.
 let selectedAiModel = "auto";
 let aiModelCatalogLoadedFor = null;
 async function loadAiModelCatalog(){
@@ -520,11 +520,11 @@ async function loadAiModelCatalog(){
     selector.replaceChildren();
     const auto = document.createElement("option");
     auto.value = "auto";
-    auto.textContent = "Auto · Best available";
+    auto.textContent = "✨ Auto · Smartest free";
     selector.appendChild(auto);
     const cloudflare = document.createElement("option");
     cloudflare.value = "cloudflare";
-    cloudflare.textContent = "Cloudflare AI · Fallback";
+    cloudflare.textContent = "⚡ Cloudflare AI · Backup";
     selector.appendChild(cloudflare);
     for(const model of models){
       const option = document.createElement("option");
@@ -547,8 +547,8 @@ async function loadAiModelCatalog(){
     console.warn("NEXUS model catalog unavailable:",error);
     selector.replaceChildren();
     for(const item of [
-      {value:"auto",label:"Auto · Best available"},
-      {value:"cloudflare",label:"Cloudflare AI · Fallback"}
+      {value:"auto",label:"✨ Auto · Smartest free"},
+      {value:"cloudflare",label:"⚡ Cloudflare AI · Backup"}
     ]){
       const option=document.createElement("option");option.value=item.value;option.textContent=item.label;selector.appendChild(option);
     }
