@@ -505,7 +505,6 @@ async function loadAiModelCatalog(){
   const {data:{session}} = await supabaseClient.auth.getSession();
   if(!session?.access_token) return;
   if(aiModelCatalogLoadedFor === session.user?.id) return;
-  aiModelCatalogLoadedFor = session.user?.id || "signed-in";
   selector.disabled = true;
   try{
     const response = await fetch(API_URL+"/ai-models", {
@@ -542,7 +541,9 @@ async function loadAiModelCatalog(){
       : (openrouter?.status==="needs_secret"
         ? "OpenRouter key is not configured. Auto uses Cloudflare Workers AI."
         : "No free OpenRouter models currently advertised. Auto uses Cloudflare Workers AI.");
+    aiModelCatalogLoadedFor = session.user?.id || "signed-in";
   }catch(error){
+    aiModelCatalogLoadedFor = null;
     console.warn("NEXUS model catalog unavailable:",error);
     selector.replaceChildren();
     for(const item of [
