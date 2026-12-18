@@ -401,7 +401,7 @@ export default {
 
       const artifactRequest = /\b(pdf|pptx?|powerpoint|presentation|slides?)\b/i.test(message) &&
         /\b(make|create|prepare|generate|build|bana|banao|banado|taiyar|tayyar)\b/i.test(message);
-      const maxTokens = artifactRequest ? 3000 : 2200;
+      const maxTokens = 8192; // Higher response ceiling; actual output remains bounded by model/provider quotas.
       // Never route image payloads to text-only catalog entries.
       // Paid models are blocked here: only openrouter/free or explicitly free IDs are accepted.
       const requestedModel = typeof body.model === "string" ? body.model.slice(0, 180) : "openrouter/free";
