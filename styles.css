@@ -926,3 +926,103 @@ body{background:radial-gradient(ellipse at 50% 38%,rgba(90,61,190,.17),transpare
 .ai-model-select option{background:#111629;color:#f5f6ff}
 @media(max-width:700px){.ai-model-wrap{padding:4px 6px;gap:3px}.ai-model-label{display:none}.ai-model-select{max-width:128px;font-size:9px}}
 @media(max-width:370px){.ai-model-select{max-width:105px}}
+
+
+/* Simple, calm and responsive usability polish */
+:root{
+ --line:rgba(164,180,255,.12);
+}
+body{
+ background:radial-gradient(ellipse at 50% 0%,rgba(91,74,190,.12),transparent 48%),#080d20;
+}
+.main{background:transparent}
+.main:before{display:none}
+.sidebar{
+ box-shadow:4px 0 24px rgba(0,0,0,.18);
+ border-right:1px solid rgba(164,180,255,.12);
+}
+.sidebar:after{display:none}
+.topbar{
+ height:62px;
+ padding:0 clamp(12px,2.5vw,25px);
+ background:rgba(8,11,21,.88);
+ box-shadow:none;
+ border-bottom:1px solid var(--line);
+}
+.top-status,.online{color:#65d9b0}
+.messages{
+ padding:clamp(16px,3vw,28px) clamp(12px,3vw,25px) 34px;
+}
+.welcome{margin-top:clamp(18px,5vh,56px)}
+.welcome-logo{
+ box-shadow:0 8px 28px rgba(103,91,245,.2);
+}
+.suggestion,.classic-bento .nexus-card{
+ box-shadow:0 5px 18px rgba(0,0,0,.16);
+ backdrop-filter:none;
+ -webkit-backdrop-filter:none;
+ transition:background .18s ease,border-color .18s ease,transform .18s ease;
+}
+.suggestion:hover,.classic-bento .nexus-card:hover{
+ transform:translateY(-2px);
+ box-shadow:0 8px 22px rgba(0,0,0,.2);
+}
+.composer-area{
+ padding:10px clamp(12px,3vw,30px) max(12px,env(safe-area-inset-bottom));
+ background:linear-gradient(180deg,transparent,rgba(7,9,20,.96) 24%,#070914);
+}
+.composer{
+ border:1px solid rgba(139,111,255,.28)!important;
+ background:#11182c!important;
+ box-shadow:0 6px 22px rgba(0,0,0,.22)!important;
+ transition:border-color .18s ease,box-shadow .18s ease;
+}
+.composer:focus-within{
+ border-color:rgba(157,137,255,.72)!important;
+ box-shadow:0 0 0 3px rgba(139,92,246,.10),0 8px 24px rgba(0,0,0,.24)!important;
+}
+.send-btn{
+ box-shadow:none!important;
+ transition:transform .16s ease,filter .16s ease;
+}
+.send-btn:active,.small-btn:active,.menu-btn:active{transform:scale(.96)}
+#messageInput{line-height:1.5}
+#messageInput::placeholder{color:#8792b1}
+.ai-model-wrap{
+ background:#11182c;
+ border-color:rgba(164,180,255,.15);
+}
+.ai-model-select{font-size:11px}
+.disclaimer{
+ color:#77819f;
+ font-size:10px;
+ letter-spacing:0;
+ text-transform:none;
+}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+ outline:2px solid rgba(160,139,255,.85);
+ outline-offset:2px;
+}
+@media(max-width:700px){
+ .topbar{height:58px;padding:0 10px}
+ .top-left{gap:8px}
+ .top-title{font-size:13px}
+ .top-actions{gap:5px}
+ .user-chip{max-width:120px}
+ .messages{padding:14px 12px 24px}
+ .welcome{margin-top:22px}
+ .suggestions{gap:9px;margin-top:22px}
+ .suggestion{min-height:76px;padding:13px}
+ .composer-area{padding-left:10px;padding-right:10px}
+ .ai-model-wrap{max-width:132px}
+ .ai-model-select{max-width:112px}
+}
+@media(max-width:370px){
+ .top-brand .top-status{display:none}
+ .ai-model-wrap{max-width:108px}
+ .ai-model-select{max-width:92px}
+ .header-icon-btn{padding:7px}
+}
+@media(prefers-reduced-motion:reduce){
+ .suggestion,.classic-bento .nexus-card,.composer,.send-btn{transition:none!important}
+}
