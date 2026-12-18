@@ -1178,7 +1178,7 @@ async function exportArtifactDOCX(markdown,title) {
       } else if (/^[-*+]\s+/.test(line)) {
         paragraphs.push(new Paragraph({text:cleanArtifactText(line.replace(/^[-*+]\s+/,"")),bullet:{indent:360},spacing:{after:70}}));
       } else if (/^\d+[.)]\s+/.test(line)) {
-        paragraphs.push(new Paragraph({text:cleanArtifactText(line.replace(/^\d+[.)]\s+/,"")),numbering:{reference:"nexus-numbering",level:0},spacing:{after:70}}));
+        paragraphs.push(new Paragraph({text:cleanArtifactText(line),spacing:{after:70}}));
       } else {
         paragraphs.push(new Paragraph({text:cleanArtifactText(line),spacing:{after:100}}));
       }
