@@ -810,8 +810,14 @@ function addTyping() {
   scrollToBottom();
 }
 
-function scrollToBottom() {
-  messagesEl.scrollTop = messagesEl.scrollHeight;
+function scrollToBottom(force = false) {
+  if (!messagesEl) return;
+  // Keep the view pinned only when the user is already near the latest reply.
+  // This avoids fighting manual scrolling and repeated layout jumps while streaming.
+  const distanceFromBottom = messagesEl.scrollHeight - messagesEl.scrollTop - messagesEl.clientHeight;
+  if (force || distanceFromBottom < 220) {
+    messagesEl.scrollTop = messagesEl.scrollHeight;
+  }
 }
 
 async function copyText(text) {
@@ -1210,7 +1216,7 @@ async function sendMessage() {
         }
       }
       const now = Date.now();
-      if (messageNode && fullReply && (now-lastPaint > 45 || lastPaint === 0)) {
+      if (messageNode && fullReply && (now-lastPaint > 120 || lastPaint === 0)) {
         messageNode.innerHTML = renderMarkdown(fullReply);
         scrollToBottom();
         lastPaint = now;
