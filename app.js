@@ -1273,7 +1273,7 @@ async function sendMessage() {
     chat.messages.push(userMessage);
     chat.messages.push({
       role:"assistant",
-      content:"Bilkul! Main aapke liye "+(newArtifact.format==="pdf"?"PDF document":newArtifact.format==="xlsx"?"Excel workbook (.xlsx)":"PowerPoint presentation (.pptx)")+" taiyar karunga. "+(newArtifact.format==="xlsx"?"Data ko proper columns aur headings ke saath arrange karunga.":"Relevant visuals chahiye ya text-only? Reply **Yes** ya **No**.")
+      content:"Bilkul! Main aapke liye "+(newArtifact.format==="pdf"?"PDF document":newArtifact.format==="xlsx"?"Excel workbook (.xlsx)":newArtifact.format==="docx"?"Word document (.docx)":"PowerPoint presentation (.pptx)")+" taiyar karunga. "+(newArtifact.format==="xlsx"?"Data ko proper columns aur headings ke saath arrange karunga.":newArtifact.format==="docx"?"Professional headings, paragraphs aur bullet points ke saath Word file banaunga.":"Relevant visuals chahiye ya text-only? Reply **Yes** ya **No**.")
     });
     if (chat.messages.length === 2) chat.title = value.slice(0,35);
     input.value = ""; input.style.height = "auto";
@@ -1291,7 +1291,7 @@ async function sendMessage() {
     pendingArtifactRequest = null;
     const wantsVisuals = !/\b(no|nahi|nahin|mat|without|text[- ]only|dont|don't)\b/i.test(value) && /\b(yes|haan|ha|zaroor|sure|add|visual|image|images)\b/i.test(value);
     messageText =
-      "Create a complete, polished, ready-to-export "+(artifactRequest.format==="pdf"?"PDF document":artifactRequest.format==="xlsx"?"Excel workbook (.xlsx)":"PowerPoint presentation")+
+      "Create a complete, polished, ready-to-export "+(artifactRequest.format==="pdf"?"PDF document":artifactRequest.format==="xlsx"?"Excel workbook (.xlsx)":artifactRequest.format==="docx"?"Word document (.docx)":"PowerPoint presentation")+
       " based on this user request: "+artifactRequest.request+"\n\nFor Excel workbooks, return clean Markdown pipe tables with header rows and consistent columns, and use headings like ## Sheet: Name. Never invent missing values or unsupported totals.\n\nVisual preference: "+(wantsVisuals?"Include helpful visual summaries, simple diagrams and image-style visual panels where they genuinely improve understanding.":"Text-only; do not add images or decorative visuals.")+
       "\n\nUse the same language as the user. Use the conversation context if the user says a range such as 'from this to that'. Do not invent facts. Organize the output with a clear title, logical sections and concise explanations. For a presentation, create 5-7 slides with each slide heading formatted as '## Slide N: Title' and 3-5 concise bullet points. For a PDF, create a well-structured document with headings and useful detail. If visuals are enabled, add a short line beginning 'VISUAL:' under each section/slide with concise English search keywords for a real relevant photograph or illustration. Do not write generic placeholder descriptions. Return only the finished document content, not a preamble or a question.";
   }
