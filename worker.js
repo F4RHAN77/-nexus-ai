@@ -142,7 +142,8 @@ async function getOpenRouterModels(env) {
   if (!response.ok) throw new Error("MODEL_CATALOG_UNAVAILABLE");
   const data = await response.json();
   return (Array.isArray(data.data) ? data.data : [])
-    .filter(model => model && model.id && model.pricing &&
+    .filter(model => model && typeof model.id === "string" &&
+      model.id.endsWith(":free") && model.pricing &&
       Number(model.pricing.prompt) === 0 && Number(model.pricing.completion) === 0)
     .slice(0, 250)
     .map(model => ({
@@ -168,7 +169,7 @@ async function runOpenRouter(env, messages, model, maxTokens) {
       messages,
       max_tokens: maxTokens,
       stream: true,
-      provider: { sort: "throughput", allow_fallbacks: true }
+      provider: { sort: "throughput", allow_fallbacks: false }
     }),
     signal: AbortSignal.timeout(20000)
   });
@@ -201,7 +202,7 @@ export default {
           models,
           free_model_count: models.length,
           note: "Only models advertised with zero prompt and completion pricing are listed. Provider rate limits and availability still apply."
-        }, { headers: { ...corsHeaders, "Cache-Control": "public, max-age=300" } });
+        }, { headers: { ...corsHeaders, "Cache-Control": "private, max-age=300" } });
       } catch {
         return Response.json({ error: "AI model catalog temporarily unavailable." }, { status: 503, headers: corsHeaders });
       }
@@ -411,10 +412,16 @@ export default {
 
       if (env.OPENROUTER_API_KEY && !imageDataUrl && body.aiProvider !== "cloudflare" && safeFreeModel) {
         try {
-          stream = await runOpenRouter(env, messages, requestedModel, maxTokens);
-          selectedProvider = "openrouter";
+          // For individually selected models, re-check current zero pricing server-side.
+          // The browser's model list is display data, never an authorization boundary.
+          const modelIsCurrentlyFree = requestedModel === "openrouter/free" ||
+            (await getOpenRouterModels(env)).some(model => model.id === requestedModel);
+          if (modelIsCurrentlyFree) {
+            stream = await runOpenRouter(env, messages, requestedModel, maxTokens);
+            selectedProvider = "openrouter";
+          }
         } catch {
-          // Free gateway unavailable/rate-limited: transparently fall back to existing Cloudflare model.
+          // Catalog/provider unavailable or model no longer free: fall back to Cloudflare.
         }
       }
 
