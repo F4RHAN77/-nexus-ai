@@ -286,12 +286,7 @@ export default {
         );
       }
 
-      if (!env.AI) {
-        return Response.json(
-          { error: "AI service temporarily unavailable" },
-          { status: 503, headers: corsHeaders }
-        );
-      }
+      // Provider availability is checked after routing: OpenRouter may work even when Workers AI is not bound.
 
       const body = await readJsonLimited(request);
       const message = body.message;
