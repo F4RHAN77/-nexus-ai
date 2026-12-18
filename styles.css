@@ -917,3 +917,12 @@ body{background:radial-gradient(ellipse at 50% 38%,rgba(90,61,190,.17),transpare
  .nexus-reference-cards .nexus-card small{font-size:10px}
  .disclaimer{font-size:9px}
 }
+
+
+/* NEXUS AI intelligence model selector */
+.ai-model-wrap{display:flex;align-items:center;gap:6px;padding:5px 9px;border:1px solid rgba(153,164,255,.18);border-radius:12px;background:rgba(21,27,47,.86);min-width:0}
+.ai-model-label{font-size:8px;font-weight:800;letter-spacing:.8px;color:#8f9abb}
+.ai-model-select{max-width:190px;min-width:0;border:0;outline:0;background:transparent;color:#e9eaff;font-size:10px;font-weight:650;padding:4px 2px}
+.ai-model-select option{background:#111629;color:#f5f6ff}
+@media(max-width:700px){.ai-model-wrap{padding:4px 6px;gap:3px}.ai-model-label{display:none}.ai-model-select{max-width:128px;font-size:9px}}
+@media(max-width:370px){.ai-model-select{max-width:105px}}
