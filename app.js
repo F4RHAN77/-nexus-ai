@@ -362,6 +362,8 @@ function updateUserBadge(user){
 async function applyAuthSession(session){
   const signedIn=!!session?.user;
   if(signedIn) updateUserBadge(session.user);
+  if(signedIn) loadAiModelCatalog().catch(error=>console.warn("Model catalog init:",error));
+  else aiModelCatalogLoadedFor = null;
   document.getElementById("authScreen").style.display=signedIn?"none":"grid";
   document.getElementById("nexusApp").style.visibility=signedIn?"visible":"hidden";
   if(signedIn && activeUserId !== session.user.id){
@@ -493,6 +495,72 @@ supabaseClient.auth.onAuthStateChange((event,session)=>{
 supabaseClient.auth.getSession().then(({data})=>applyAuthSession(data.session));
 
 const API_URL = "https://nexus-ai.pagalkudi14447-6d9.workers.dev"; // Cloudflare Worker endpoint
+
+// The selector exposes only server-advertised free models. Keys remain in Worker secrets.
+let selectedAiModel = "auto";
+let aiModelCatalogLoadedFor = null;
+async function loadAiModelCatalog(){
+  const selector = document.getElementById("aiModelSelect");
+  if(!selector) return;
+  const {data:{session}} = await supabaseClient.auth.getSession();
+  if(!session?.access_token) return;
+  if(aiModelCatalogLoadedFor === session.user?.id) return;
+  aiModelCatalogLoadedFor = session.user?.id || "signed-in";
+  selector.disabled = true;
+  try{
+    const response = await fetch(API_URL+"/ai-models", {
+      method:"GET",
+      headers:{"Authorization":"Bearer "+session.access_token},
+      cache:"no-store"
+    });
+    if(!response.ok) throw new Error("Model catalog unavailable");
+    const data = await response.json();
+    const models = Array.isArray(data.models) ? data.models.filter(model =>
+      model && model.free === true && typeof model.id === "string" && model.id.endsWith(":free")
+    ) : [];
+    selector.replaceChildren();
+    const auto = document.createElement("option");
+    auto.value = "auto";
+    auto.textContent = "Auto · Best available";
+    selector.appendChild(auto);
+    const cloudflare = document.createElement("option");
+    cloudflare.value = "cloudflare";
+    cloudflare.textContent = "Cloudflare AI · Fallback";
+    selector.appendChild(cloudflare);
+    for(const model of models){
+      const option = document.createElement("option");
+      option.value = model.id;
+      option.textContent = String(model.name || model.id).slice(0,70)+" · Free";
+      selector.appendChild(option);
+    }
+    const allowed = Array.from(selector.options).some(option=>option.value===selectedAiModel);
+    if(!allowed) selectedAiModel = "auto";
+    selector.value = selectedAiModel;
+    const openrouter = Array.isArray(data.providers) ? data.providers.find(provider=>provider.id==="openrouter") : null;
+    selector.title = models.length
+      ? models.length+" advertised free OpenRouter models. Availability and provider limits can change."
+      : (openrouter?.status==="needs_secret"
+        ? "OpenRouter key is not configured. Auto uses Cloudflare Workers AI."
+        : "No free OpenRouter models currently advertised. Auto uses Cloudflare Workers AI.");
+  }catch(error){
+    console.warn("NEXUS model catalog unavailable:",error);
+    selector.replaceChildren();
+    for(const item of [
+      {value:"auto",label:"Auto · Best available"},
+      {value:"cloudflare",label:"Cloudflare AI · Fallback"}
+    ]){
+      const option=document.createElement("option");option.value=item.value;option.textContent=item.label;selector.appendChild(option);
+    }
+    selectedAiModel = "auto";
+    selector.value = "auto";
+    selector.title = "Model catalog unavailable. Auto uses Cloudflare Workers AI.";
+  }finally{
+    selector.disabled = false;
+  }
+}
+document.getElementById("aiModelSelect")?.addEventListener("change",event=>{
+  selectedAiModel = event.target.value || "auto";
+});
 
 const messagesEl = document.getElementById("messages");
 const input = document.getElementById("messageInput");
@@ -1178,7 +1246,14 @@ async function sendMessage() {
     const response = await fetchWithRetry(API_URL,{
       method:"POST",
       headers:{"Content-Type":"application/json","Authorization":"Bearer "+activeSession.access_token},
-      body:JSON.stringify({message:messageText,messages:history,imageDataUrl:attachment?.dataUrl || null,mode:malwareLabMode ? "malware-lab" : "default"})
+      body:JSON.stringify({
+        message:messageText,
+        messages:history,
+        imageDataUrl:attachment?.dataUrl || null,
+        mode:malwareLabMode ? "malware-lab" : "default",
+        model:selectedAiModel==="auto" ? "openrouter/free" : selectedAiModel,
+        aiProvider:selectedAiModel==="cloudflare" ? "cloudflare" : "openrouter"
+      })
     });
     if (!response.ok) {
       const err = await response.json().catch(() => ({}));
