@@ -1,0 +1,61 @@
+/* NEXUS AI — unified clean theme, Dec 2026 */
+:root{
+  color-scheme:dark;
+  --bg:#0b1020;
+  --sidebar:#10182b;
+  --panel:#151f36;
+  --panel2:#1b2945;
+  --line:rgba(139,166,255,.16);
+  --text:#f4f7ff;
+  --muted:#a3afca;
+  --purple:#7957e8;
+  --blue:#3977ed;
+  --cyan:#3977ed;
+  --green:#55c99a;
+}
+html,body{background:#0b1020!important;color:var(--text)!important}
+body{background:linear-gradient(180deg,#0b1020 0%,#0e1730 100%)!important}
+.sidebar{background:#10182b!important;border-right:1px solid var(--line)!important;backdrop-filter:none!important}
+.main{background:#0b1020!important}
+.topbar{background:#10182b!important;border-bottom:1px solid var(--line)!important;backdrop-filter:none!important}
+.messages{background:#0b1020!important}
+.composer-area{background:linear-gradient(180deg,transparent,#0b1020 28%)!important}
+.composer,.auth-card,.scan-card,.file-menu,.header-menu{
+  background:#151f36!important;border:1px solid var(--line)!important;box-shadow:0 8px 28px #02081755!important
+}
+#chatSearch,.auth-card input,.composer,.attachment-preview{
+  background:#101a30!important;border-color:var(--line)!important
+}
+.logo,.welcome-logo,.avatar,.send-btn,.auth-actions button,.scan-actions button{
+  background:linear-gradient(135deg,#7957e8,#3977ed)!important;box-shadow:none!important
+}
+.new-chat,.suggestion,.chat-item:hover,.chat-item.active,.message.user .message-content{
+  background:#172541!important;border-color:var(--line)!important;box-shadow:none!important
+}
+button,.chat-item,.suggestion,.menu-btn,.header-icon-btn,.voice-btn,.attachment-btn{
+  transition:background-color .12s ease,border-color .12s ease,color .12s ease!important;
+  transform:none!important;filter:none!important
+}
+button:hover,.suggestion:hover,.new-chat:hover,.send-btn:hover,.small-btn:hover{
+  transform:none!important;filter:none!important
+}
+.gradient-text{background:none!important;color:#a9c4ff!important;-webkit-text-fill-color:#a9c4ff!important}
+.eyebrow{background:#172541!important;border-color:var(--line)!important;color:#b9caff!important}
+.online,.top-status{color:#65d7aa!important}
+#messageInput,.message-text{color:#f4f7ff!important}
+.auth-screen{background:#0b1020!important}
+.auth-card{border-radius:18px!important}
+.auth-card input:focus,#chatSearch:focus,.composer:focus-within{border-color:#5689f3!important;box-shadow:0 0 0 2px #3977ed22!important}
+.message-text.streaming:after,.thinking-dots i{animation:none!important}
+*,*::before,*::after{
+  animation:none!important;
+  scroll-behavior:auto!important;
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important}
+}
+@media(max-width:700px){
+  .sidebar{background:#10182b!important}
+  .topbar{background:#10182b!important}
+  .composer-area{background:#0b1020!important}
+}

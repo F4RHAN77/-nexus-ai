@@ -49,6 +49,28 @@ document.getElementById("backToAuthChoice").addEventListener("click",()=>{
 const authForm = document.getElementById("authForm");
 authForm.noValidate = true; // Recovery screens hide fields; validate explicitly in the submit handler.
 const authError = document.getElementById("authError");
+// Google OAuth: one tap through the Google account chooser; no email OTP is used.
+document.getElementById("googleSignInBtn").addEventListener("click", async()=>{
+  const button=document.getElementById("googleSignInBtn");
+  const original=button.textContent;
+  button.disabled=true;
+  button.textContent="Connecting to Google…";
+  authError.textContent="";
+  try{
+    const {error}=await supabaseClient.auth.signInWithOAuth({
+      provider:"google",
+      options:{redirectTo:window.location.origin+window.location.pathname}
+    });
+    if(error) throw error;
+  }catch(error){
+    console.error("Google sign-in error:",error);
+    authError.style.color="#ff9b9b";
+    authError.textContent="Google sign-in is not configured yet. Please try email sign-in.";
+    button.disabled=false;
+    button.textContent=original;
+  }
+});
+
 authFieldIds.forEach(id=>{const el=document.getElementById(id);if(el)el.style.display="none";});
 document.querySelector('label[for="authEmail"]').style.display="none";
 document.querySelector('label[for="authPassword"]').style.display="none";
