@@ -926,3 +926,12 @@ body{background:radial-gradient(ellipse at 50% 38%,rgba(90,61,190,.17),transpare
 .ai-model-select option{background:#111629;color:#f5f6ff}
 @media(max-width:700px){.ai-model-wrap{padding:4px 6px;gap:3px}.ai-model-label{display:none}.ai-model-select{max-width:128px;font-size:9px}}
 @media(max-width:370px){.ai-model-select{max-width:105px}}
+
+
+/* NEXUS AI simple, low-motion interface */
+*,*::before,*::after{
+  animation:none!important;
+  transition:none!important;
+  scroll-behavior:auto!important;
+}
+.typing:after{content:none!important;display:none!important}
