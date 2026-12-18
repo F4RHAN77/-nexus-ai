@@ -844,14 +844,19 @@ function addMessageToDOM(msg) {
     copy.onclick = () => copyText(msg.content || "");
 
     tools.appendChild(copy);
-    if (msg.artifactType === "pdf" || msg.artifactType === "ppt") {
+    if (["pdf","ppt","xlsx","docx"].includes(msg.artifactType)) {
       const download = document.createElement("button");
       download.className = "copy-btn";
       download.style.marginLeft = "7px";
-      download.textContent = msg.artifactType === "pdf" ? "⬇ Download PDF" : (msg.artifactType === "xlsx" ? "⬇ Download Excel" : "⬇ Download PPT");
-      download.onclick = () => msg.artifactType === "pdf"
-        ? exportArtifactPDF(msg.content || "", parseArtifactSections(msg.content || "").title || "NEXUS AI Document", !!msg.artifactVisuals)
-        : (msg.artifactType === "xlsx" ? exportArtifactXLSX(msg.content || "", parseArtifactSections(msg.content || "").title || "NEXUS AI Spreadsheet") : exportArtifactPPT(msg.content || "", parseArtifactSections(msg.content || "").title || "NEXUS AI Presentation", !!msg.artifactVisuals));
+      const labels = {pdf:"⬇ Download PDF",ppt:"⬇ Download PPT",xlsx:"⬇ Download Excel",docx:"⬇ Download Word"};
+      download.textContent = labels[msg.artifactType] || "⬇ Download file";
+      download.onclick = () => {
+        const title = parseArtifactSections(msg.content || "").title || "NEXUS AI Document";
+        if (msg.artifactType === "pdf") return exportArtifactPDF(msg.content || "",title,!!msg.artifactVisuals);
+        if (msg.artifactType === "ppt") return exportArtifactPPT(msg.content || "",title,!!msg.artifactVisuals);
+        if (msg.artifactType === "xlsx") return exportArtifactXLSX(msg.content || "",title);
+        return exportArtifactDOCX(msg.content || "",title);
+      };
       tools.appendChild(download);
     }
     content.appendChild(tools);
@@ -906,8 +911,9 @@ function detectArtifactRequest(text) {
   const asksExcel = /\b(excel|xlsx|spreadsheet|workbook)\b/.test(value);
   const asksPDF = /\b(pdf)\b/.test(value);
   const asksPPT = /\b(pptx?|powerpoint|presentation|slides?)\b/.test(value);
-  if (!(asksExcel || asksPDF || asksPPT) || !asksToCreate) return null;
-  return { format: asksExcel ? "xlsx" : (asksPDF ? "pdf" : "ppt"), request: String(text).trim() };
+  const asksWord = /\b(word|docx|ms word|document file)\b/.test(value);
+  if (!(asksExcel || asksPDF || asksPPT || asksWord) || !asksToCreate) return null;
+  return { format: asksExcel ? "xlsx" : (asksPDF ? "pdf" : (asksPPT ? "ppt" : "docx")), request: String(text).trim() };
 }
 
 function saveAndRenderChat(chat) {
@@ -1140,6 +1146,54 @@ async function exportArtifactXLSX(markdown,title) {
   } catch(error) { console.error("Excel export error:",error); alert(error.message||"Excel file nahi ban paayi."); }
 }
 
+let docxLibraryPromise = null;
+async function ensureDocxLibrary() {
+  if (window.docx?.Document && window.docx?.Packer) return window.docx;
+  if (!docxLibraryPromise) {
+    docxLibraryPromise = new Promise((resolve,reject) => {
+      const script = document.createElement("script");
+      script.src = "https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js";
+      script.async = true;
+      script.onload = () => window.docx?.Document ? resolve(window.docx) : reject(new Error("Word library loaded but is unavailable."));
+      script.onerror = () => reject(new Error("Word generator could not load. Check internet and retry."));
+      document.head.appendChild(script);
+    });
+  }
+  try { return await docxLibraryPromise; }
+  catch(error) { docxLibraryPromise = null; throw error; }
+}
+async function exportArtifactDOCX(markdown,title) {
+  try {
+    const lib = await ensureDocxLibrary();
+    const {Document,Paragraph,TextRun,HeadingLevel,Packer} = lib;
+    const paragraphs = [];
+    paragraphs.push(new Paragraph({text:cleanArtifactText(title || "NEXUS AI Document"),heading:HeadingLevel.TITLE,spacing:{after:300}}));
+    paragraphs.push(new Paragraph({children:[new TextRun({text:"Prepared with NEXUS AI",italics:true,color:"64748B"})],spacing:{after:260}}));
+    for (const raw of String(markdown || "").split(/\r?\n/)) {
+      const line = raw.trim();
+      if (!line || /^[-*_]{3,}$/.test(line)) { if (!line) paragraphs.push(new Paragraph({text:""})); continue; }
+      const heading = line.match(/^#{1,3}\s+(.+)$/);
+      if (heading) {
+        paragraphs.push(new Paragraph({text:cleanArtifactText(heading[1]),heading:heading[0].startsWith("###")?HeadingLevel.HEADING_3:heading[0].startsWith("##")?HeadingLevel.HEADING_2:HeadingLevel.HEADING_1,spacing:{before:220,after:100}}));
+      } else if (/^[-*+]\s+/.test(line)) {
+        paragraphs.push(new Paragraph({text:cleanArtifactText(line.replace(/^[-*+]\s+/,"")),bullet:{indent:360},spacing:{after:70}}));
+      } else if (/^\d+[.)]\s+/.test(line)) {
+        paragraphs.push(new Paragraph({text:cleanArtifactText(line),spacing:{after:70}}));
+      } else {
+        paragraphs.push(new Paragraph({text:cleanArtifactText(line),spacing:{after:100}}));
+      }
+    }
+    const doc = new Document({sections:[{properties:{page:{margin:{top:900,right:900,bottom:900,left:900}}},children:paragraphs}]});
+    const blob = await Packer.toBlob(doc);
+    const url = URL.createObjectURL(blob), link = document.createElement("a");
+    link.href=url; link.download=(String(title||"NEXUS-AI-Document").replace(/[^a-z0-9-_]+/gi,"-")||"NEXUS-AI-Document")+".docx";
+    document.body.appendChild(link); link.click(); link.remove(); setTimeout(()=>URL.revokeObjectURL(url),1500);
+  } catch(error) {
+    console.error("Word export error:",error);
+    alert(error.message || "Word file nahi ban paayi. Please retry.");
+  }
+}
+
 function detectVideoRequest(text, attachment) {
   const value = String(text || "").toLowerCase();
   if (attachment?.dataUrl && /\b(animate|bring to life|make .* move|turn .* into (a )?video|image to video|photo to video|video banao|video bana|generate .* video)\b/.test(value)) return true;
@@ -1219,7 +1273,7 @@ async function sendMessage() {
     chat.messages.push(userMessage);
     chat.messages.push({
       role:"assistant",
-      content:"Bilkul! Main aapke liye "+(newArtifact.format==="pdf"?"PDF document":newArtifact.format==="xlsx"?"Excel workbook (.xlsx)":"PowerPoint presentation (.pptx)")+" taiyar karunga. "+(newArtifact.format==="xlsx"?"Data ko proper columns aur headings ke saath arrange karunga.":"Relevant visuals chahiye ya text-only? Reply **Yes** ya **No**.")
+      content:"Bilkul! Main aapke liye "+(newArtifact.format==="pdf"?"PDF document":newArtifact.format==="xlsx"?"Excel workbook (.xlsx)":newArtifact.format==="docx"?"Word document (.docx)":"PowerPoint presentation (.pptx)")+" taiyar karunga. "+(newArtifact.format==="xlsx"?"Data ko proper columns aur headings ke saath arrange karunga.":newArtifact.format==="docx"?"Professional headings, paragraphs aur bullet points ke saath Word file banaunga.":"Relevant visuals chahiye ya text-only? Reply **Yes** ya **No**.")
     });
     if (chat.messages.length === 2) chat.title = value.slice(0,35);
     input.value = ""; input.style.height = "auto";
@@ -1237,7 +1291,7 @@ async function sendMessage() {
     pendingArtifactRequest = null;
     const wantsVisuals = !/\b(no|nahi|nahin|mat|without|text[- ]only|dont|don't)\b/i.test(value) && /\b(yes|haan|ha|zaroor|sure|add|visual|image|images)\b/i.test(value);
     messageText =
-      "Create a complete, polished, ready-to-export "+(artifactRequest.format==="pdf"?"PDF document":artifactRequest.format==="xlsx"?"Excel workbook (.xlsx)":"PowerPoint presentation")+
+      "Create a complete, polished, ready-to-export "+(artifactRequest.format==="pdf"?"PDF document":artifactRequest.format==="xlsx"?"Excel workbook (.xlsx)":artifactRequest.format==="docx"?"Word document (.docx)":"PowerPoint presentation")+
       " based on this user request: "+artifactRequest.request+"\n\nFor Excel workbooks, return clean Markdown pipe tables with header rows and consistent columns, and use headings like ## Sheet: Name. Never invent missing values or unsupported totals.\n\nVisual preference: "+(wantsVisuals?"Include helpful visual summaries, simple diagrams and image-style visual panels where they genuinely improve understanding.":"Text-only; do not add images or decorative visuals.")+
       "\n\nUse the same language as the user. Use the conversation context if the user says a range such as 'from this to that'. Do not invent facts. Organize the output with a clear title, logical sections and concise explanations. For a presentation, create 5-7 slides with each slide heading formatted as '## Slide N: Title' and 3-5 concise bullet points. For a PDF, create a well-structured document with headings and useful detail. If visuals are enabled, add a short line beginning 'VISUAL:' under each section/slide with concise English search keywords for a real relevant photograph or illustration. Do not write generic placeholder descriptions. Return only the finished document content, not a preamble or a question.";
   }
