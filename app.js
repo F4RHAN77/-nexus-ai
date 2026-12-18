@@ -725,14 +725,6 @@ function addMessageToDOM(msg) {
     ? renderMarkdown(msg.content || "")
     : escapeHTML(msg.content || "").replace(/\\n/g,"<br>");
 
-  if (msg.role === "assistant" && msg.provider) {
-    const providerBadge = document.createElement("div");
-    providerBadge.textContent = msg.provider === "openrouter" ? "Provider: OpenRouter gateway" :
-      msg.provider === "cloudflare-workers-ai" ? "Provider: Cloudflare Workers AI" : "Provider: unavailable / unreported";
-    providerBadge.style.cssText = "margin-top:7px;color:#9da9d1;font-size:10px;letter-spacing:.2px";
-    content.appendChild(providerBadge);
-  }
-
   if (msg.role === "assistant" && msg.videoUrl) {
     const video = document.createElement("video");
     video.controls = true;
@@ -756,6 +748,14 @@ function addMessageToDOM(msg) {
     content.append(name,preview,text);
   } else {
     content.append(name,text);
+  }
+
+  if (msg.role === "assistant" && msg.provider) {
+    const providerBadge = document.createElement("div");
+    providerBadge.textContent = msg.provider === "openrouter" ? "Provider: OpenRouter gateway" :
+      msg.provider === "cloudflare-workers-ai" ? "Provider: Cloudflare Workers AI" : "Provider: unavailable / unreported";
+    providerBadge.style.cssText = "margin-top:7px;color:#9da9d1;font-size:10px;letter-spacing:.2px";
+    content.appendChild(providerBadge);
   }
 
   if (msg.role === "assistant") {
