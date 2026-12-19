@@ -246,6 +246,18 @@
 
 <script src="./app.js?v=word-export-20261219" defer></script>
 <script src="./debugger.js?v=auto-debugger-20261218a" defer></script>
+<script>
+/* Keyboard-first composer: Enter sends; Shift+Enter keeps a newline. */
+document.addEventListener("keydown",function(event){
+  const input=document.getElementById("messageInput");
+  if(event.target!==input || event.isComposing) return;
+  if(event.key==="Enter" && !event.shiftKey && !event.altKey && !event.ctrlKey && !event.metaKey){
+    event.preventDefault();
+    if(typeof window.sendMessage==="function") window.sendMessage();
+    else document.getElementById("sendBtn")?.click();
+  }
+});
+</script>
 
 </body>
 </html>
