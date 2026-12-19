@@ -931,3 +931,42 @@ body{background:radial-gradient(ellipse at 50% 38%,rgba(90,61,190,.17),transpare
 /* Simple, low-motion NEXUS AI interface */
 *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 .typing:after{content:none!important;display:none!important}
+
+
+/* Mobile layout hotfix: keep the drawer out of the flex row.
+   A later visual-theme rule sets .sidebar { position:relative }, which
+   otherwise leaves its 260px width inside .app and squeezes .main. */
+@media (max-width:700px){
+  .app{
+    width:100%;
+    min-width:0;
+    max-width:100%;
+    overflow:hidden;
+  }
+  .sidebar{
+    position:fixed!important;
+    top:0;
+    bottom:0;
+    left:0;
+    width:min(84vw,310px);
+    height:100dvh;
+    flex:0 0 auto;
+    transform:translateX(-105%);
+    z-index:110;
+  }
+  .sidebar.open{transform:translateX(0)}
+  .main{
+    position:relative;
+    flex:1 1 100%;
+    width:100%;
+    min-width:0;
+    max-width:100%;
+  }
+  .topbar,.messages,.composer-area{
+    width:100%;
+    min-width:0;
+    max-width:100%;
+    box-sizing:border-box;
+  }
+  .overlay{z-index:100}
+}
